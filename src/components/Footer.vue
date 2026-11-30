@@ -40,7 +40,9 @@ import FooterProducts from "@/components/FooterProducts.vue";
                 class="w-full h-[75%] md:h-[80px] xl:h-[60px] object-contain object-left hidden dark:block"
               />
             </div>
-            <div class="flex w-full h-auto lg:mt-4 justify-center items-center">
+            <div
+              class="flex w-full h-auto lg:mt-4 justify-center items-center lg:justify-start lg:items-start"
+            >
               <p
                 class="text-[#195279] dark:text-[#FAFAFA] font-normal md:text-[28px] lg:text-[22px] xl:text-[18px] leading-tight lg:leading-snug"
               >
