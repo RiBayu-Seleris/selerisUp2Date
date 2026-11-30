@@ -115,7 +115,7 @@ const { form, mengirim, kirim } = useContactForm();
         </div>
         <div class="flex flex-col w-full mb-4">
           <div class="w-full mb-2">
-            <label for="email">Email:</label>
+            <label for="email">{{ $t("contact.emailLabel") }}</label>
           </div>
           <div class="w-full">
             <input
@@ -129,7 +129,7 @@ const { form, mengirim, kirim } = useContactForm();
         </div>
         <div class="flex flex-col w-full mb-4">
           <div class="w-full mb-2">
-            <label for="message">Message:</label>
+            <label for="message">{{ $t("contact.messageLabel") }}</label>
           </div>
           <div class="w-full">
             <textarea

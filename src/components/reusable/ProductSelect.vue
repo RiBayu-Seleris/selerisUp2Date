@@ -20,7 +20,10 @@ const selectedProduct = ref(props.modelValue || null);
 // supaya tetap stabil walau nama tampilannya kelak diubah.
 const products = computed(() =>
   productList.map((prd) => ({
-    id: prd.url.replace(/^https?:\/\//, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, ""),
+    id: prd.url
+      .replace(/^https?:\/\//, "")
+      .replace(/[^a-zA-Z0-9]+/g, "-")
+      .replace(/^-|-$/g, ""),
     name: prd.name,
   })),
 );
@@ -46,7 +49,7 @@ watch(
 <template>
   <div class="flex flex-col w-full product-selector-wrapper">
     <label class="text-sm font-medium text-gray-700 mb-1 dark:text-white">
-      Product <span class="text-red-500">*</span>
+      {{ $t("bookDemo.product") }} <span class="text-red-500">*</span>
     </label>
 
     <div class="relative">
@@ -55,7 +58,7 @@ watch(
         @click.stop="toggleDropdown"
       >
         <span class="text-gray-800 dark:text-white text-sm truncate">
-          {{ selectedProduct?.name || "Select Product" }}
+          {{ selectedProduct?.name || $t("bookDemo.selectProduct") }}
         </span>
 
         <svg

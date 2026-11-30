@@ -119,7 +119,7 @@ const localizedPositions = useLocalizedList("team.positions", positions, [
                   <p
                     class="text-[14px] sm:text-[20px] md:text-[24px] lg:text-[24px] xl:text-[26px] text-[#2AB857] font-[500] text-center"
                   >
-                    {{ position.title }} Team
+                    {{ $t("team.positionTeam", { title: position.title }) }}
                   </p>
                 </div>
                 <div

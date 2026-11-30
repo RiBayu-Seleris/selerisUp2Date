@@ -529,7 +529,8 @@
       "terms": "Terms",
       "privacy": "Privacy",
       "security": "Security"
-    }
+    },
+    "poweredBy": "Powered by Seleris Meditekno International"
   },
   "underConstruction": {
     "title": "Under Construction",
@@ -1030,7 +1031,10 @@
           "name": "Ibu Maya",
           "location": "Depok"
         }
-      ]
+      ],
+      "requestDemoNow": "Request Demo Now!",
+      "bookDemo": "Book a Demo",
+      "download": "Download"
     },
     "assure": {
       "hero": {
@@ -1526,6 +1530,10 @@
       "title2": "Sustainable Protection",
       "subtitle": "Request Demo Now!",
       "button": "Book a Demo"
+    },
+    "intro": {
+      "highlight": "Seleris Credit is an underwriting platform",
+      "rest": "for credit life insurance powered by Artificial Intelligence (AI), designed to help insurers and financial institutions make risk decisions faster, more accurately, and more prudently."
     }
   },
   "about": {
@@ -1623,7 +1631,8 @@
         {
           "text": "He remains a dynamic force in the industry, actively pioneering new innovations at the intersection of healthcare, insurance, and finance. He serves as a high-level strategic advisor and holds senior governance roles across the insurance, reinsurance, and risk consulting sectors. As an actuary, Rinaldi is a central figure who both understands the industry's foundations and is actively building its future."
         }
-      ]
+      ],
+      "brainsBefore": "The Brains Behind the"
     }
   },
   "team": {
@@ -1654,7 +1663,8 @@
         "subtitle": "Develops smart, scalable, and reliable AI-driven technology.",
         "description": "The engineering team is the backbone of Seleris's technology, responsible for developing and maintaining our AI-powered platform with a focus on performance, scalability, and security, while continuously innovating to keep our solutions ahead of industry needs and delivering real value to users."
       }
-    ]
+    ],
+    "positionTeam": "{title} Team"
   },
   "services": {
     "eyebrow": "Services",
@@ -1725,7 +1735,9 @@
     "incompleteText": "Name, email, and message are all required.",
     "tooManyText": "You have sent several messages in a short time. Please wait a minute before trying again.",
     "sending": "Sending...",
-    "notAvailableText": "This form is not available yet — our team is still setting it up. In the meantime you can reach us by WhatsApp or phone using the details beside this form."
+    "notAvailableText": "This form is not available yet — our team is still setting it up. In the meantime you can reach us by WhatsApp or phone using the details beside this form.",
+    "emailLabel": "Email:",
+    "messageLabel": "Message:"
   },
   "bookDemo": {
     "submit": "Send",
@@ -1737,7 +1749,13 @@
     "incompleteTitle": "Please complete the form",
     "incompleteText": "First name, email, and product are all required.",
     "tooManyText": "You have sent several requests in a short time. Please wait a minute before trying again.",
-    "notAvailableText": "Demo booking is not available yet — our team is still setting it up. Please contact us directly in the meantime."
+    "notAvailableText": "Demo booking is not available yet — our team is still setting it up. Please contact us directly in the meantime.",
+    "consent": "By submitting this form, your information will be processed in accordance with our",
+    "privacyPolicy": "Privacy Policy.",
+    "country": "Country",
+    "selectCountry": "Select Country",
+    "product": "Product",
+    "selectProduct": "Select Product"
   },
   "blog": {
     "heroTitle": "Blog",
@@ -1776,7 +1794,21 @@
     "sessionExpiredText": "Please sign in again to continue.",
     "loadErrorTitle": "We couldn't load the articles",
     "loadErrorText": "Our server isn't responding right now. Check your internet connection, then try again.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "copyLink": "Copy Link",
+    "allArticles": "All Articles",
+    "dateRangePlaceholder": "Start Date - End Date",
+    "inCategory": "in category",
+    "inDateRange": "between {start} and {end}",
+    "author": "Author:",
+    "pageOf": "Page {current} of {last}",
+    "home": "Home",
+    "account": "Account",
+    "published": "Published {date}",
+    "comments": "Comments ({count})",
+    "cancel": "Cancel",
+    "send": "Send",
+    "loginInvalid": "Incorrect email or password"
   },
   "careers": {
     "academic_transcript": "Academic Transcript",
@@ -1849,7 +1881,8 @@
     "declaration3": "I agree to undergo a background check process in accordance with the applicable regulations.",
     "fileInvalidTitle": "File cannot be used",
     "fileWrongTypeText": "Only {types} files are accepted.",
-    "fileTooLargeText": "Maximum file size is {max} MB. Your file is {size} MB."
+    "fileTooLargeText": "Maximum file size is {max} MB. Your file is {size} MB.",
+    "growWith": "Grow With"
   },
   "technology": {
     "sci": [
@@ -2023,7 +2056,17 @@
     "leadershipMobile2": "a proven track",
     "leadershipMobile3": "record of success.",
     "perScanDirect": "± Rp 45,000 / scan",
-    "perScanNetwork": "± Rp 30,000 / scan"
+    "perScanNetwork": "± Rp 30,000 / scan",
+    "howApplicationWork": "How Application Work",
+    "securityAt": "At",
+    "timeAgo": {
+      "years": "{n} year ago | {n} years ago",
+      "months": "{n} month ago | {n} months ago",
+      "days": "{n} day ago | {n} days ago",
+      "hours": "{n} hour ago | {n} hours ago",
+      "minutes": "{n} minute ago | {n} minutes ago",
+      "justNow": "Just now"
+    }
   },
   "apply": {
     "steps": [

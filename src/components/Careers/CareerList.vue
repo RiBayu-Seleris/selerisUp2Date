@@ -141,7 +141,7 @@ onMounted(() => {
         </div>
         <div class="w-full h-auto mt-1 lg:mt-3">
           <p class="text-[12px] text-[#B8B8B8] font-[400]">
-            {{ timeAgo(job.posted_at) }}
+            {{ timeAgo(job.posted_at, $t) }}
           </p>
         </div>
         <div
@@ -207,7 +207,9 @@ onMounted(() => {
                 <CloseIcon class="w-auto h-[28px] lg:h-[36px]" />
               </div>
               <div class="w-full h-auto text-[#FAFAFA]">
-                <p class="text-[16px] lg:text-[20px] font-[400]">Grow With</p>
+                <p class="text-[16px] lg:text-[20px] font-[400]">
+                  {{ $t("careers.growWith") }}
+                </p>
               </div>
               <div class="w-full h-auto text-[#FAFAFA]">
                 <p class="text-[36px] lg:text-[48px] font-[600]">Seleris</p>
@@ -238,7 +240,7 @@ onMounted(() => {
                 <p
                   class="text-[12px] lg:text-[16px] font-[400] text-[#B8B8B8] dark:text-[#B8B8B8]"
                 >
-                  {{ timeAgo(selectedJob?.posted_at) }}
+                  {{ timeAgo(selectedJob?.posted_at, $t) }}
                 </p>
               </div>
               <div

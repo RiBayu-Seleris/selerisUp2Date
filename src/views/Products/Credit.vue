@@ -305,13 +305,10 @@ useVideoOnView(selerisVideo, selerisBlock);
               <p
                 class="text-[#626262] font-[400] text-[14px] md:text-[14px] lg:text-[20px] leading-relaxed lg:leading-relaxed"
               >
-                <span class="font-[600]"
-                  >Seleris Credit adalah platform underwriting</span
-                >
-                asuransi jiwa kredit berbasis Artificial Intelligence (AI) yang
-                dirancang untuk membantu perusahaan asuransi dan lembaga
-                keuangan mengambil keputusan risiko secara lebih cepat, akurat,
-                dan prudent.
+                <span class="font-[600]">{{
+                  $t("creditPage.intro.highlight")
+                }}</span>
+                {{ $t("creditPage.intro.rest") }}
               </p>
             </div>
           </div>

@@ -37,7 +37,7 @@ watch(
 <template>
   <div class="flex flex-col w-full country-selector-wrapper">
     <label class="text-[14px] font-[500] text-[#4B5563] dark:text-[#6F6F6F]">
-      Country <span class="text-red-500">*</span>
+      {{ $t("bookDemo.country") }} <span class="text-red-500">*</span>
     </label>
 
     <div class="relative w-full">
@@ -45,7 +45,7 @@ watch(
         class="w-full p-2 rounded-[8px] border-gray-300 bg-white dark:bg-[#323232] border-[0.1px] dark:border-[#FAFAFA]/25 focus:ring-1 focus:ring-[#2AB857] cursor-pointer flex justify-between items-center"
         @click.stop="toggleDropdown"
       >
-        <span>{{ selectedCountry?.name || "Select Country" }}</span>
+        <span>{{ selectedCountry?.name || $t("bookDemo.selectCountry") }}</span>
 
         <img
           v-if="selectedCountry"

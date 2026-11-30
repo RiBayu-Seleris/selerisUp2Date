@@ -24,7 +24,7 @@ defineProps({
       <p
         class="text-[#2E504E] text-[28px] md:text-[42px] lg:text-[52px] xl:text-[64px] font-bold leading-[1.1] text-center md:text-left"
       >
-        Download
+        {{ $t("products.shared.download") }}
         <br class="hidden md:block" />
         {{ appname }}
       </p>

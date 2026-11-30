@@ -56,7 +56,7 @@ const { form, mengirim, kirim } = useContactForm();
               <div class="flex flex-col w-full lg:mb-3 xl:mb-4">
                 <div class="w-full mb-2">
                   <p class="text-[14px] font-[500] dark:text-[#6F6F6F]">
-                    Email:
+                    {{ $t("contact.emailLabel") }}
                   </p>
                 </div>
                 <div class="w-full">
@@ -73,7 +73,7 @@ const { form, mengirim, kirim } = useContactForm();
               <div class="flex flex-col w-full lg:mb-3 xl:mb-4">
                 <div class="w-full mb-2">
                   <p class="text-[14px] font-[500] dark:text-[#6F6F6F]">
-                    Message:
+                    {{ $t("contact.messageLabel") }}
                   </p>
                 </div>
                 <div class="w-full">

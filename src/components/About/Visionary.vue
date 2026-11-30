@@ -39,7 +39,7 @@
             <p
               class="font-[500] text-[#195279] dark:text-[#FAFAFA] text-[36px] xl:text-[54px] leading-tight"
             >
-              The Brains Behind the <br />
+              {{ $t("about.visionary.brainsBefore") }} <br />
               {{ $t("about.visionary.title") }}
             </p>
           </div>
@@ -96,8 +96,9 @@
             <p
               class="font-[500] text-[#195279] dark:text-[#FAFAFA] text-[20px] sm:text-[28px] leading-snug"
             >
-              The Brains Behind the Seleris AI <br class="hidden sm:block" />
-              {{ $t("about.visionary.titleLine2") }}
+              {{ $t("about.visionary.brainsBefore") }}
+              <br class="hidden sm:block" />
+              {{ $t("about.visionary.title") }}
             </p>
           </div>
 

@@ -174,11 +174,10 @@ function onSlideChange(swiper) {
               <p
                 class="text-[14px] md:text-[17px] text-[#6E6E6E] dark:text-[#FFFFFF]"
               >
-                By submitting this form, your information will be processed in
-                accordance with our
-                <router-link to="/privacy" class="underline"
-                  >Privacy Policy.</router-link
-                >
+                {{ $t("bookDemo.consent") }}
+                <router-link to="/privacy" class="underline">{{
+                  $t("bookDemo.privacyPolicy")
+                }}</router-link>
               </p>
             </div>
 
@@ -190,7 +189,9 @@ function onSlideChange(swiper) {
                 class="w-full h-auto py-2 flex justify-center items-center bg-[#2AB857] rounded-[20px] disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 <p class="text-white">
-                  {{ mengirim ? $t("bookDemo.sending") : $t("bookDemo.submit") }}
+                  {{
+                    mengirim ? $t("bookDemo.sending") : $t("bookDemo.submit")
+                  }}
                 </p>
               </button>
             </div>
@@ -218,8 +219,8 @@ function onSlideChange(swiper) {
             <p
               class="text-[#195279] text-[22px] sm:text-[28px] md:text-[30px] lg:text-[26px] xl:text-[38px] font-[500] leading-[26px] sm:leading-[34px] md:leading-[38px] lg:leading-[34px] xl:leading-[46px] tracking-[1px] dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-br dark:from-[#FAFAFA] dark:via-[#D4D4D4] dark:to-[#AAAAAA]"
             >
-              The Future of Life <br />
-              {{ $t("misc.technology") }}
+              {{ $t("home.hero.titleLine1") }} <br />
+              {{ $t("home.hero.titleLine2") }}
             </p>
           </div>
 
@@ -245,7 +246,9 @@ function onSlideChange(swiper) {
             class="w-full h-full flex flex-col bg-[#F9FAFB] dark:bg-[#1D1F23] dark:border-[#FAFAFA]/25 px-6 py-4 rounded-xl gap-y-2.5 lg:gap-y-0 justify-between"
           >
             <div class="w-full h-auto">
-              <span class="text-[18px] text-[#1AB24F]">About us</span>
+              <span class="text-[18px] text-[#1AB24F]">{{
+                $t("about.hero.eyebrow")
+              }}</span>
             </div>
             <div class="w-full h-auto">
               <span
@@ -259,9 +262,7 @@ function onSlideChange(swiper) {
             >
               <span
                 class="text-[12px] md:text-[14px] lg:text-[12px] text-justify"
-                >Seleris is a technology company that develops facial
-                video-based applications to help businesses assess
-                individuals...</span
+                >{{ $t("about.desc1") }}</span
               >
             </div>
             <router-link
@@ -335,9 +336,9 @@ function onSlideChange(swiper) {
                 class="flex flex-col gap-y-1.5 lg:gap-y-2 xl:gap-y-1 px-6 lg:px-4 justify-between"
               >
                 <div class="w-full h-auto">
-                  <span class="text-[#6F6F6F] font-[400] text-[14px]"
-                    >How Application Work</span
-                  >
+                  <span class="text-[#6F6F6F] font-[400] text-[14px]">{{
+                    $t("misc.howApplicationWork")
+                  }}</span>
                 </div>
                 <div class="w-full h-full">
                   <transition name="fade" mode="out-in">

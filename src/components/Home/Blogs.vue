@@ -266,7 +266,9 @@ onBeforeUnmount(() => {
                             />
                           </div>
                           <div class="w-[70%] h-auto flex items-center">
-                            <span class="text-[14px]">Copy Link</span>
+                            <span class="text-[14px]">{{
+                              $t("blog.copyLink")
+                            }}</span>
                           </div>
                         </div>
                         <div class="w-full h-[1px] bg-[#EBEBEB]" />

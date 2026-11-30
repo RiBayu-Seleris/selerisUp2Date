@@ -18,7 +18,7 @@ defineProps({
         <p
           class="text-[#2E504E] text-[24px] md:text-[37px] lg:text-[57px] font-[500]"
         >
-          How Application Work
+          {{ $t("misc.howApplicationWork") }}
         </p>
       </div>
       <div class="w-full h-auto flex pl-8">

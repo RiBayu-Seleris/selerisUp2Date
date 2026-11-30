@@ -452,11 +452,11 @@ onBeforeUnmount(() => {
       <div class="w-full h-auto flex items-center">
         <p class="text-[14px] lg:text-[18px] text-[#535862] font-[400]">
           <router-link to="/" class="hover:underline">
-            <span>Home</span></router-link
+            <span>{{ $t("blog.home") }}</span></router-link
           >
           <span class="px-2">></span>
           <router-link to="/blogs" class="hover:underline">
-            <span>Blog</span></router-link
+            <span>{{ $t("blog.heroTitle") }}</span></router-link
           >
           <span class="px-2">></span>
           <span class="text-[#195279] dark:text-[#FAFAFA]">{{
@@ -505,7 +505,9 @@ onBeforeUnmount(() => {
                 </p>
               </div>
               <div class="w-full flex justify-end">
-                <p class="text-[16px] text-[#B8B8B8] font-[400]">Account</p>
+                <p class="text-[16px] text-[#B8B8B8] font-[400]">
+                  {{ $t("blog.account") }}
+                </p>
               </div>
             </div>
           </div>
@@ -529,7 +531,11 @@ onBeforeUnmount(() => {
             <div class="w-full h-auto flex flex-col gap-y-4">
               <div class="w-full h-auto">
                 <p class="text-[#18AB53] font-[500]">
-                  Published {{ utils.fromISODate(blogDetail.created_at) }}
+                  {{
+                    $t("blog.published", {
+                      date: utils.fromISODate(blogDetail.created_at),
+                    })
+                  }}
                 </p>
               </div>
               <div class="w-full h-auto">
@@ -664,9 +670,9 @@ onBeforeUnmount(() => {
                         />
                       </div>
                       <div class="w-[70%] h-auto flex items-center">
-                        <span class="text-[14px] text-[#8C8C8C]"
-                          >Copy Link</span
-                        >
+                        <span class="text-[14px] text-[#8C8C8C]">{{
+                          $t("blog.copyLink")
+                        }}</span>
                       </div>
                     </div>
                     <div class="w-full h-[1px] bg-[#EBEBEB]" />
@@ -823,7 +829,11 @@ onBeforeUnmount(() => {
       <div class="w-full h-auto flex flex-col">
         <div class="w-full">
           <p class="text-[#374151] font-[500]">
-            Comments ({{ blogDetail?.comments_data?.length || 0 }})
+            {{
+              $t("blog.comments", {
+                count: blogDetail?.comments_data?.length || 0,
+              })
+            }}
           </p>
         </div>
         <form @submit.prevent="handleSubmitComment">
@@ -849,14 +859,14 @@ onBeforeUnmount(() => {
               @click="closeComment"
               class="w-auto h-auto bg-slate-300 text-[#FAFAFA] px-8 py-2 rounded-md"
             >
-              <p>Cancel</p>
+              <p>{{ $t("blog.cancel") }}</p>
             </button>
             <button
               aria-label="Send Comment"
               type="submit"
               class="w-auto h-auto bg-green-500 text-[#FAFAFA] px-8 py-2 rounded-md"
             >
-              <p>Send</p>
+              <p>{{ $t("blog.send") }}</p>
             </button>
           </div>
         </form>
@@ -1056,7 +1066,9 @@ onBeforeUnmount(() => {
               v-if="loginError"
               class="w-full h-auto flex justify-center animate__animated animate__fadeIn duration-300"
             >
-              <p class="text-red-500 font-[500]">Email Atau Password Salah</p>
+              <p class="text-red-500 font-[500]">
+                {{ $t("blog.loginInvalid") }}
+              </p>
             </div>
 
             <button
@@ -1064,7 +1076,9 @@ onBeforeUnmount(() => {
               type="submit"
               class="w-full h-auto bg-[#2AB857] py-1 lg:py-2 rounded-md"
             >
-              <span class="text-[#FFFFFF] text-[18px]">Send</span>
+              <span class="text-[#FFFFFF] text-[18px]">{{
+                $t("blog.send")
+              }}</span>
             </button>
           </form>
           <div
@@ -1073,7 +1087,7 @@ onBeforeUnmount(() => {
             <p>
               {{ $t("blog.noAccount") }}
               <button aria-label="Open Register" @click="openRegisterForm">
-                <span class="text-[#2AB857]">Sign Up</span>
+                <span class="text-[#2AB857]">{{ $t("blog.signUp") }}</span>
               </button>
             </p>
           </div>
@@ -1248,7 +1262,9 @@ onBeforeUnmount(() => {
               type="submit"
               class="w-full h-auto bg-[#2AB857] py-1 lg:py-2 rounded-md"
             >
-              <span class="text-[#FFFFFF] text-[18px]">Send</span>
+              <span class="text-[#FFFFFF] text-[18px]">{{
+                $t("blog.send")
+              }}</span>
             </button>
           </form>
           <div
@@ -1257,7 +1273,7 @@ onBeforeUnmount(() => {
             <p>
               {{ $t("blog.haveAccount") }}
               <button aria-label="Open Login" @click="openLoginForm">
-                <span class="text-[#2AB857]">Sign In</span>
+                <span class="text-[#2AB857]">{{ $t("blog.signIn") }}</span>
               </button>
             </p>
           </div>

@@ -437,7 +437,11 @@ const finalBlogs = computed(() => {
             class="w-full h-full flex flex-row items-center px-5 py-2 rounded-[5px] justify-between cursor-pointer select-none"
           >
             <p class="text-[#6C6C6C] dark:text-[#ADADAD]">
-              {{ selectedCategory }}
+              {{
+                selectedCategory === "All Articles"
+                  ? $t("blog.allArticles")
+                  : selectedCategory
+              }}
             </p>
             <ChevronDown
               :class="isCategoryOpen ? 'rotate-180 transition' : 'transition'"
@@ -455,7 +459,11 @@ const finalBlogs = computed(() => {
                 @click.stop="chooseCategory(category)"
                 class="px-5 py-2 hover:bg-white hover:text-[#17181A] text-[#6C6C6C] dark:text-[#ADADAD] cursor-pointer rounded-[5px]"
               >
-                {{ category.name }}
+                {{
+                  category.name === "All Articles"
+                    ? $t("blog.allArticles")
+                    : category.name
+                }}
               </div>
             </div>
           </div>
@@ -522,7 +530,7 @@ const finalBlogs = computed(() => {
                     ? utils.fromISODate(customDateRange.start) +
                       " - " +
                       utils.fromISODate(customDateRange.end)
-                    : "Start Date - End Date"
+                    : $t("blog.dateRangePlaceholder")
                 }}
               </span>
             </div>
@@ -782,9 +790,9 @@ const finalBlogs = computed(() => {
                             />
                           </div>
                           <div class="w-[70%] h-auto flex items-center">
-                            <span class="text-[14px] text-[#8C8C8C]"
-                              >Copy Link</span
-                            >
+                            <span class="text-[14px] text-[#8C8C8C]">{{
+                              $t("blog.copyLink")
+                            }}</span>
                           </div>
                         </div>
                         <div class="w-full h-[1px] bg-[#EBEBEB]" />
@@ -890,11 +898,15 @@ const finalBlogs = computed(() => {
     <p>
       {{ $t("blog.noResults") }}
       <template v-if="selectedCategory !== 'All Articles'">
-        pada kategori <strong>{{ selectedCategory }}</strong>
+        {{ $t("blog.inCategory") }} <strong>{{ selectedCategory }}</strong>
       </template>
       <template v-if="customDateRange.start && customDateRange.end">
-        pada rentang waktu {{ customDateRange.start }} -
-        {{ customDateRange.end }}
+        {{
+          $t("blog.inDateRange", {
+            start: customDateRange.start,
+            end: customDateRange.end,
+          })
+        }}
       </template>
     </p>
   </div>
@@ -912,11 +924,15 @@ const finalBlogs = computed(() => {
     <p class="text-center text-[#6E6E6E]">
       {{ $t("blog.noArticles") }}
       <template v-if="selectedCategory !== 'All Articles'">
-        pada kategori <strong>{{ selectedCategory }}</strong>
+        {{ $t("blog.inCategory") }} <strong>{{ selectedCategory }}</strong>
       </template>
       <template v-if="customDateRange.start && customDateRange.end">
-        dalam rentang tanggal {{ customDateRange.start }} -
-        {{ customDateRange.end }}
+        {{
+          $t("blog.inDateRange", {
+            start: customDateRange.start,
+            end: customDateRange.end,
+          })
+        }}
       </template>
     </p>
   </div>
@@ -1055,9 +1071,9 @@ const finalBlogs = computed(() => {
                             />
                           </div>
                           <div class="w-[70%] h-auto flex items-center">
-                            <span class="text-[14px] text-[#8C8C8C]"
-                              >Copy Link</span
-                            >
+                            <span class="text-[14px] text-[#8C8C8C]">{{
+                              $t("blog.copyLink")
+                            }}</span>
                           </div>
                         </div>
                         <div class="w-full h-[1px] bg-[#EBEBEB]" />
@@ -1247,7 +1263,7 @@ const finalBlogs = computed(() => {
                       <p
                         class="text-[10px] sm:text-[14px] text-[#535862] dark:text-[#637381]"
                       >
-                        Author:
+                        {{ $t("blog.author") }}
                         <span class="font-[600]">{{
                           newestBlog.author_name
                         }}</span>
@@ -1327,7 +1343,9 @@ const finalBlogs = computed(() => {
                             />
                           </div>
                           <div class="w-[70%] h-auto flex items-center">
-                            <span class="text-[14px]">Copy Link</span>
+                            <span class="text-[14px]">{{
+                              $t("blog.copyLink")
+                            }}</span>
                           </div>
                         </div>
                         <div class="w-full h-[1px] bg-[#EBEBEB]" />
@@ -1636,7 +1654,12 @@ const finalBlogs = computed(() => {
       class="w-full h-auto mb-2 lg:mb-4 text-sm text-[#6E6E6E] px-8 lg:px-0 mt-20 md:mt-0 lg:mt-14 relative z-0"
     >
       <p class="text-[20px] font-[400]">
-        Page {{ pagination.current_page }} of {{ pagination.last_page }}
+        {{
+          $t("blog.pageOf", {
+            current: pagination.current_page,
+            last: pagination.last_page,
+          })
+        }}
       </p>
     </div>
 
@@ -1779,7 +1802,9 @@ const finalBlogs = computed(() => {
                           />
                         </div>
                         <div class="w-[70%] h-auto flex items-center">
-                          <span class="text-[14px]">Copy Link</span>
+                          <span class="text-[14px]">{{
+                            $t("blog.copyLink")
+                          }}</span>
                         </div>
                       </div>
                       <div class="w-full h-[1px] bg-[#EBEBEB]" />

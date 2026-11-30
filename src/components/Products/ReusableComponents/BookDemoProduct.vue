@@ -38,7 +38,7 @@ defineProps({
             <p
               class="text-[#FAFAFA] font-[500] text-[10px] md:text-[20px] lg:text-[24px]"
             >
-              Request Demo Now!
+              {{ $t("products.shared.requestDemoNow") }}
             </p>
           </div>
         </div>
@@ -58,7 +58,7 @@ defineProps({
                   <p
                     class="font-[500] text-[10px] md:text-[19px] lg:text-[24px]"
                   >
-                    Book a Demo
+                    {{ $t("products.shared.bookDemo") }}
                   </p>
                   <svg
                     class="w-6 h-6 md:w-12 md:h-12"
@@ -97,7 +97,7 @@ defineProps({
           </p>
         </div>
         <div class="w-full h-auto">
-          <p class="text-[#FAFAFA] font-[500] text-[12px]">Request Demo Now!</p>
+          <p class="text-[#FAFAFA] font-[500] text-[12px]">{{ $t("products.shared.requestDemoNow") }}</p>
         </div>
       </div>
     </div>
@@ -116,7 +116,7 @@ defineProps({
               `w-full h-full flex items-center justify-center gap-x-2 md:gap-x-2 ${colorarrow}`,
             ]"
           >
-            <p class="font-[500] text-[12px]">Book a Demo</p>
+            <p class="font-[500] text-[12px]">{{ $t("products.shared.bookDemo") }}</p>
             <svg
               class="w-6 h-6"
               viewBox="0 0 48 48"

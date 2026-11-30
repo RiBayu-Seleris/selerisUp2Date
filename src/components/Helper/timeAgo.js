@@ -22,7 +22,7 @@ export function timeAgo2(dateString) {
 }
 
 // src/components/Helper/timeAgo2.js
-export function timeAgo(dateString) {
+export function timeAgo(dateString, t) {
   if (!dateString) return "-";
 
   const date = new Date(dateString);
@@ -42,10 +42,10 @@ export function timeAgo(dateString) {
   const months = Math.floor(days / 30);
   const years = Math.floor(days / 365);
 
-  if (years > 0) return `${years} tahun yang lalu`;
-  if (months > 0) return `${months} bulan yang lalu`;
-  if (days > 0) return `${days} hari yang lalu`;
-  if (hours > 0) return `${hours} jam yang lalu`;
-  if (minutes > 0) return `${minutes} menit yang lalu`;
-  return "Baru saja";
+  if (years > 0) return t("misc.timeAgo.years", years);
+  if (months > 0) return t("misc.timeAgo.months", months);
+  if (days > 0) return t("misc.timeAgo.days", days);
+  if (hours > 0) return t("misc.timeAgo.hours", hours);
+  if (minutes > 0) return t("misc.timeAgo.minutes", minutes);
+  return t("misc.timeAgo.justNow");
 }

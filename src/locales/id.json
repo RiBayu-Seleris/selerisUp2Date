@@ -33,8 +33,8 @@
       "technology": "Teknologi",
       "whyUs": "Kenapa Kami"
     },
-    "resources": "Resources",
-    "newBadge": "NEW",
+    "resources": "Sumber Daya",
+    "newBadge": "BARU",
     "resource_items": {
       "blogs": {
         "title": "Blog",
@@ -529,7 +529,8 @@
       "terms": "Syarat & Ketentuan",
       "privacy": "Kebijakan Privasi",
       "security": "Keamanan"
-    }
+    },
+    "poweredBy": "Didukung oleh Seleris Meditekno Internasional"
   },
   "underConstruction": {
     "title": "Sedang Dalam Pengembangan",
@@ -1030,7 +1031,10 @@
           "name": "Ibu Maya",
           "location": "Depok"
         }
-      ]
+      ],
+      "requestDemoNow": "Ajukan Demo Sekarang!",
+      "bookDemo": "Jadwalkan Demo",
+      "download": "Unduh"
     },
     "assure": {
       "hero": {
@@ -1127,7 +1131,7 @@
           "description": "Lengkapi data diri dengan cepat. Pindai KTP untuk mengisi nama, NIK, tanggal lahir, dan jenis kelamin secara otomatis."
         },
         {
-          "title": "Face Scan",
+          "title": "Pindai Wajah",
           "description": "Pindai wajah selama 30 detik untuk memeriksa kondisi kesehatan secara instan, tanpa alat tambahan."
         },
         {
@@ -1232,11 +1236,11 @@
               "description": "Shield memanfaatkan teknologi Remote Photoplethysmography (rPPG) untuk mengevaluasi berbagai tanda vital yang menggambarkan kondisi kesehatan nasabah."
             },
             {
-              "title": "Artificial Intelligence",
+              "title": "Kecerdasan Buatan",
               "description": "Shield memakai algoritma AI untuk mengevaluasi keputusan underwriting dan memberikan rekomendasi pertanggungan yang menyeluruh."
             },
             {
-              "title": "Machine Learning",
+              "title": "Pembelajaran Mesin",
               "description": "Machine learning menyaring gangguan gerakan dan pencahayaan untuk mengekstrak sinyal rPPG bagi prediksi kesehatan."
             },
             {
@@ -1426,9 +1430,9 @@
   },
   "creditPage": {
     "hero": {
-      "title1": "AI Powered ",
-      "title2": "Credit Life",
-      "title3": "Underwriting Intelligence",
+      "title1": "Underwriting ",
+      "title2": "Asuransi Jiwa Kredit",
+      "title3": "Cerdas Berbasis AI",
       "descBefore": "Arahkan kamera ke wajah Anda dan biarkan",
       "descHighlight": "kecerdasan buatan",
       "descAfter": "yang bekerja.",
@@ -1450,7 +1454,7 @@
       "footnote": "Parameter-parameter ini diolah menggunakan teknologi AI untuk membangun model penilaian risiko yang komprehensif dan konsisten, sehingga potensi risiko kesehatan yang belum terdeteksi dapat diidentifikasi lebih dini dan objektif.",
       "items": [
         {
-          "title": "Vital Signs",
+          "title": "Tanda Vital",
           "description": "Dengan teknologi facial scanning, AI menganalisis tanda vital dan menilai kondisi kesehatan secara cepat"
         },
         {
@@ -1468,30 +1472,30 @@
       "title2": "Seleris Credit",
       "items": [
         {
-          "title": "Extra Mortality Calculation",
+          "title": "Perhitungan Extra Mortality",
           "description": "Menghasilkan nilai extra mortality secara kuantitatif dan berbasis data."
         },
         {
-          "title": "Prudent & Objective Risk Assessment",
+          "title": "Penilaian Risiko yang Prudent & Objektif",
           "description": "Mengurangi subjektivitas, meningkatkan konsistensi, dan memperkuat tata kelola risiko."
         },
         {
-          "title": "Faster Time to Yes / No",
+          "title": "Keputusan Ya / Tidak Lebih Cepat",
           "description": "Mempercepat proses persetujuan kredit yang membutuhkan proteksi asuransi jiwa kredit."
         }
       ],
-      "decisionTitle": "Automated Underwriting Decision",
+      "decisionTitle": "Keputusan Underwriting Otomatis",
       "decisionSubtitle1": "Menentukan keputusan underwriting secara",
       "decisionSubtitle2": "real time:",
       "decisions": [
         {
-          "title": "Accepted - Standard"
+          "title": "Diterima - Standar"
         },
         {
-          "title": "Accepted - Sub Standard"
+          "title": "Diterima - Sub Standar"
         },
         {
-          "title": "Declined"
+          "title": "Ditolak"
         }
       ]
     },
@@ -1522,10 +1526,14 @@
       "requestDemo": "Ajukan Demo"
     },
     "cta": {
-      "title1": "Smarter Risk. Faster Decision.",
-      "title2": "Sustainable Protection",
+      "title1": "Risiko Lebih Cerdas. Keputusan Lebih Cepat.",
+      "title2": "Perlindungan Berkelanjutan",
       "subtitle": "Ajukan Demo Sekarang!",
       "button": "Jadwalkan Demo"
+    },
+    "intro": {
+      "highlight": "Seleris Credit adalah platform underwriting",
+      "rest": "asuransi jiwa kredit berbasis Artificial Intelligence (AI) yang dirancang untuk membantu perusahaan asuransi dan lembaga keuangan mengambil keputusan risiko secara lebih cepat, akurat, dan prudent."
     }
   },
   "about": {
@@ -1623,7 +1631,8 @@
         {
           "text": "Ia tetap menjadi kekuatan dinamis di industri, aktif merintis inovasi baru di persimpangan layanan kesehatan, asuransi, dan keuangan. Ia berperan sebagai penasihat strategis tingkat tinggi dan memegang posisi tata kelola senior di sektor asuransi, reasuransi, dan konsultansi risiko. Sebagai aktuaris, Rinaldi adalah figur sentral yang memahami fondasi industri sekaligus aktif membangun masa depannya."
         }
-      ]
+      ],
+      "brainsBefore": "Otak di Balik"
     }
   },
   "team": {
@@ -1654,7 +1663,8 @@
         "subtitle": "Mengembangkan teknologi berbasis AI yang cerdas, skalabel, dan andal.",
         "description": "Tim engineering adalah tulang punggung teknologi Seleris, bertanggung jawab mengembangkan dan memelihara platform berbasis AI kami dengan fokus pada performa, skalabilitas, dan keamanan, sekaligus terus berinovasi agar solusi kami selalu selangkah di depan kebutuhan industri dan memberi nilai nyata bagi pengguna."
       }
-    ]
+    ],
+    "positionTeam": "Tim {title}"
   },
   "services": {
     "eyebrow": "Layanan",
@@ -1725,7 +1735,9 @@
     "incompleteText": "Nama, email, dan pesan wajib diisi.",
     "tooManyText": "Anda mengirim beberapa pesan dalam waktu singkat. Tunggu satu menit sebelum mencoba lagi.",
     "sending": "Mengirim...",
-    "notAvailableText": "Formulir ini belum tersedia — tim kami masih menyiapkannya. Sementara ini Anda bisa menghubungi kami lewat WhatsApp atau telepon yang tertera di samping formulir."
+    "notAvailableText": "Formulir ini belum tersedia — tim kami masih menyiapkannya. Sementara ini Anda bisa menghubungi kami lewat WhatsApp atau telepon yang tertera di samping formulir.",
+    "emailLabel": "Email:",
+    "messageLabel": "Pesan:"
   },
   "bookDemo": {
     "submit": "Kirim",
@@ -1737,7 +1749,13 @@
     "incompleteTitle": "Lengkapi dulu formulirnya",
     "incompleteText": "Nama depan, email, dan produk wajib diisi.",
     "tooManyText": "Anda mengirim beberapa permintaan dalam waktu singkat. Tunggu satu menit sebelum mencoba lagi.",
-    "notAvailableText": "Pemesanan demo belum tersedia — tim kami masih menyiapkannya. Sementara ini silakan hubungi kami secara langsung."
+    "notAvailableText": "Pemesanan demo belum tersedia — tim kami masih menyiapkannya. Sementara ini silakan hubungi kami secara langsung.",
+    "consent": "Dengan mengirim formulir ini, informasi Anda akan diproses sesuai dengan",
+    "privacyPolicy": "Kebijakan Privasi kami.",
+    "country": "Negara",
+    "selectCountry": "Pilih Negara",
+    "product": "Produk",
+    "selectProduct": "Pilih Produk"
   },
   "blog": {
     "heroTitle": "Blog",
@@ -1776,7 +1794,21 @@
     "sessionExpiredText": "Silakan masuk lagi untuk melanjutkan.",
     "loadErrorTitle": "Artikel belum bisa dimuat",
     "loadErrorText": "Server kami sedang tidak merespons. Periksa koneksi internet Anda, lalu coba lagi.",
-    "retry": "Coba lagi"
+    "retry": "Coba lagi",
+    "copyLink": "Salin Tautan",
+    "allArticles": "Semua Artikel",
+    "dateRangePlaceholder": "Tanggal Mulai - Tanggal Akhir",
+    "inCategory": "pada kategori",
+    "inDateRange": "pada rentang waktu {start} - {end}",
+    "author": "Penulis:",
+    "pageOf": "Halaman {current} dari {last}",
+    "home": "Beranda",
+    "account": "Akun",
+    "published": "Diterbitkan {date}",
+    "comments": "Komentar ({count})",
+    "cancel": "Batal",
+    "send": "Kirim",
+    "loginInvalid": "Email atau kata sandi salah"
   },
   "careers": {
     "academic_transcript": "Transkrip Nilai",
@@ -1849,7 +1881,8 @@
     "declaration3": "Saya bersedia menjalani proses pemeriksaan latar belakang sesuai ketentuan yang berlaku.",
     "fileInvalidTitle": "Berkas tidak bisa dipakai",
     "fileWrongTypeText": "Hanya berkas {types} yang diterima.",
-    "fileTooLargeText": "Ukuran berkas maksimal {max} MB. Berkas Anda {size} MB."
+    "fileTooLargeText": "Ukuran berkas maksimal {max} MB. Berkas Anda {size} MB.",
+    "growWith": "Berkembang Bersama"
   },
   "technology": {
     "sci": [
@@ -2023,7 +2056,17 @@
     "leadershipMobile2": "serta rekam jejak",
     "leadershipMobile3": "keberhasilan yang teruji.",
     "perScanDirect": "± Rp 45.000 / scan",
-    "perScanNetwork": "± Rp 30.000 / scan"
+    "perScanNetwork": "± Rp 30.000 / scan",
+    "howApplicationWork": "Cara Kerja Aplikasi",
+    "securityAt": "Di",
+    "timeAgo": {
+      "years": "{n} tahun yang lalu",
+      "months": "{n} bulan yang lalu",
+      "days": "{n} hari yang lalu",
+      "hours": "{n} jam yang lalu",
+      "minutes": "{n} menit yang lalu",
+      "justNow": "Baru saja"
+    }
   },
   "apply": {
     "steps": [
@@ -2158,8 +2201,8 @@
     },
     {
       "titleBefore": "Penghargaan Sertifikasi ISO",
-      "subtitleBefore": "Medical Devices Quality Management System",
-      "titleAfter": "ISO 13485:2016 Certification",
+      "subtitleBefore": "Sistem Manajemen Mutu Alat Kesehatan",
+      "titleAfter": "Sertifikasi ISO 13485:2016",
       "description": "PT. Seleris Meditekno Internasional memegang sertifikasi ISO 13485:2016 (No. JHSBDTCU20251105IDNMD1T3) untuk manajemen mutu perangkat lunak alat kesehatan, mencakup perancangan, pengembangan, dan pemeliharaan solusi kesehatan berbasis AI dengan mengutamakan keamanan dan keandalan."
     }
   ],

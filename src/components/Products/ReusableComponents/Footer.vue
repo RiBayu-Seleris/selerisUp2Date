@@ -113,7 +113,7 @@ const connectColor = computed(() => {
                 <p
                   class="text-base md:text-[18px] lg:text-[16px] text-[#195279] font-[400] lg:leading-snug"
                 >
-                  Powered by Seleris Meditekno International
+                  {{ $t("footer.poweredBy") }}
                 </p>
               </div>
             </div>
@@ -161,7 +161,7 @@ const connectColor = computed(() => {
           </div>
         </div>
         <FooterProducts
-          title="Products"
+          :title="$t('footer.products')"
           target="_blank"
           class="order-2 mt-8 lg:mt-0"
         />
@@ -169,7 +169,7 @@ const connectColor = computed(() => {
           <p
             class="text-[#195279] text-[24px] lg:text-[20px] xl:text-[22px] font-medium"
           >
-            Company
+            {{ $t("footer.company") }}
           </p>
           <router-link
             v-for="(company, index) in companyList"
@@ -187,7 +187,7 @@ const connectColor = computed(() => {
                   <component :is="company.icon" />
                 </span>
               </span>
-              {{ company.name }}
+              {{ $t("footer.company_items." + company.key) }}
             </span>
           </router-link>
         </div>
@@ -198,7 +198,7 @@ const connectColor = computed(() => {
           <p
             class="text-[#195279] dark:text-[#FAFAFA] text-[24px] lg:text-[20px] xl:text-[22px] font-medium pb-0"
           >
-            Get The App
+            {{ $t("footer.getTheApp") }}
           </p>
           <div
             :class="
@@ -258,7 +258,7 @@ const connectColor = computed(() => {
           <p
             class="text-[#195279] text-[24px] lg:text-[20px] xl:text-[22px] font-medium lg:col-span-4"
           >
-            Stay Connects
+            {{ $t("footer.stayConnects") }}
           </p>
           <div class="grid grid-cols-2 gap-x-6 gap-y-5 mt-4 lg:contents">
             <div class="flex flex-col gap-1">
@@ -290,7 +290,7 @@ const connectColor = computed(() => {
             </div>
             <div class="flex flex-col gap-1">
               <p class="text-[#343F52] font-[500] text-[14px] xl:text-[16px]">
-                Phone
+                {{ $t("footer.phone") }}
               </p>
               <a
                 href="tel:+622178835193"
@@ -303,7 +303,7 @@ const connectColor = computed(() => {
             </div>
             <div class="flex flex-col gap-1">
               <p class="text-[#343F52] font-[500] text-[14px] xl:text-[16px]">
-                E-Mail
+                {{ $t("footer.email") }}
               </p>
               <a
                 href="mailto:info@seleris.ai"
@@ -327,7 +327,7 @@ const connectColor = computed(() => {
         <p
           class="text-[12px] lg:text-[14px] xl:text-[16px] dark:text-[#FAFAFA]/40 font-[400]"
         >
-          © 2023 Seleris Asia Pacific Technology. All rights reserved
+          {{ $t("footer.copyright") }}
         </p>
       </div>
     </div>

@@ -157,7 +157,7 @@ function getLogoSize(width, height) {
           >
             <span
               class="text-[10px] sm:text-[12px] md:text-[14px] lg:text-[17px]"
-              >View product</span
+              >{{ $t("home.productOrbit.viewProduct") }}</span
             >
             <svg
               class="w-[0.9rem] h-[0.9rem] sm:w-[1.1rem] sm:h-[1.1rem] md:w-[1.2rem] md:h-[1.2rem] lg:w-[1.4rem] lg:h-[1.4rem] ml-1 self-center"
