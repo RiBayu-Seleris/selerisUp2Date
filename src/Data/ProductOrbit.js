@@ -99,4 +99,14 @@ export const productOrbit = [
     logoWidth: 160,
     logoHeight: 33,
   },
+  {
+    key: "doctex",
+    name: "Doctex",
+    url: "https://doctex.id/",
+    logo: "doctex.webp",
+    darkLogo: "doctex.webp",
+    color: "#4B1C8F",
+    logoWidth: 140,
+    logoHeight: 46,
+  },
 ];

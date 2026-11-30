@@ -182,4 +182,24 @@ export const bannerLists = [
       base: 24,
     },
   },
+  {
+    banner: "Doctex.webp",
+    key: "doctex",
+    logo: "doctex.webp",
+    darklogo: "doctex.webp",
+    linelightcolor: "#4B1C8F",
+    url: "https://doctex.id/",
+    logoWidth: {
+      lg: 160,
+      md: 110,
+      sm: 110,
+      base: 80,
+    },
+    logoHeight: {
+      lg: 48,
+      md: 32,
+      sm: 32,
+      base: 24,
+    },
+  },
 ];
