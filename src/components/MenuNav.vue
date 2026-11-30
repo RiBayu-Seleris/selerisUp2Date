@@ -110,18 +110,32 @@ onUnmounted(() => {
           class="w-full h-auto p-[1px] dark:bg-gradient-to-r dark:from-[#565656]/0 dark:to-[#BCBCBC]/50 rounded-2xl shadow-lg"
         >
           <div
-            class="flex flex-col w-auto bg-white p-4 rounded-2xl shadow-lg gap-5 dark:bg-[#1D2426]"
+            class="flex flex-col w-[300px] bg-white p-2 rounded-2xl shadow-lg gap-1 dark:bg-[#1D2426]"
           >
             <Navlink
               v-for="(about, index) in aboutList"
               :key="index"
               :href="about.url"
-              class="flex justify-start items-start text-start w-[300px] text-animate-hover dark:dark-text-animate-hover"
+              class="group w-full"
             >
-              <span
-                class="text-[15px] font-[500] text-[#9CA3AF] dark:text-[#FAFAFA]"
-                >{{ $t("nav.about_items." + about.key) }}</span
+              <div
+                class="flex items-center gap-3.5 w-full rounded-xl px-3 py-2.5 transition-colors duration-200"
+                :class="
+                  route.path === about.url
+                    ? 'bg-[#1AB24F]/[0.08] dark:bg-white/[0.06]'
+                    : 'group-hover:bg-[#F3F4F6] dark:group-hover:bg-white/[0.05]'
+                "
               >
+                <span
+                  class="w-9 h-9 shrink-0 rounded-[10px] p-2 flex items-center justify-center bg-[#F3F4F6] text-[#6B7280] group-hover:text-[#159447] dark:bg-white/[0.06] dark:text-[#C9C9C9] transition-colors duration-200"
+                >
+                  <component :is="about.icon" />
+                </span>
+                <span
+                  class="text-[15px] font-[600] text-[#1F2937] dark:text-[#FAFAFA]"
+                  >{{ $t("nav.about_items." + about.key) }}</span
+                >
+              </div>
             </Navlink>
           </div>
         </div>
@@ -235,18 +249,32 @@ onUnmounted(() => {
           class="w-full h-auto p-[1px] dark:bg-gradient-to-r dark:from-[#565656]/0 dark:to-[#BCBCBC]/50 rounded-2xl shadow-lg"
         >
           <div
-            class="flex flex-col w-auto bg-white p-4 rounded-2xl shadow-lg gap-5 dark:bg-[#1D2426]"
+            class="flex flex-col w-[320px] bg-white p-2 rounded-2xl shadow-lg gap-1 dark:bg-[#1D2426]"
           >
             <Navlink
               v-for="(technology, index) in technologyList"
               :key="index"
               :href="technology.url"
-              class="flex justify-start items-start text-start w-[300px] text-animate-hover dark:dark-text-animate-hover"
+              class="group w-full"
             >
-              <span
-                class="text-[15px] font-[500] text-[#9CA3AF] dark:text-[#FAFAFA]"
-                >{{ technology.name }}</span
+              <div
+                class="flex items-center gap-3.5 w-full rounded-xl px-3 py-2.5 transition-colors duration-200"
+                :class="
+                  route.path === technology.url
+                    ? 'bg-[#1AB24F]/[0.08] dark:bg-white/[0.06]'
+                    : 'group-hover:bg-[#F3F4F6] dark:group-hover:bg-white/[0.05]'
+                "
               >
+                <span
+                  class="w-9 h-9 shrink-0 rounded-[10px] p-2 flex items-center justify-center bg-[#F3F4F6] text-[#6B7280] group-hover:text-[#159447] dark:bg-white/[0.06] dark:text-[#C9C9C9] transition-colors duration-200"
+                >
+                  <component :is="technology.icon" />
+                </span>
+                <span
+                  class="text-[15px] font-[600] text-[#1F2937] dark:text-[#FAFAFA]"
+                  >{{ technology.name }}</span
+                >
+              </div>
             </Navlink>
           </div>
         </div>

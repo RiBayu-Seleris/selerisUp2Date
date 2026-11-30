@@ -180,19 +180,24 @@ onUnmounted(() => {
                     v-if="isAboutOpen"
                     class="w-full h-auto grid grid-cols-2 mt-0.5 sm:mt-3 md:mt-2.5 gap-x-2 gap-y-1 sm:gap-y-2.5 md:gap-y-3"
                   >
-                    <div
+                    <Navlink
                       v-for="(about, index) in aboutList"
                       :key="index"
-                      class="w-full h-auto"
+                      :href="about.url"
+                      class="w-full"
                     >
-                      <Navlink :href="about.url">
-                        <p
-                          class="text-[12px] sm:text-[16px] font-[500] text-[#8E98A8] dark:text-[#8E98A8]"
+                      <div class="flex items-center gap-2 sm:gap-3 w-full py-1">
+                        <span
+                          class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-lg p-1.5 sm:p-2 flex items-center justify-center bg-[#F3F4F6] text-[#6B7280] dark:bg-white/[0.06] dark:text-[#C9C9C9]"
                         >
-                          {{ $t("nav.about_items." + about.key) }}
-                        </p>
-                      </Navlink>
-                    </div>
+                          <component :is="about.icon" />
+                        </span>
+                        <span
+                          class="min-w-0 flex-1 text-[12px] sm:text-[16px] font-[500] text-[#4B5563] dark:text-[#E5E7EB]"
+                          >{{ $t("nav.about_items." + about.key) }}</span
+                        >
+                      </div>
+                    </Navlink>
                   </div>
                 </transition>
               </div>
@@ -319,21 +324,26 @@ onUnmounted(() => {
                 <transition name="fade">
                   <div
                     v-if="isTechnologyOpen"
-                    class="w-full h-auto grid grid-cols-2 mt-0.5 sm:mt-3 md:mt-2.5 gap-x-2 gap-y-1 sm:gap-y-2.5 md:gap-y-3"
+                    class="w-full h-auto flex flex-col mt-1.5 sm:mt-3 md:mt-2.5 gap-y-1.5 sm:gap-y-2.5"
                   >
-                    <div
+                    <Navlink
                       v-for="(technology, index) in technologyList"
                       :key="index"
-                      class="w-full h-auto"
+                      :href="technology.url"
+                      class="w-full"
                     >
-                      <Navlink :href="technology.url">
-                        <p
-                          class="text-[12px] sm:text-[16px] font-[500] text-[#8E98A8] dark:text-[#8E98A8]"
+                      <div class="flex items-center gap-3 w-full py-1">
+                        <span
+                          class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-lg p-1.5 sm:p-2 flex items-center justify-center bg-[#F3F4F6] text-[#6B7280] dark:bg-white/[0.06] dark:text-[#C9C9C9]"
                         >
-                          {{ technology.name }}
-                        </p>
-                      </Navlink>
-                    </div>
+                          <component :is="technology.icon" />
+                        </span>
+                        <span
+                          class="min-w-0 flex-1 text-[13px] sm:text-[16px] font-[500] text-[#4B5563] dark:text-[#E5E7EB]"
+                          >{{ technology.name }}</span
+                        >
+                      </div>
+                    </Navlink>
                   </div>
                 </transition>
               </div>
