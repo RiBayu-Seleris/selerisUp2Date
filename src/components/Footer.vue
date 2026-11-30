@@ -150,7 +150,7 @@ import FooterProducts from "@/components/FooterProducts.vue";
           </div>
         </div>
         <div
-          class="order-4 lg:order-5 lg:col-span-4 lg:grid lg:grid-cols-subgrid lg:gap-x-0 lg:gap-y-4 lg:items-start mt-8 lg:mt-12 pt-6 lg:py-8 border-t border-[#d8dee4]"
+          class="order-4 lg:order-5 lg:col-span-4 lg:grid lg:grid-cols-subgrid lg:gap-y-4 lg:items-start mt-8 lg:mt-12 pt-6 lg:py-8 border-t border-[#d8dee4]"
         >
           <p
             class="text-[#195279] dark:text-[#FAFAFA] text-[24px] lg:text-[20px] xl:text-[22px] font-medium lg:col-span-4"
