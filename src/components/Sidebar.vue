@@ -22,6 +22,7 @@ const route = useRoute();
 
 // Di dalam setup() atau <script setup>
 const isHovered = ref(null);
+const hoveredProduct = ref(null);
 
 const isDark = ref(document.documentElement.classList.contains("dark"));
 
@@ -230,21 +231,56 @@ onUnmounted(() => {
                 <transition name="fade">
                   <div
                     v-if="isProductOpen"
-                    class="w-full h-auto grid grid-cols-2 mt-0.5 sm:mt-3 md:mt-2.5 gap-x-2 gap-y-1 sm:gap-y-2.5 md:gap-y-3"
+                    class="w-full h-auto grid grid-cols-2 mt-1.5 sm:mt-3 md:mt-2.5 gap-x-2 gap-y-1.5 sm:gap-y-2.5"
                   >
-                    <div
+                    <Navlink
                       v-for="(product, index) in productList"
                       :key="index"
-                      class="w-full h-auto"
+                      :href="product.url"
+                      class="flex justify-start items-start group transition-all duration-300 cursor-pointer"
                     >
-                      <Navlink :href="product.url">
-                        <p
-                          class="text-[12px] sm:text-[16px] font-[500] text-[#8E98A8] dark:text-[#8E98A8]"
+                      <div
+                        class="w-full h-auto flex flex-row gap-x-2 sm:gap-x-3 items-center p-1.5 sm:p-2 rounded-md transition-colors duration-200"
+                        :style="{
+                          backgroundColor:
+                            hoveredProduct === index
+                              ? product.color + '1F'
+                              : '',
+                        }"
+                        @mouseenter="hoveredProduct = index"
+                        @mouseleave="hoveredProduct = null"
+                      >
+                        <div
+                          class="w-8 h-8 shrink-0 rounded-md flex justify-center items-center p-1.5"
+                          :style="{
+                            backgroundColor: isDark
+                              ? 'rgba(255, 255, 255, 0.92)'
+                              : product.color + '1A',
+                          }"
                         >
-                          {{ product.name }}
-                        </p>
-                      </Navlink>
-                    </div>
+                          <img
+                            :src="`/assets/images/product-icon/${product.icon}`"
+                            alt=""
+                            class="w-full h-full object-contain"
+                          />
+                        </div>
+                        <span
+                          class="flex-1 min-w-0 text-[12px] sm:text-[14px] font-[600] text-[#374151] dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-br dark:from-[#FAFAFA] dark:via-[#D4D4D4] dark:to-[#AAAAAA]"
+                          >{{ product.name }}</span
+                        >
+                        <span
+                          class="hidden sm:block w-7 h-7 shrink-0 transition-colors duration-200"
+                          :style="{
+                            color:
+                              hoveredProduct === index
+                                ? product.color
+                                : '#C9C9C9',
+                          }"
+                        >
+                          <ArrowRight class="w-full h-full" />
+                        </span>
+                      </div>
+                    </Navlink>
                   </div>
                 </transition>
               </div>

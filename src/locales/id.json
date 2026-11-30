@@ -552,6 +552,7 @@
       "proper": "Dari identifikasi properti hingga penilaian risiko, PROPER membantu Anda mengambil keputusan yang lebih tepat.",
       "selfit": "Kenali indikator kesehatan tubuh dan temukan panduan wellness personal dengan SELFIT+, platform wellness berbantuan AI.",
       "selora": "Teknologi analisis wajah berbasis AI untuk membantu memahami karakteristik kulit melalui wawasan yang terukur dan personal.",
+      "aurora": "Ekosistem kesehatan modern butuh kecerdasan yang terpadu. Standar baru Smart TPA: klaim presisi, biaya lebih terkendali.",
       "credit": "Seleris Credit adalah platform underwriting asuransi jiwa kredit berbasis AI yang mengubah cara perusahaan asuransi dan lembaga keuangan menilai risiko mortalitas debitur."
     },
     "partners": {
@@ -620,6 +621,48 @@
       "title": "Algoritma AI dan Machine Learning",
       "highlight": "Algoritma AI dan ML kami",
       "body": "melakukan penilaian risiko secara mendalam, mempertimbangkan berbagai faktor dan nuansa yang memengaruhi hasil. Analisis canggih ini memungkinkan kami memberikan panduan dan rekomendasi yang sesuai kebutuhan"
+    },
+    "aiLayers": {
+      "label": "Animasi alur AI: wajah dipindai, sinyalnya diolah AI dan machine learning, lalu keluar skor kesehatan",
+      "steps": {
+        "scan": "Pindai wajah",
+        "ai": "AI & ML menilai risiko",
+        "result": "Hasil"
+      },
+      "checks": {
+        "light": "PENCAHAYAAN",
+        "distance": "JARAK WAJAH",
+        "motion": "GERAKAN"
+      },
+      "face": "WAJAH",
+      "forehead": "DAHI",
+      "cheek": "PIPI",
+      "rgb": "SINYAL RGB",
+      "rppg": "SINYAL rPPG",
+      "filter": "penyaringan &",
+      "noise": "reduksi derau",
+      "outputs": {
+        "hrv": "HRV",
+        "pulse": "DENYUT NADI",
+        "resp": "LAJU NAPAS",
+        "stress": "STRES"
+      },
+      "units": {
+        "hrv": "ms",
+        "pulse": "bpm",
+        "resp": "/mnt"
+      },
+      "stressLevels": {
+        "low": "Rendah",
+        "moderate": "Sedang",
+        "high": "Tinggi"
+      },
+      "score": "SKOR KESEHATAN",
+      "levels": {
+        "good": "BAIK",
+        "fair": "CUKUP",
+        "poor": "KURANG"
+      }
     },
     "technology": {
       "eyebrow": "Teknologi",
@@ -726,7 +769,7 @@
       }
     },
     "blogs": {
-      "eyebrow": "Blog",
+      "eyebrow": "Blogs",
       "title": "Kabar Terbaru Seleris",
       "more": "Berita Lainnya",
       "linkCopied": "Link berhasil disalin!"

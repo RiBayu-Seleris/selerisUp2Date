@@ -89,4 +89,14 @@ export const productOrbit = [
     logoWidth: 147,
     logoHeight: 44,
   },
+  {
+    key: "aurora",
+    name: "Aurora",
+    url: "https://auroracare.ai/",
+    logo: "aurora.webp",
+    darkLogo: "aurora.webp",
+    color: "#16D2A4",
+    logoWidth: 160,
+    logoHeight: 33,
+  },
 ];

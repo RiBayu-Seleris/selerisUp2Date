@@ -162,4 +162,24 @@ export const bannerLists = [
       base: 24,
     },
   },
+  {
+    banner: "Aurora.webp",
+    key: "aurora",
+    logo: "aurora.webp",
+    darklogo: "aurora.webp",
+    linelightcolor: "#16D2A4",
+    url: "https://auroracare.ai/",
+    logoWidth: {
+      lg: 160,
+      md: 110,
+      sm: 110,
+      base: 80,
+    },
+    logoHeight: {
+      lg: 48,
+      md: 32,
+      sm: 32,
+      base: 24,
+    },
+  },
 ];

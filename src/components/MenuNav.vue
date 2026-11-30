@@ -33,6 +33,7 @@ const isScrolled = ref(false);
 
 // Di dalam setup() atau <script setup>
 const isHovered = ref(null);
+const hoveredProduct = ref(null);
 
 const isDark = ref(document.documentElement.classList.contains("dark"));
 
@@ -142,27 +143,72 @@ onUnmounted(() => {
         v-if="isHoveringProduct"
         @mouseenter="isHoveringProduct = true"
         @mouseleave="isHoveringProduct = false"
-        :class="[`absolute left-0 top-full z-50`, isScrolled ? 'pt-8' : 'pt-8']"
+        :class="[
+          `absolute -left-[120px] top-full z-50 w-max h-auto`,
+          isScrolled ? 'pt-8' : 'pt-8',
+        ]"
       >
         <div
-          class="w-full h-auto p-[1px] dark:bg-gradient-to-r dark:from-[#565656]/0 dark:to-[#BCBCBC]/50 rounded-2xl shadow-lg"
+          class="w-full h-auto p-[1px] bg-gradient-to-r from-[#565656]/0 to-[#BCBCBC]/30 rounded-2xl shadow-lg"
         >
           <div
-            class="flex flex-col w-auto bg-white p-4 rounded-2xl shadow-lg gap-5 dark:bg-[#1D2426]"
+            class="w-full h-auto flex flex-col bg-white py-6 px-5 rounded-2xl dark:bg-[#1D2426]"
           >
-            <Navlink
-              v-for="(product, index) in productList"
-              :key="index"
-              :href="product.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex justify-start items-start text-start w-[300px] text-animate-hover dark:dark-text-animate-hover"
-            >
-              <span
-                class="text-[15px] font-[500] text-[#9CA3AF] dark:text-[#FAFAFA]"
-                >{{ product.name }}</span
+            <div class="w-full h-auto flex mb-4">
+              <p
+                class="text-[#4B5563] dark:text-white font-[500] lg:text-[18px]"
               >
-            </Navlink>
+                {{ $t("nav.products") }}
+              </p>
+            </div>
+            <div class="grid grid-cols-2 w-auto gap-3">
+              <Navlink
+                v-for="(product, index) in productList"
+                :key="index"
+                :href="product.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex justify-start items-start group transition-all duration-300"
+              >
+                <div
+                  class="w-[232px] h-auto flex flex-row gap-x-3 items-center p-2 rounded-md transition-colors duration-200"
+                  :style="{
+                    backgroundColor:
+                      hoveredProduct === index ? product.color + '1F' : '',
+                  }"
+                  @mouseenter="hoveredProduct = index"
+                  @mouseleave="hoveredProduct = null"
+                >
+                  <div
+                    class="w-9 h-9 shrink-0 rounded-md flex justify-center items-center p-1.5"
+                    :style="{
+                      backgroundColor: isDark
+                        ? 'rgba(255, 255, 255, 0.92)'
+                        : product.color + '1A',
+                    }"
+                  >
+                    <img
+                      :src="`/assets/images/product-icon/${product.icon}`"
+                      alt=""
+                      class="w-full h-full object-contain"
+                    />
+                  </div>
+                  <span
+                    class="flex-1 text-[14px] font-[600] text-[#374151] dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-br dark:from-[#FAFAFA] dark:via-[#D4D4D4] dark:to-[#AAAAAA]"
+                    >{{ product.name }}</span
+                  >
+                  <span
+                    class="block w-7 h-7 shrink-0 transition-colors duration-200"
+                    :style="{
+                      color:
+                        hoveredProduct === index ? product.color : '#C9C9C9',
+                    }"
+                  >
+                    <ArrowRight />
+                  </span>
+                </div>
+              </Navlink>
+            </div>
           </div>
         </div>
       </div>

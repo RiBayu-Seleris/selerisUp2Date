@@ -1,12 +1,5 @@
 <script setup>
-import { onMounted } from "vue";
-
-onMounted(() => {
-  const video = document.querySelector("video");
-  if (video) {
-    video.addEventListener("contextmenu", (e) => e.preventDefault());
-  }
-});
+import AiLayers from "@/components/Home/AiLayers.vue";
 </script>
 
 <template>
@@ -15,18 +8,9 @@ onMounted(() => {
   >
     <div
       data-aos="zoom-in"
-      class="flex w-full h-[300px] lg:w-[50%] lg:h-[370px] xl:w-[50%] xl:h-[500px] mb-5"
+      class="flex w-full h-[350px] sm:h-[440px] lg:w-[50%] lg:h-[370px] xl:w-[50%] xl:h-[500px] mb-5"
     >
-      <video
-        autoplay
-        loop
-        muted
-        playsinline
-        @contextmenu.prevent
-        class="w-full h-full object-cover object-center rounded-3xl"
-      >
-        <source src="@/assets/videos/Ai-Video.mp4" type="video/mp4" />
-      </video>
+      <AiLayers />
     </div>
     <div
       data-aos="fade-left"
@@ -38,7 +22,7 @@ onMounted(() => {
       >
         <div class="w-full lg:w-full xl:w-[80%] xl:h-auto">
           <p
-            class="text-xl md:text-[24px] lg:text-[27px] xl:text-[36px] bg-gradient-to-b from-[#FF09C2] to-[#2B3CFC] dark:bg-gradient-to-r dark:from-[#FF09C2] dark:to-[#2B3CFC] bg-clip-text text-transparent lg:leading-[45px] xl:leading-[50px] font-semibold"
+            class="text-xl md:text-[24px] lg:text-[27px] xl:text-[36px] bg-gradient-to-r from-[#195279] to-[#2AB857] dark:from-[#FAFAFA] dark:to-[#2AB857] bg-clip-text text-transparent lg:leading-[45px] xl:leading-[50px] font-semibold"
           >
             {{ $t("home.aiDesc.title") }}
           </p>

@@ -552,6 +552,7 @@
       "proper": "From property identification to risk assessment, PROPER helps you make more informed decisions.",
       "selfit": "Get to know your body’s health indicators and discover personal wellness guidance with SELFIT+, an AI-assisted wellness platform.",
       "selora": "AI-powered facial analysis technology that helps you understand skin characteristics through measurable, personalized insights.",
+      "aurora": "Modern health ecosystems need connected intelligence. The new Smart TPA standard: precise claims, controlled costs.",
       "credit": "Seleris Credit is an AI-driven credit life underwriting platform that transforms how insurers and financial institutions assess debtor mortality risk."
     },
     "partners": {
@@ -620,6 +621,48 @@
       "title": "AI and Machine Learning Algorithms",
       "highlight": "Our AI and ML",
       "body": "algorithms conduct in-depth risk assessments, considering various factors and subtleties that impact outcomes. This sophisticated analysis enables us to provide with tailored guidance and recommendations"
+    },
+    "aiLayers": {
+      "label": "AI flow animation: a face is scanned, AI and machine learning process its signal, then a health score appears",
+      "steps": {
+        "scan": "Face scan",
+        "ai": "AI & ML assess risk",
+        "result": "Result"
+      },
+      "checks": {
+        "light": "LIGHTING",
+        "distance": "DISTANCE",
+        "motion": "MOTION"
+      },
+      "face": "FACE",
+      "forehead": "FOREHEAD",
+      "cheek": "CHEEK",
+      "rgb": "RGB SIGNAL",
+      "rppg": "rPPG SIGNAL",
+      "filter": "filtering &",
+      "noise": "noise reduction",
+      "outputs": {
+        "hrv": "HRV",
+        "pulse": "PULSE",
+        "resp": "RESPIRATION",
+        "stress": "STRESS"
+      },
+      "units": {
+        "hrv": "ms",
+        "pulse": "bpm",
+        "resp": "/min"
+      },
+      "stressLevels": {
+        "low": "Low",
+        "moderate": "Moderate",
+        "high": "High"
+      },
+      "score": "HEALTH SCORE",
+      "levels": {
+        "good": "GOOD",
+        "fair": "FAIR",
+        "poor": "POOR"
+      }
     },
     "technology": {
       "eyebrow": "Technology",
@@ -726,7 +769,7 @@
       }
     },
     "blogs": {
-      "eyebrow": "Blog",
+      "eyebrow": "Blogs",
       "title": "What's On Seleris",
       "more": "More News",
       "linkCopied": "Link copied!"

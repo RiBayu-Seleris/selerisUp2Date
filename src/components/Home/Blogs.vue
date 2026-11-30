@@ -138,7 +138,8 @@ onBeforeUnmount(() => {
           v-for="(data, i) in latestBlogs"
           :key="data.id"
           data-aos="zoom-in"
-          :data-aos-delay="i * 500"
+          data-aos-duration="600"
+          :data-aos-delay="i * 250"
           class="relative w-full h-auto grid rounded-[10px] p-[1px] bg-[#D9D9D9] dark:bg-gradient-to-tr dark:from-[#17181A] dark:to-[#565656]"
         >
           <div
