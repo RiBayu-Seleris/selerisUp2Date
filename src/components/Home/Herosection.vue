@@ -1,129 +1,221 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from "vue";
-import SliderDescription from "@/components/SliderDescription.vue";
+import { onBeforeUnmount, onMounted, ref } from "vue";
+import { gsap } from "gsap";
+import HeroDots from "@/components/Home/HeroDots.vue";
+import HeroGlobe from "@/components/Home/HeroGlobe.vue";
+import { scrollToSection } from "@/utils/scrollToSection";
 
-import { Swiper, SwiperSlide } from "swiper/vue";
-import { Navigation, Pagination, Autoplay } from "swiper/modules";
-// import { ref, onMounted, onUnmounted, watch } from "vue"; // ← Tambahkan ini!
-// import { useScrollStore } from "@/stores/scroll";
-import { useSidebarStore } from "@/stores/sidebar";
-import { bannerLists } from "@/Data/BannerLists";
+const section = ref(null);
+const block = ref(null);
+const globe = ref(null);
+const dots = ref(null);
+const need = ref(0);
+const dotsLive = ref(false);
 
-const activeIndex = ref(0);
+const LIFT = [14, 22, 18, 16, 16];
 
-const screenIsSmall = ref(window.innerWidth < 1023);
+let tl = null;
+let started = false;
+let dead = false;
+let fallback = null;
 
-function onSlideChange(swiper) {
-  // pakai realIndex biar tidak bingung dengan duplicate slide
-  activeIndex.value = swiper.realIndex;
+const onNeed = (px) => {
+  need.value = px;
+};
+
+const steps = () =>
+  block.value
+    ? Array.from(block.value.querySelectorAll("[data-hero-step]"))
+    : [];
+
+const canvases = () =>
+  [globe.value?.canvas, dots.value?.canvas].filter(Boolean);
+
+function reveal() {
+  if (started || dead) return;
+  started = true;
+  document.removeEventListener("seleris:content-ready", reveal);
+  clearTimeout(fallback);
+  globe.value?.play();
+  const [badge, title, text, ...cta] = steps();
+  const globeCanvas = globe.value?.canvas;
+  const dotsCanvas = dots.value?.canvas;
+  tl = gsap.timeline({
+    defaults: { ease: "power3.out" },
+    onComplete: () => {
+      gsap.set([...steps(), ...canvases()], {
+        clearProps: "opacity,visibility,transform",
+      });
+    },
+  });
+  if (globeCanvas) {
+    tl.to(globeCanvas, { opacity: 1, duration: 0.45, ease: "power1.out" }, 0);
+  }
+  tl.call(
+    () => {
+      dotsLive.value = true;
+    },
+    null,
+    1.8,
+  );
+  if (dotsCanvas) {
+    tl.to(dotsCanvas, { opacity: 1, duration: 1.1, ease: "power1.out" }, 1.9);
+  }
+  if (badge) tl.to(badge, { autoAlpha: 1, y: 0, duration: 0.6 }, 1.55);
+  if (title) tl.to(title, { autoAlpha: 1, y: 0, duration: 0.85 }, 1.7);
+  if (text) tl.to(text, { autoAlpha: 1, y: 0, duration: 0.75 }, 1.85);
+  if (cta.length) {
+    tl.to(cta, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.08 }, 2);
+  }
 }
 
-function handleResize() {
-  screenIsSmall.value = window.innerWidth < 1023;
-}
+onMounted(() => {
+  dead = false;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+    dotsLive.value = true;
+    return;
+  }
+  gsap.set(steps(), { autoAlpha: 0, y: (i) => LIFT[i] ?? 16 });
+  gsap.set(canvases(), { opacity: 0 });
+  document.addEventListener("seleris:content-ready", reveal);
+  fallback = setTimeout(reveal, 12500);
+  if (document.body.style.overflow !== "hidden") {
+    requestAnimationFrame(reveal);
+  }
+});
 
-onMounted(() => window.addEventListener("resize", handleResize));
-onUnmounted(() => window.removeEventListener("resize", handleResize));
+onBeforeUnmount(() => {
+  dead = true;
+  document.removeEventListener("seleris:content-ready", reveal);
+  clearTimeout(fallback);
+  tl?.kill();
+  tl = null;
+});
 </script>
 
 <template>
-  <div class="relative w-full h-auto rounded-b-3xl mt-28">
-    <div
-      class="relative w-full h-auto flex justify-center items-center lg:bg-hero2 dark:lg:bg-herodark bg-no-repeat bg-cover lg:bg-center dark:lg:bg-center xl:bg-top dark:xl:bg-top lg:pt-16 rounded-3xl"
+  <div class="relative w-full h-auto">
+    <HeroDots
+      ref="dots"
+      :globe="globe"
+      :section="section"
+      :block="block"
+      :live="dotsLive"
+    />
+
+    <section
+      ref="section"
+      aria-labelledby="hero-title"
+      class="hero-screen relative isolate flex flex-col items-center w-full"
+      :style="need ? { '--hero-need': `${need}px` } : undefined"
     >
+      <HeroGlobe ref="globe" @need="onNeed" />
+
       <div
-        class="relative flex flex-col w-full mx-auto h-auto text-center justify-center items-center pt-8 lg:pt-0 z-30 bg-[#F3F4F6] shadow-[inset_0px_0px_20px_5px_rgba(0,_0,_0,_0.1)] lg:shadow-none dark:shadow-none dark:bg-[#1a1b1f] dark:lg:bg-transparent lg:bg-transparent rounded-3xl"
+        ref="block"
+        class="relative z-[2] flex flex-col items-center w-full max-w-[920px] gap-[clamp(16px,2.8vh,24px)] sm:gap-5 pt-[calc(96px+clamp(24px,6vh,64px))] sm:pt-[calc(96px+clamp(16px,4.5vh,52px))] text-center"
       >
-        <div
-          class="absolute lg:hidden w-full h-[150px] sm:h-[300px] z-10 top-0 rounded-3xl dark:bg-[radial-gradient(circle_at_50%_-100%,_#3CFF7A_-40%,_#1a1b1f_80%)]"
-        />
-        <div class="w-full pb-2 sm:pt-4 md:pt-0 z-20">
-          <p
-            class="text-[22px] sm:text-[22px] md:text-[22px] lg:text-[26px] xl:text-[32px] text-[#1AB24F] font-[500]"
+        <div data-hero-step>
+          <span
+            class="inline-flex items-center gap-2 sm:gap-2.5 h-7 sm:h-8 px-3 sm:px-3.5 rounded-full border text-[13px] sm:text-sm font-medium bg-white/85 border-[#CDEBD8] text-[#137A3A] dark:bg-[#2AB857]/[0.12] dark:border-[#6EE7A0]/30 dark:text-[#9BF0BC]"
           >
+            <span aria-hidden="true" class="relative flex w-2 h-2">
+              <span
+                class="absolute inset-0 rounded-full bg-[#2AB857] opacity-60 motion-safe:animate-ping"
+              />
+              <span class="relative w-2 h-2 rounded-full bg-[#2AB857]" />
+            </span>
             {{ $t("home.hero.eyebrow") }}
-          </p>
-        </div>
-        <div class="w-full pb-2 sm:pb-2 z-20">
-          <p
-            class="text-[#195279] text-[21px] sm:text-[38px] md:text-[36px] lg:text-[36px] xl:text-[60px] font-[500] leading-tight -tracking-[1px] dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-br dark:from-[#FAFAFA] dark:via-[#D4D4D4] dark:to-[#AAAAAA]"
-          >
-            {{ $t("home.hero.titleLine1") }} <br />
-            {{ $t("home.hero.titleLine2") }}
-          </p>
+          </span>
         </div>
 
-        <router-link
-          to="/book-a-demo"
-          class="cursor-pointer flex flex-row items-center mb-5 sm:mb-5 lg:mb-5 mt-4 lg:mt-6 bg-[#195279] dark:bg-[#2B2E32] border-[1px] dark:border-[1px] dark:border-[#2AB857] px-5 py-2 rounded-full dark:shadow-[0px_4px_18.8px_0px_rgba(0,255,59,0.25)] z-30 transition-all duration-300 hover:shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.4),inset_0px_-4px_0px_0px_rgba(0,0,0,0.2),0px_0px_0px_2px_rgba(255,255,255,0.2),0px_0px_180px_0px_#2AB857] dark:hover:shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.4),inset_0px_-4px_0px_0px_rgba(0,0,0,0.2),0px_0px_0px_2px_rgba(0,255,59,0.25),0px_0px_180px_0px_#2AB857] hover:translate-y-[-2px]"
+        <h1
+          id="hero-title"
+          data-hero-step
+          class="m-0 text-balance text-[length:max(clamp(28px,3.7vw,56px),min(33px,8vw))] leading-[1.1] font-medium tracking-[-0.025em] text-[#195279] dark:text-white"
         >
-          <div>
-            <p class="text-[12px] xl:text-[14px] font-[400] text-[#FAFAFA]">
-              {{ $t("home.hero.bookDemo") }}
-            </p>
-          </div>
-          <div class="ml-1 text-[#FAFAFA] dark:text-[#FAFAFA]">
-            <svg
-              class="w-5 h-5 sm:w-3 sm:h-3 xl:w-5 xl:h-5"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M14.43 18.07L20.5 12L14.43 5.92999"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-miterlimit="10"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <path
-                d="M3.50002 12L20.33 12"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-miterlimit="10"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </div>
-        </router-link>
-        <div class="w-full sm:h-auto lg:h-auto lg:px-0 z-30">
-          <Swiper
-            :modules="[Navigation, Autoplay]"
-            :navigation="false"
-            :pagination="false"
-            :autoplay="{ delay: 3000, disableOnInteraction: false }"
-            loop
-            @slideChange="onSlideChange"
-            class="w-full h-full lg:h-[310px] flex justify-center items-center group"
+          {{ $t("home.hero.titleLine1") }}
+          <br class="lg:hidden" />
+          <span
+            class="bg-gradient-to-r from-[#195279] via-[#16806E] to-[#1E9E4A] dark:from-white dark:via-[#9BF0BC] dark:to-[#43D27A] bg-clip-text text-transparent"
+            >{{ $t("home.hero.titleLine2") }}</span
           >
-            <SwiperSlide
-              v-for="(data, index) in bannerLists"
-              :key="index"
-              class="w-full h-full flex items-center justify-center"
+        </h1>
+
+        <p
+          data-hero-step
+          class="m-0 max-w-[620px] text-[length:max(13.5px,min(15px,3.7vw))] sm:text-[length:clamp(13.5px,1.15vw,17px)] leading-[1.55] sm:leading-[1.6] text-[#4B5B6B] dark:text-[#C3CBD3]"
+        >
+          {{ $t("home.hero.subtitle") }}
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mt-2">
+          <div data-hero-step>
+            <router-link
+              to="/book-a-demo"
+              class="inline-flex items-center gap-2 lg:gap-2.5 h-10 sm:h-11 lg:h-[50px] px-4 sm:px-5 lg:px-6 rounded-full border text-[13px] sm:text-sm lg:text-[15px] font-medium text-[#FAFAFA] bg-[#195279] border-[#195279] shadow-[0_12px_26px_-12px_rgba(25,82,121,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.4),inset_0px_-4px_0px_0px_rgba(0,0,0,0.2),0px_0px_0px_2px_rgba(255,255,255,0.2),0px_0px_180px_0px_#2AB857] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2AB857] dark:bg-[#2B2E32] dark:border-[#2AB857] dark:shadow-[0px_4px_18.8px_0px_rgba(0,255,59,0.25)] dark:hover:shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.4),inset_0px_-4px_0px_0px_rgba(0,0,0,0.2),0px_0px_0px_2px_rgba(0,255,59,0.25),0px_0px_180px_0px_#2AB857]"
             >
-              <img
-                :src="`/assets/images/hero-image/${data.banner}`"
-                alt="Banner"
-                class="w-full h-[180px] sm:h-[300px] lg:h-full object-contain object-bottom lg:px-10"
-              />
-              <SliderDescription
-                :key="activeIndex + '-' + index"
-                class="animate__animated animate__fadeIn lg:animate-none"
-                :style="screenIsSmall ? 'animation-delay: 500ms' : ''"
-                :logo="data.logo"
-                :darklogo="data.darklogo"
-                :logoWidth="data.logoWidth"
-                :logoHeight="data.logoHeight"
-                :descriptions="$t(`home.banners.${data.key}`)"
-                :linelightcolor="data.linelightcolor"
-                :href="data.url"
-              />
-            </SwiperSlide>
-          </Swiper>
+              {{ $t("home.hero.bookDemo") }}
+              <svg
+                class="w-4 h-4 lg:w-[18px] lg:h-[18px]"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 12h14M13 6l6 6-6 6"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </router-link>
+          </div>
+          <div data-hero-step>
+            <a
+              href="#produk"
+              class="inline-flex items-center h-10 sm:h-11 lg:h-[50px] px-4 sm:px-5 lg:px-[22px] rounded-full border text-[13px] sm:text-sm lg:text-[15px] font-medium text-[#195279] bg-white/80 border-[#D3DCE3] transition-colors duration-300 hover:border-[#195279]/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2AB857] dark:text-white dark:bg-white/[0.06] dark:border-white/20 dark:hover:border-white/40"
+              @click.prevent.stop="scrollToSection('produk')"
+            >
+              {{ $t("home.hero.viewProducts") }}
+            </a>
+          </div>
         </div>
       </div>
-    </div>
+
+      <div data-hero-visual class="relative z-[1] w-full flex-1" />
+      <div
+        data-hero-tail
+        aria-hidden="true"
+        class="hero-tail w-full shrink-0"
+      />
+    </section>
   </div>
 </template>
+
+<style scoped>
+.hero-screen {
+  --hero-tail: 96px;
+  min-height: calc(max(640px, var(--hero-need, 0px)) + var(--hero-tail));
+  min-height: calc(
+    max(100svh, 640px, var(--hero-need, 0px)) + var(--hero-tail)
+  );
+}
+
+.hero-tail {
+  height: var(--hero-tail);
+}
+
+@media (min-width: 768px) {
+  .hero-screen {
+    --hero-tail: 128px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-screen {
+    --hero-tail: 160px;
+  }
+}
+</style>

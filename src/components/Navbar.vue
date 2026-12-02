@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from "vue";
+import { useRoute } from "vue-router";
 
 import Logo from "@/assets/images/logo.png";
 import DarkLogo from "@/assets/images/darklogo.png";
@@ -10,7 +11,12 @@ import LanguageSwitcher from "@/components/reusable/LanguageSwitcher.vue";
 import { useSidebarStore } from "@/stores/sidebar";
 
 const sidebarStore = useSidebarStore();
+const route = useRoute();
 const isScrolled = ref(false);
+
+const naikKeAtas = () => {
+  if (route.path === "/") window.scrollTo({ top: 0, behavior: "smooth" });
+};
 
 // Diredam dengan requestAnimationFrame supaya pembaruannya paling banyak
 // sekali per gambar layar. Ini penting sejak situs memakai smooth scroll:
@@ -55,7 +61,7 @@ onUnmounted(() => {
       ]"
     >
       <div class="shrink-0">
-        <router-link to="/">
+        <router-link to="/" @click="naikKeAtas">
           <div class="flex w-full items-center">
             <img
               :src="Logo"
@@ -91,7 +97,11 @@ onUnmounted(() => {
           : 'px-6 sm:px-8 bg-transparent',
       ]"
     >
-      <router-link to="/" class="w-auto lg:w-[40%] h-auto flex">
+      <router-link
+        to="/"
+        class="w-auto lg:w-[40%] h-auto flex"
+        @click="naikKeAtas"
+      >
         <img
           :src="Logo"
           alt="Logo"

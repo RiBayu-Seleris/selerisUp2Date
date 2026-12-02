@@ -19,7 +19,7 @@ import WorkshopPopup from "@/components/Home/WorkshopPopup.vue";
 </script>
 
 <template>
-  <section class="relative flex w-full h-auto px-8 xls:px-8 2xls:px-0">
+  <section class="relative flex w-full h-auto px-8">
     <Herosection />
   </section>
 
@@ -84,6 +84,7 @@ import WorkshopPopup from "@/components/Home/WorkshopPopup.vue";
   </section>
 
   <section
+    id="produk"
     data-aos="fade-up"
     class="flex flex-col relative w-full h-auto mt-24 xl:mt-32"
   >

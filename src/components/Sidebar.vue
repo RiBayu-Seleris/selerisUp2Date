@@ -79,6 +79,55 @@ const toggleResource = () => {
   isResourceOpen.value = !isResourceOpen.value;
 };
 
+const ACTIVE_ROW = "bg-[#1AB24F]/[0.08] dark:bg-white/[0.06]";
+const ACTIVE_ICON =
+  "bg-[#1AB24F]/[0.12] text-[#159447] dark:bg-[#1AB24F]/20 dark:text-[#5EE38F]";
+const IDLE_ICON =
+  "bg-[#F3F4F6] text-[#6B7280] dark:bg-white/[0.06] dark:text-[#C9C9C9]";
+const ACTIVE_TEXT = "text-[#159447] dark:text-[#5EE38F]";
+
+const isCurrent = (url) => route.path === url;
+const isResourceCurrent = (resource) =>
+  isCurrent(resource.url) ||
+  (resource.activePrefix && route.path.startsWith(resource.activePrefix));
+const labelClass = (active) =>
+  active
+    ? "text-[#18AB53] dark:text-[#3DDC84]"
+    : "text-[#374151] dark:text-[#FAFAFA]";
+
+const aboutActive = computed(() => aboutList.some((i) => isCurrent(i.url)));
+const productActive = computed(() => productList.some((i) => isCurrent(i.url)));
+const technologyActive = computed(() =>
+  technologyList.some((i) => isCurrent(i.url)),
+);
+const solutionActive = computed(() =>
+  SolutionLists.some((i) => isCurrent(i.url)),
+);
+const resourceActive = computed(
+  () =>
+    route.path.startsWith("/blog") ||
+    route.path.startsWith("/careers") ||
+    route.path.startsWith("/workshop"),
+);
+
+watch(
+  () => sidebar.isOpen,
+  (open) => {
+    if (!open) return;
+    if (aboutActive.value) isAboutOpen.value = true;
+    if (productActive.value) isProductOpen.value = true;
+    if (technologyActive.value) isTechnologyOpen.value = true;
+    if (solutionActive.value) isSolutionOpen.value = true;
+    if (resourceActive.value) isResourceOpen.value = true;
+  },
+);
+
+const keBeranda = () => {
+  if (route.path !== "/") return;
+  sidebar.close();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
 onMounted(() => {
   if (WORKSHOP_DYNAMIC) loadWorkshopList().catch(() => {});
   observer.observe(document.documentElement, {
@@ -108,7 +157,7 @@ onUnmounted(() => {
             <div
               class="flex flex-row w-full h-auto justify-between items-center"
             >
-              <router-link to="/" class="w-[80%] h-auto">
+              <router-link to="/" class="w-[80%] h-auto" @click="keBeranda">
                 <img
                   :src="Logo"
                   alt="Logo"
@@ -137,7 +186,8 @@ onUnmounted(() => {
               <div class="w-full h-auto">
                 <Navlink href="/">
                   <p
-                    class="text-[#374151] dark:text-[#FAFAFA] font-[500] text-[16px] sm:text-[18px]"
+                    class="font-[500] text-[16px] sm:text-[18px]"
+                    :class="labelClass(isCurrent('/'))"
                   >
                     {{ $t("nav.home") }}
                   </p>
@@ -153,7 +203,8 @@ onUnmounted(() => {
                 >
                   <div class="w-full h-auto flex items-center">
                     <p
-                      class="text-[#374151] dark:text-[#FAFAFA] text-[16px] sm:text-[18px] font-[500]"
+                      class="text-[16px] sm:text-[18px] font-[500]"
+                      :class="labelClass(aboutActive)"
                     >
                       {{ $t("nav.about") }}
                     </p>
@@ -186,14 +237,25 @@ onUnmounted(() => {
                       :href="about.url"
                       class="w-full"
                     >
-                      <div class="flex items-center gap-2 sm:gap-3 w-full py-1">
+                      <div
+                        class="flex items-center gap-2 sm:gap-3 w-full py-1 px-1.5 rounded-lg transition-colors duration-200"
+                        :class="isCurrent(about.url) ? ACTIVE_ROW : ''"
+                      >
                         <span
-                          class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-lg p-1.5 sm:p-2 flex items-center justify-center bg-[#F3F4F6] text-[#6B7280] dark:bg-white/[0.06] dark:text-[#C9C9C9]"
+                          class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-lg p-1.5 sm:p-2 flex items-center justify-center"
+                          :class="
+                            isCurrent(about.url) ? ACTIVE_ICON : IDLE_ICON
+                          "
                         >
                           <component :is="about.icon" />
                         </span>
                         <span
-                          class="min-w-0 flex-1 text-[12px] sm:text-[16px] font-[500] text-[#4B5563] dark:text-[#E5E7EB]"
+                          class="min-w-0 flex-1 text-[12px] sm:text-[16px] font-[500]"
+                          :class="
+                            isCurrent(about.url)
+                              ? ACTIVE_TEXT
+                              : 'text-[#4B5563] dark:text-[#E5E7EB]'
+                          "
                           >{{ $t("nav.about_items." + about.key) }}</span
                         >
                       </div>
@@ -211,7 +273,8 @@ onUnmounted(() => {
                 >
                   <div class="w-full h-auto flex items-center">
                     <p
-                      class="text-[#374151] dark:text-[#FAFAFA] text-[16px] sm:text-[18px] font-[500]"
+                      class="text-[16px] sm:text-[18px] font-[500]"
+                      :class="labelClass(productActive)"
                     >
                       {{ $t("nav.products") }}
                     </p>
@@ -248,7 +311,7 @@ onUnmounted(() => {
                         class="w-full h-auto flex flex-row gap-x-2 sm:gap-x-3 items-center p-1.5 sm:p-2 rounded-md transition-colors duration-200"
                         :style="{
                           backgroundColor:
-                            hoveredProduct === index
+                            hoveredProduct === index || isCurrent(product.url)
                               ? product.color + '1F'
                               : '',
                         }"
@@ -277,7 +340,7 @@ onUnmounted(() => {
                           class="hidden sm:block w-7 h-7 shrink-0 transition-colors duration-200"
                           :style="{
                             color:
-                              hoveredProduct === index
+                              hoveredProduct === index || isCurrent(product.url)
                                 ? product.color
                                 : '#C9C9C9',
                           }"
@@ -299,7 +362,8 @@ onUnmounted(() => {
                 >
                   <div class="w-full h-auto flex items-center">
                     <p
-                      class="text-[#374151] dark:text-[#FAFAFA] text-[16px] sm:text-[18px] font-[500]"
+                      class="text-[16px] sm:text-[18px] font-[500]"
+                      :class="labelClass(technologyActive)"
                     >
                       {{ $t("nav.technology") }}
                     </p>
@@ -332,14 +396,25 @@ onUnmounted(() => {
                       :href="technology.url"
                       class="w-full"
                     >
-                      <div class="flex items-center gap-3 w-full py-1">
+                      <div
+                        class="flex items-center gap-3 w-full py-1 px-1.5 rounded-lg transition-colors duration-200"
+                        :class="isCurrent(technology.url) ? ACTIVE_ROW : ''"
+                      >
                         <span
-                          class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-lg p-1.5 sm:p-2 flex items-center justify-center bg-[#F3F4F6] text-[#6B7280] dark:bg-white/[0.06] dark:text-[#C9C9C9]"
+                          class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-lg p-1.5 sm:p-2 flex items-center justify-center"
+                          :class="
+                            isCurrent(technology.url) ? ACTIVE_ICON : IDLE_ICON
+                          "
                         >
                           <component :is="technology.icon" />
                         </span>
                         <span
-                          class="min-w-0 flex-1 text-[13px] sm:text-[16px] font-[500] text-[#4B5563] dark:text-[#E5E7EB]"
+                          class="min-w-0 flex-1 text-[13px] sm:text-[16px] font-[500]"
+                          :class="
+                            isCurrent(technology.url)
+                              ? ACTIVE_TEXT
+                              : 'text-[#4B5563] dark:text-[#E5E7EB]'
+                          "
                           >{{ technology.name }}</span
                         >
                       </div>
@@ -357,7 +432,8 @@ onUnmounted(() => {
                 >
                   <div class="w-full h-auto flex items-center">
                     <p
-                      class="text-[#374151] dark:text-[#FAFAFA] text-[16px] sm:text-[18px] font-[500]"
+                      class="text-[16px] sm:text-[18px] font-[500]"
+                      :class="labelClass(solutionActive)"
                     >
                       {{ $t("nav.solutions") }}
                     </p>
@@ -398,7 +474,9 @@ onUnmounted(() => {
                         class="w-full h-auto flex flex-row gap-x-3 justify-center items-center p-1.5 sm:p-2 rounded-md transition-colors duration-200"
                         :style="{
                           backgroundColor:
-                            isHovered === index ? solution.bgColor + '40' : '',
+                            isHovered === index || isCurrent(solution.url)
+                              ? solution.bgColor + '40'
+                              : '',
                         }"
                         @mouseenter="isHovered = index"
                         @mouseleave="isHovered = null"
@@ -434,7 +512,10 @@ onUnmounted(() => {
                           >
                           <span
                             class="text-[10px] sm:text-[12px] font-[500] solution-text-animate"
-                            :class="{ 'is-hovered': isHovered === index }"
+                            :class="{
+                              'is-hovered':
+                                isHovered === index || isCurrent(solution.url),
+                            }"
                             :style="{
                               '--solution-color': solution.iconColor,
                             }"
@@ -453,7 +534,7 @@ onUnmounted(() => {
                               class="w-full h-full transition-colors duration-200"
                               :style="{
                                 color:
-                                  isHovered === index
+                                  isHovered === index || isCurrent(solution.url)
                                     ? solution.iconColor
                                     : '#C9C9C9',
                               }"
@@ -542,7 +623,8 @@ onUnmounted(() => {
                       ></span>
                     </span>
                     <p
-                      class="text-[#374151] dark:text-[#FAFAFA] text-[16px] sm:text-[18px] font-[500]"
+                      class="text-[16px] sm:text-[18px] font-[500]"
+                      :class="labelClass(resourceActive)"
                     >
                       {{ $t("nav.resources") }}
                     </p>
@@ -580,7 +662,10 @@ onUnmounted(() => {
                       :href="resource.url"
                       class="w-full"
                     >
-                      <div class="flex items-center gap-3 w-full py-1.5">
+                      <div
+                        class="flex items-center gap-3 w-full py-1.5 px-1.5 rounded-lg transition-colors duration-200"
+                        :class="isResourceCurrent(resource) ? ACTIVE_ROW : ''"
+                      >
                         <span
                           class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-lg p-1.5 sm:p-2 flex items-center justify-center"
                           :class="
@@ -593,7 +678,12 @@ onUnmounted(() => {
                         </span>
                         <span class="flex flex-col min-w-0 flex-1">
                           <span
-                            class="flex items-center gap-2 text-[13px] sm:text-[16px] font-[500] text-[#4B5563] dark:text-[#E5E7EB]"
+                            class="flex items-center gap-2 text-[13px] sm:text-[16px] font-[500]"
+                            :class="
+                              isResourceCurrent(resource)
+                                ? ACTIVE_TEXT
+                                : 'text-[#4B5563] dark:text-[#E5E7EB]'
+                            "
                           >
                             {{ $t(`nav.resource_items.${resource.key}.title`) }}
                             <span
@@ -618,7 +708,8 @@ onUnmounted(() => {
               <div class="w-full h-auto">
                 <Navlink href="/services">
                   <p
-                    class="text-[#374151] dark:text-[#FAFAFA] font-[500] text-[16px] sm:text-[18px]"
+                    class="font-[500] text-[16px] sm:text-[18px]"
+                    :class="labelClass(isCurrent('/services'))"
                   >
                     {{ $t("nav.services") }}
                   </p>

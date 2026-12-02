@@ -1,9 +1,11 @@
 <script setup>
 import { useRoute } from "vue-router";
+import { useSidebarStore } from "@/stores/sidebar";
 
 const route = useRoute();
+const sidebar = useSidebarStore();
 
-defineProps({
+const props = defineProps({
   href: {
     type: String,
     required: true,
@@ -15,6 +17,12 @@ defineProps({
 });
 
 const isExternal = (url) => /^https?:\/\//.test(url);
+
+const naikJikaSama = () => {
+  if (route.path !== props.href) return;
+  sidebar.close();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
 </script>
 
 <template>
@@ -36,6 +44,7 @@ const isExternal = (url) => /^https?:\/\//.test(url);
       'relative inline-block justify-start text-start',
       route.path === href ? 'text-[#18AB53] dark:text-[#EEEEEE]' : '',
     ]"
+    @click="naikJikaSama"
   >
     <slot />
   </router-link>
