@@ -547,17 +547,17 @@
       "bookDemo": "Book a Demo"
     },
     "banners": {
-      "assure": "An intelligent underwriting platform for individual and group life insurance, accelerating decision-making by 90% with fully configurable business rules.",
-      "shield": "An AI-driven health insurance intelligence system that automates medical data processing, enhances fraud detection, improves risk prediction, and ensures regulatory compliance.",
-      "credit-cover": "An AI-powered solution that streamlines credit life insurance and loan protection, automating risk assessments with up to 25% higher accuracy and reducing processing time by 80%.",
-      "care": "A corporate health and wellness platform that automates employee health monitoring, delivers real-time preventive insights, and lowers medical costs by up to 20%.",
-      "drive": "Check your vehicle's condition with AI, file insurance claims, find a workshop, and book a tow, all in one connected flow.",
-      "proper": "From property identification to risk assessment, PROPER helps you make more informed decisions.",
-      "selfit": "Get to know your body’s health indicators and discover personal wellness guidance with SELFIT+, an AI-assisted wellness platform.",
-      "selora": "AI-powered facial analysis technology that helps you understand skin characteristics through measurable, personalized insights.",
-      "aurora": "Modern health ecosystems need connected intelligence. The new Smart TPA standard: precise claims, controlled costs.",
-      "doctex": "From registration to claims, in one workspace. Doctex is the daily workspace of a clinic: registration, queues, medical records, laboratory, pharmacy, and cashier.",
-      "credit": "Seleris Credit is an AI-driven credit life underwriting platform that transforms how insurers and financial institutions assess debtor mortality risk."
+      "assure": "An intelligent underwriting platform for individual and group life insurance that speeds up decision-making by up to 90% with fully configurable business rules.",
+      "shield": "An AI-powered intelligence system for health insurance that automates medical data processing, strengthens fraud detection, improves risk prediction, and ensures regulatory compliance.",
+      "credit-cover": "An AI-powered solution for credit life insurance and loans that automates risk assessment, improves accuracy by up to 25%, and cuts processing time by up to 80%.",
+      "care": "A health platform that automates the monitoring of users' conditions, delivers real-time preventive insights, and lowers medical costs by up to 20%.",
+      "drive": "An AI-powered app for vehicle owners to check their vehicle's condition, file insurance claims, find a repair shop, and book a tow, all in one connected flow.",
+      "proper": "A property risk assessment platform that helps identify every property, assess its risk, and make better-informed decisions from start to finish.",
+      "selfit": "An AI-powered wellness platform for body health that helps users recognize their health indicators and find personal wellness guidance tailored to their own needs.",
+      "selora": "AI-powered facial analysis technology for skin health that helps every user understand their skin characteristics through measurable, personalized insights.",
+      "aurora": "A Smart TPA platform for the modern health ecosystem that brings connected intelligence, precise claims, and better-controlled costs under one new standard.",
+      "doctex": "A daily workspace for clinics that manages registration, queues, medical records, laboratory, pharmacy, and cashier, from registration to claims in one place.",
+      "credit": "An AI-powered underwriting platform for credit life insurance that transforms how insurers and financial institutions assess the mortality risk of every debtor."
     },
     "partners": {
       "partners": "Partners",
