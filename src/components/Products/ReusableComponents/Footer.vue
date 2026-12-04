@@ -96,7 +96,7 @@ const connectColor = computed(() => {
                 v-if="logo"
                 :src="logo"
                 alt="Logo"
-                class="w-full h-[60px] md:h-[80px] lg:h-[40px] xl:h-[70px] object-contain object-left"
+                class="w-full h-[60px] md:h-[48px] lg:h-[40px] xl:h-[70px] object-contain object-left"
               />
             </div>
             <div

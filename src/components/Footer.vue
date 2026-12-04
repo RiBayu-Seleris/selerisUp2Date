@@ -32,12 +32,12 @@ import FooterProducts from "@/components/FooterProducts.vue";
               <img
                 :src="Logo"
                 alt="Logo"
-                class="w-full h-[75%] md:h-[80px] xl:h-[60px] object-contain object-left dark:hidden"
+                class="w-full h-[75%] md:h-[48px] lg:h-[60px] object-contain object-left dark:hidden"
               />
               <img
                 :src="DarkLogo"
                 alt="Logo"
-                class="w-full h-[75%] md:h-[80px] xl:h-[60px] object-contain object-left hidden dark:block"
+                class="w-full h-[75%] md:h-[48px] lg:h-[60px] object-contain object-left hidden dark:block"
               />
             </div>
             <div

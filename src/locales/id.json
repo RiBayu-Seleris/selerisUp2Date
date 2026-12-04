@@ -547,17 +547,17 @@
       "bookDemo": "Jadwalkan Demo"
     },
     "banners": {
-      "assure": "Platform underwriting cerdas untuk asuransi jiwa individu dan kumpulan, mempercepat pengambilan keputusan hingga 90% dengan aturan bisnis yang sepenuhnya dapat dikonfigurasi.",
-      "shield": "Sistem inteligensi asuransi kesehatan berbasis AI yang mengotomatiskan pemrosesan data medis, memperkuat deteksi fraud, meningkatkan prediksi risiko, dan memastikan kepatuhan regulasi.",
-      "credit-cover": "Solusi berbasis AI yang menyederhanakan asuransi jiwa kredit dan proteksi pinjaman, mengotomatiskan penilaian risiko dengan akurasi hingga 25% lebih tinggi dan memangkas waktu proses hingga 80%.",
-      "care": "Platform kesehatan dan wellness korporasi yang mengotomatiskan pemantauan kesehatan karyawan, memberikan wawasan preventif secara real-time, dan menekan biaya medis hingga 20%.",
-      "drive": "Cek kondisi kendaraan dengan AI, klaim asuransi, cari bengkel, dan pesan derek dalam satu alur yang terhubung.",
-      "proper": "Dari identifikasi properti hingga penilaian risiko, PROPER membantu Anda mengambil keputusan yang lebih tepat.",
-      "selfit": "Kenali indikator kesehatan tubuh dan temukan panduan wellness personal dengan SELFIT+, platform wellness berbantuan AI.",
-      "selora": "Teknologi analisis wajah berbasis AI untuk membantu memahami karakteristik kulit melalui wawasan yang terukur dan personal.",
-      "aurora": "Ekosistem kesehatan modern butuh kecerdasan yang terpadu. Standar baru Smart TPA: klaim presisi, biaya lebih terkendali.",
-      "doctex": "Dari pendaftaran sampai klaim, di satu tempat kerja. Doctex adalah sistem kerja harian klinik: pendaftaran, antrean, rekam medis, laboratorium, farmasi, dan kasir.",
-      "credit": "Seleris Credit adalah platform underwriting asuransi jiwa kredit berbasis AI yang mengubah cara perusahaan asuransi dan lembaga keuangan menilai risiko mortalitas debitur."
+      "assure": "Platform underwriting cerdas untuk asuransi jiwa individu dan kumpulan yang mempercepat pengambilan keputusan hingga 90% dengan aturan bisnis yang dapat dikonfigurasi sepenuhnya.",
+      "shield": "Sistem inteligensi berbasis AI untuk asuransi kesehatan yang mengotomatiskan pemrosesan data medis, memperkuat deteksi fraud, meningkatkan prediksi risiko, dan memastikan kepatuhan regulasi.",
+      "credit-cover": "Solusi berbasis AI untuk asuransi jiwa kredit dan pinjaman yang mengotomatiskan penilaian risiko, meningkatkan akurasi hingga 25%, dan memangkas proses hingga 80%.",
+      "care": "Platform kesehatan yang mengotomatiskan pemantauan kondisi pengguna, memberikan wawasan preventif secara real-time, dan menekan biaya medis hingga 20%.",
+      "drive": "Aplikasi berbasis AI untuk pemilik kendaraan yang mengecek kondisi, mengajukan klaim asuransi, mencari bengkel, dan memesan derek dalam satu alur yang terhubung.",
+      "proper": "Platform properti untuk penilaian risiko yang membantu mengidentifikasi setiap properti, menilai risiko, dan mengambil keputusan yang lebih tepat dari awal hingga akhir proses.",
+      "selfit": "Platform wellness berbasis AI untuk kesehatan tubuh yang membantu pengguna mengenali indikator kesehatan dan menemukan panduan wellness personal yang sesuai kebutuhan masing-masing.",
+      "selora": "Teknologi analisis wajah berbasis AI untuk kesehatan kulit yang membantu memahami karakteristik kulit melalui wawasan yang terukur dan personal bagi setiap pengguna.",
+      "aurora": "Platform Smart TPA untuk ekosistem kesehatan modern yang menghadirkan kecerdasan terpadu, klaim yang presisi, dan biaya lebih terkendali dalam satu standar baru.",
+      "doctex": "Sistem kerja harian untuk klinik yang mengelola pendaftaran, antrean, rekam medis, laboratorium, farmasi, dan kasir, dari pendaftaran sampai klaim di satu tempat.",
+      "credit": "Platform underwriting berbasis AI untuk asuransi jiwa kredit yang mengubah cara perusahaan asuransi dan lembaga keuangan menilai risiko mortalitas dari setiap debitur."
     },
     "partners": {
       "partners": "Mitra",
