@@ -13,7 +13,7 @@ import TitleAndSubCard from "@productComponents/TitleAndSubCard.vue";
 import ClientCardFrameProduct from "@productComponents/ClientCardFrameProduct.vue";
 import FaqFrame from "@productComponents/FaqFrame.vue";
 import DownloadFrame from "@productComponents/DownloadFrame.vue";
-import BookDemoProduct from "@productComponents/BookDemoProduct.vue";
+import DemoCtaCard from "@productComponents/DemoCtaCard.vue";
 import playstore from "@/assets/images/playstore.png";
 import { scrollToSection } from "@/utils/scrollToSection";
 
@@ -27,7 +27,6 @@ import EasyQuickText from "@productComponents/EasyQuickText.vue";
 
 import imageAbout from "@/assets/Products/images/Assure/assure.png";
 import FrameLineWorks from "@productComponents/Svg/AssureDescriptionWork.vue";
-import assureframebook from "@/assets/Products/images/bg-book-demo-assure.png";
 
 import DownloadImage from "@/assets/Products/images/Assure/download-assure.png";
 import { assureHealthCheck } from "@/Data/Products/Assure/AssureHealthCheck";
@@ -341,13 +340,10 @@ const localizedSteps = useLocalizedList(
       class="relative w-full h-auto max-w-[1440px] mx-auto mt-20 lg:mt-40 px-8"
       id="bookdemo"
     >
-      <BookDemoProduct
+      <DemoCtaCard
         :title="$t('products.assure.bookDemo')"
         :text="$t('products.assure.bookDemoText')"
         :button-label="$t('products.assure.demoButton')"
-        :framebookdemo="assureframebook"
-        colorarrow="text-[#0E4BC7]"
-        bgProduct="bg-[#0E4BC7]"
       />
     </section>
   </div>
