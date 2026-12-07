@@ -4,12 +4,10 @@ import NavLink from "@productComponents/NavLink.vue";
 import LanguageSwitcher from "@/components/reusable/LanguageSwitcher.vue";
 import MenuIcon from "@/components/icons/MenuIcon.vue";
 import ShieldPlayIcon from "@/components/Products/Shield/ShieldPlayIcon.vue";
-import { useScrollStore } from "@/stores/scroll";
 import { useSidebarStore } from "@/stores/sidebar";
 import logo from "@/assets/Products/images/Logo/Shield-Logo-Color.png";
 import { SHIELD_PLAY_STORE } from "@/Data/Products/Shield/ShieldLinks.js";
 
-const scrollStore = useScrollStore();
 const sidebarStore = useSidebarStore();
 
 const menu = [
@@ -21,9 +19,22 @@ const menu = [
 ];
 
 const active = ref("#hero");
+const isScrolled = ref(false);
 let observer = null;
+let idFrame = null;
+
+const cekGulir = () => {
+  if (idFrame) return;
+  idFrame = requestAnimationFrame(() => {
+    isScrolled.value = window.scrollY > 50;
+    idFrame = null;
+  });
+};
 
 onMounted(() => {
+  isScrolled.value = window.scrollY > 50;
+  window.addEventListener("scroll", cekGulir, { passive: true });
+
   const ids = menu.filter((m) => m.href.startsWith("#")).map((m) => m.href);
   observer = new IntersectionObserver(
     (entries) => {
@@ -39,35 +50,40 @@ onMounted(() => {
   }
 });
 
-onBeforeUnmount(() => observer?.disconnect());
+onBeforeUnmount(() => {
+  observer?.disconnect();
+  window.removeEventListener("scroll", cekGulir);
+  if (idFrame) cancelAnimationFrame(idFrame);
+});
 </script>
 
 <template>
   <div
-    class="shield-nav px-[14px] md:px-[29px] pt-[11px] md:pt-[18px] lg:pt-[22px]"
+    class="shield-nav flex justify-center transition-all duration-500 ease-in"
+    :class="isScrolled ? 'pt-6 px-8' : 'py-5'"
   >
     <div
-      class="shield-nav__bar mx-auto flex items-center justify-between max-w-[927px] h-[58px] lg:h-[68px] pl-[14px] pr-[11px] lg:pl-[40px] lg:pr-[20px] rounded-[13px] bg-white/95 backdrop-blur-md transition-shadow duration-300"
+      class="shield-nav__bar flex w-full max-w-[1440px] items-center transition-all duration-500 ease-in"
       :class="
-        scrollStore.isScrolled
-          ? 'shadow-[0_10px_34px_-12px_rgba(11,44,93,0.28)]'
-          : 'shadow-[0_6px_24px_-16px_rgba(11,44,93,0.18)]'
+        isScrolled
+          ? 'bg-white py-2 px-4 md:px-10 lg:px-6 xl:px-8 rounded-[10px] border-[0.5px] border-[#DEDEDE]'
+          : 'bg-transparent px-8'
       "
     >
       <router-link
         to="/product/shield"
-        class="shrink-0 flex items-center"
+        class="shrink-0 flex h-14 items-center"
         aria-label="Shield"
       >
         <img
           :src="logo"
           alt="Shield"
-          class="h-[36px] lg:h-[45px] w-auto object-contain"
+          class="h-[32px] lg:h-[40px] w-auto object-contain"
         />
       </router-link>
 
-      <nav class="hidden lg:flex items-center">
-        <ul class="flex items-center gap-[25px] xl:gap-[36px]">
+      <nav class="hidden lg:flex flex-1 min-w-0 items-center justify-center">
+        <ul class="flex items-center gap-6 xl:gap-9">
           <li v-for="item in menu" :key="item.href">
             <NavLink
               :href="item.href"
@@ -84,22 +100,22 @@ onBeforeUnmount(() => observer?.disconnect());
         </ul>
       </nav>
 
-      <div class="flex items-center gap-[7px] lg:gap-[11px]">
+      <div class="ml-auto shrink-0 flex items-center gap-3 lg:gap-2 xl:gap-3">
         <LanguageSwitcher />
         <a
           :href="SHIELD_PLAY_STORE"
           target="_blank"
           rel="noopener noreferrer"
-          class="shield-nav__cta hidden lg:inline-flex items-center gap-[7px] h-[34px] xl:h-[36px] px-[14px] xl:px-[18px] rounded-full text-white text-[13px] xl:text-[13px] font-medium"
+          class="shield-nav__cta hidden lg:inline-flex items-center gap-2 h-10 xl:h-11 px-4 xl:px-5 rounded-full text-white text-[13px] xl:text-[14px] font-medium"
         >
-          <ShieldPlayIcon class="w-[13px] h-[13px]" />
+          <ShieldPlayIcon class="w-[14px] h-[14px]" />
           {{ $t("products.shield.landing.downloadApp") }}
         </a>
         <button
           aria-label="Open Sidebar Page Product"
           type="button"
           id="sidebar-button"
-          class="lg:hidden bg-white p-[7px] rounded-lg shadow-md text-[#0071E7]"
+          class="lg:hidden bg-white p-2 rounded-lg shadow-md text-[#0071E7]"
           @click="sidebarStore.open"
         >
           <MenuIcon />
@@ -121,11 +137,6 @@ onBeforeUnmount(() => observer?.disconnect());
 .shield-nav__cta:hover {
   transform: translateY(-1px);
   box-shadow: 0 12px 24px -10px rgba(5, 165, 244, 0.85);
-}
-
-.shield-nav :deep([aria-haspopup="listbox"]) {
-  height: 38px;
-  padding-inline: 11px;
 }
 
 .shield-nav :deep(.text-\[\#1AB24F\]) {

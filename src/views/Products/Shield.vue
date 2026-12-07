@@ -59,7 +59,7 @@ const localizedFaq = useLocalizedList("products.shield.faq", shieldFaq, [
   "answer",
 ]);
 const localizedTestimonials = useLocalizedList(
-  "products.shared.testimonialsB2B",
+  "products.shield.testimonials",
   shieldTestimonials,
   ["comment", "authorName", "authorPosition"],
 );

@@ -19,11 +19,11 @@ function toggle(i) {
 <template>
   <section id="faq" class="relative w-full px-8">
     <div
-      class="faq-panel relative mx-auto max-w-[1376px] rounded-[25px] md:rounded-[36px] bg-[#253F65] px-8 py-[52px] lg:px-[32px] md:py-[77px] xl:py-[104px]"
+      class="faq-panel relative mx-auto max-w-[1376px] rounded-[25px] md:rounded-[36px] bg-[#253F65] px-8 py-[52px] md:py-[77px] lg:px-[72px] lg:py-[72px]"
     >
       <div class="faq-glow" aria-hidden="true"></div>
       <div
-        class="relative mx-auto grid max-w-[1130px] grid-cols-1 gap-[32px] lg:grid-cols-[minmax(0,373px)_1fr] lg:gap-[52px] xl:px-0"
+        class="relative grid grid-cols-1 gap-[32px] lg:grid-cols-[minmax(320px,1fr)_minmax(0,720px)] lg:gap-[48px] xl:grid-cols-[minmax(400px,1fr)_minmax(0,720px)] xl:gap-[64px]"
       >
         <h2
           data-aos="fade-up"
@@ -40,7 +40,7 @@ function toggle(i) {
           }}</span>
         </h2>
 
-        <ul class="lg:max-w-[486px]">
+        <ul>
           <li
             v-for="(faq, i) in faqs"
             :key="i"

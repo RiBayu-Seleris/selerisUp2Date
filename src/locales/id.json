@@ -972,34 +972,14 @@
       ],
       "testimonialsB2B": [
         {
-          "comment": "Shield membantu kami memangkas waktu pemrosesan klaim hingga 70%. Ini benar-benar mengubah operasional kami.",
-          "authorName": "Arianto Nugroho",
-          "authorPosition": "Chief Operations Officer, Nusantara Health Insurance"
-        },
-        {
-          "comment": "Dengan Shield, kemampuan deteksi fraud kami meningkat drastis. Cepat, andal, dan skalabel.",
-          "authorName": "Siti Ramadhani",
-          "authorPosition": "VP Claims Management, Medisafe Corp"
-        },
-        {
           "comment": "Kami belum pernah melihat platform yang mengotomatiskan pemrosesan data medis seakurat dan seefisien ini. Luar biasa!",
           "authorName": "Richard Tan",
           "authorPosition": "Managing Director, AsiaMed Insurance"
         },
         {
-          "comment": "Kepatuhan regulasi dulu jadi mimpi buruk. Berkat Shield, kini kami memenuhi standar dengan mudah.",
-          "authorName": "Veronica Lim",
-          "authorPosition": "Compliance Manager, HealthPlus Global"
-        },
-        {
           "comment": "Fitur stratifikasi risiko membantu kami menangani kasus berisiko tinggi secara proaktif. Menyelamatkan nyawa dan sumber daya.",
           "authorName": "Dr. Yohan Santoso",
           "authorPosition": "Medical Director, Klinik Sehat Mandiri"
-        },
-        {
-          "comment": "Integrasi API yang mulus dan tim dukungan yang responsif. Shield kini jadi bagian penting ekosistem kami.",
-          "authorName": "Clara Wijaya",
-          "authorPosition": "IT Solutions Lead, Bumi Insure"
         }
       ],
       "testimonialsConsumer": [
@@ -1123,6 +1103,38 @@
       ]
     },
     "shield": {
+      "testimonials": [
+        {
+          "comment": "Shield membantu kami memangkas waktu pemrosesan klaim hingga 70%. Ini benar-benar mengubah operasional kami.",
+          "authorName": "Arianto Nugroho",
+          "authorPosition": "Chief Operations Officer, Nusantara Health Insurance"
+        },
+        {
+          "comment": "Dengan Shield, kemampuan deteksi fraud kami meningkat drastis. Cepat, andal, dan skalabel.",
+          "authorName": "Siti Ramadhani",
+          "authorPosition": "VP Claims Management, Medisafe Corp"
+        },
+        {
+          "comment": "Kami belum pernah melihat platform seperti Shield yang mengotomatiskan pemrosesan data medis seakurat dan seefisien ini. Luar biasa!",
+          "authorName": "Richard Tan",
+          "authorPosition": "Managing Director, AsiaMed Insurance"
+        },
+        {
+          "comment": "Kepatuhan regulasi dulu jadi mimpi buruk. Berkat Shield, kini kami memenuhi standar dengan mudah.",
+          "authorName": "Veronica Lim",
+          "authorPosition": "Compliance Manager, HealthPlus Global"
+        },
+        {
+          "comment": "Fitur stratifikasi risiko Shield membantu kami menangani kasus berisiko tinggi secara proaktif. Menyelamatkan nyawa dan sumber daya.",
+          "authorName": "Dr. Yohan Santoso",
+          "authorPosition": "Medical Director, Klinik Sehat Mandiri"
+        },
+        {
+          "comment": "Integrasi API yang mulus dan tim dukungan yang responsif. Shield kini jadi bagian penting ekosistem kami.",
+          "authorName": "Clara Wijaya",
+          "authorPosition": "IT Solutions Lead, Bumi Insure"
+        }
+      ],
       "hero": {
         "title": "Shield",
         "subtitle": "Aplikasi",
@@ -1224,7 +1236,7 @@
         "showcase": [
           {
             "title": "Dasbor Aplikasi",
-            "description": "Lihat hasil pemindaian terakhir sekilas: skor kesehatan, usia biologis, dan perkiraan premi bulanan dalam satu tempat."
+            "description": "Lihat hasil pemindaian terakhir sekilas: skor kesehatan dan usia biologis dalam satu tempat."
           },
           {
             "title": "Pindai Wajah",

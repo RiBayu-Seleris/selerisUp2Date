@@ -184,7 +184,7 @@ onBeforeUnmount(() => {
     class="au-section relative w-full bg-[#F8FAFC]"
   >
     <div
-      class="au-inner flex flex-col justify-center py-[52px] md:py-[65px] lg:pt-[99px] lg:pb-[45px]"
+      class="au-inner flex flex-col justify-center py-[52px] md:py-[65px] lg:pt-[110px] lg:pb-[45px]"
     >
       <div class="mx-auto w-full max-w-[1440px] px-8">
         <div>

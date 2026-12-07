@@ -4,7 +4,7 @@ import { useLocalizedList } from "@/utils/i18nList";
 import { shieldTestimonials } from "@/Data/Products/Shield/ShieldTestimonials";
 
 const reviews = useLocalizedList(
-  "products.shared.testimonialsB2B",
+  "products.shield.testimonials",
   shieldTestimonials,
   ["comment", "authorName", "authorPosition"],
 );
