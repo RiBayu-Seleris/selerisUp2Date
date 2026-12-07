@@ -1033,6 +1033,10 @@
       "bookDemoText": "Lihat bagaimana Assure membantu perusahaan asuransi mempercepat analisis risiko dan meningkatkan efisiensi proses underwriting.",
       "demoButton": "Jadwalkan Demo Assure",
       "howButton": "Pelajari Cara Kerja",
+      "download": {
+        "title": "Kenali Kesehatan Anda Lebih Dekat dengan Assure",
+        "description": "Pahami kondisi kesehatan dan pantau klaim Anda dalam satu aplikasi. Dengan bantuan AI, Assure membantu Anda mengelola informasi kesehatan dan memahami risiko dengan lebih mudah."
+      },
       "features": {
         "title": "Proses Underwriting Lebih Efisien dengan",
         "subtitle": "Analisis Berbasis AI"

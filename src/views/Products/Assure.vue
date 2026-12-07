@@ -329,7 +329,8 @@ const localizedSteps = useLocalizedList(
       <div class="w-full h-auto md:max-w-6xl mx-auto">
         <DownloadFrame
           :appname="$t('products.assure.name')"
-          :description="$t('products.shared.downloadDescription')"
+          :title="$t('products.assure.download.title')"
+          :description="$t('products.assure.download.description')"
           :img="DownloadImage"
         />
       </div>

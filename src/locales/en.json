@@ -1033,6 +1033,10 @@
       "bookDemoText": "See how Assure helps insurance companies speed up risk analysis and make underwriting more efficient.",
       "demoButton": "Book an Assure Demo",
       "howButton": "Learn How It Works",
+      "download": {
+        "title": "Get to Know Your Health Better with Assure",
+        "description": "Understand your health condition and track your claims in one app. With the help of AI, Assure helps you manage your health information and understand risks more easily."
+      },
       "features": {
         "title": "More Efficient Underwriting with",
         "subtitle": "AI-Based Analysis"

@@ -5,6 +5,10 @@ defineProps({
   appname: {
     type: String,
   },
+  title: {
+    type: String,
+    default: "",
+  },
   description: {
     type: String,
   },
@@ -23,6 +27,13 @@ defineProps({
     >
       <div class="w-full h-auto">
         <p
+          v-if="title"
+          class="text-[#2E504E] text-[23px] md:text-[30px] lg:text-[36px] font-[500] leading-tight text-center md:text-left"
+        >
+          {{ title }}
+        </p>
+        <p
+          v-else
           class="text-[#2E504E] text-[23px] md:text-[37px] lg:text-[47px] font-[500] leading-tight text-center md:text-left"
         >
           {{ $t("products.shared.download") }}
