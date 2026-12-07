@@ -165,45 +165,45 @@ onBeforeUnmount(() => {
 <template>
   <section
     id="how-it-works"
-    class="relative w-full bg-[#F8FAFC] px-8 lg:px-[29px] pb-[58px] md:pb-[86px]"
+    class="relative w-full bg-[#F8FAFC] px-8 pb-[52px] md:pb-[77px]"
   >
     <div
       ref="root"
-      class="hw-panel mx-auto max-w-[1125px] rounded-[25px] lg:rounded-[32px] border border-[#E7EDF4] bg-[#FCFDFF] px-[18px] py-[36px] md:px-[36px] md:py-[43px] xl:px-[101px] xl:py-[50px]"
+      class="hw-panel mx-auto max-w-[1376px] rounded-[25px] lg:rounded-[32px] border border-[#E7EDF4] bg-[#FCFDFF] px-[16px] py-[32px] md:px-[32px] md:py-[39px] xl:px-[91px] xl:py-[45px]"
       :class="{ 'is-complete': complete }"
     >
       <p class="text-[#0071E7] text-[13px] lg:text-[13px] font-medium">
         {{ $t("products.shield.landing.how.eyebrow") }}
       </p>
       <h2
-        class="mt-[7px] text-[#0B2C5D] font-medium tracking-[-0.01em] text-[25px] md:text-[31px] xl:text-[36px] leading-tight"
+        class="mt-[6px] text-[#0B2C5D] font-medium tracking-[-0.01em] text-[22px] md:text-[28px] xl:text-[32px] leading-tight"
       >
         {{ $t("products.shield.landing.how.title") }}
       </h2>
       <p
-        class="mt-[14px] max-w-[576px] text-[#434750] text-[13px] md:text-[14px] xl:text-[15px] leading-[1.7]"
+        class="mt-[13px] max-w-[518px] text-[#434750] text-[13px] md:text-[14px] xl:text-[15px] leading-[1.7]"
       >
         {{ $t("products.shield.landing.how.description") }}
       </p>
 
       <div
-        class="mt-[29px] xl:mt-[36px] flex items-center justify-between gap-[14px]"
+        class="mt-[26px] xl:mt-[32px] flex items-center justify-between gap-[13px]"
       >
-        <h3 class="text-[#0B2C5D] text-[14px] xl:text-[16px] font-medium">
+        <h3 class="text-[#0B2C5D] text-[14px] xl:text-[15px] font-medium">
           {{ $t("products.shield.landing.how.aggregation") }}
         </h3>
         <span
-          class="shrink-0 rounded-md bg-[#0071E7] px-[9px] py-[4px] text-white text-[12px] xl:text-[13px]"
+          class="shrink-0 rounded-md bg-[#0071E7] px-[8px] py-[4px] text-white text-[12px] xl:text-[13px]"
         >
           {{ $t("products.shield.landing.how.preview") }}
         </span>
       </div>
 
       <div
-        class="mt-[22px] xl:mt-[29px] grid grid-cols-1 lg:grid-cols-[216px_minmax(54px,1fr)_minmax(0,432px)] xl:grid-cols-[245px_minmax(72px,1fr)_minmax(0,450px)] items-center gap-y-[22px]"
+        class="mt-[20px] xl:mt-[26px] grid grid-cols-1 lg:grid-cols-[194px_minmax(49px,1fr)_minmax(0,389px)] xl:grid-cols-[221px_minmax(65px,1fr)_minmax(0,405px)] items-center gap-y-[20px]"
       >
         <div
-          class="grid grid-cols-2 gap-[11px] lg:flex lg:flex-col lg:gap-[18px]"
+          class="grid grid-cols-2 gap-[10px] lg:flex lg:flex-col lg:gap-[16px]"
           role="tablist"
           :aria-label="$t('products.shield.landing.how.aggregation')"
         >
@@ -213,7 +213,7 @@ onBeforeUnmount(() => {
             type="button"
             role="tab"
             :aria-selected="active === i"
-            class="hw-step h-[47px] lg:h-[63px] rounded-[9px] border px-[11px] text-[13px] md:text-[13px] lg:text-[15px] xl:text-[17px] font-medium"
+            class="hw-step h-[44px] lg:h-[57px] rounded-[9px] border px-[10px] text-[13px] md:text-[13px] lg:text-[15px] xl:text-[16px] font-medium"
             :class="[
               active === i && revealed > i ? 'is-active' : '',
               revealed > i ? 'is-revealed' : '',
@@ -225,7 +225,7 @@ onBeforeUnmount(() => {
         </div>
 
         <svg
-          class="hidden lg:block w-full h-[306px] overflow-visible"
+          class="hidden lg:block w-full h-[276px] overflow-visible"
           viewBox="0 0 100 340"
           preserveAspectRatio="none"
           aria-hidden="true"
@@ -243,7 +243,7 @@ onBeforeUnmount(() => {
           />
         </svg>
 
-        <div class="relative w-full max-w-[396px] lg:max-w-none mx-auto">
+        <div class="relative w-full max-w-[356px] lg:max-w-none mx-auto">
           <span
             class="hw-node hidden lg:block"
             :class="{ 'is-on': revealed > 0 }"
@@ -339,16 +339,16 @@ onBeforeUnmount(() => {
       </div>
 
       <div
-        class="mt-[29px] xl:mt-[36px] grid grid-cols-1 lg:grid-cols-[216px_1fr] xl:grid-cols-[245px_1fr] gap-x-[36px] gap-y-[14px] items-start"
+        class="mt-[26px] xl:mt-[32px] grid grid-cols-1 lg:grid-cols-[216px_1fr] xl:grid-cols-[245px_1fr] gap-x-[32px] gap-y-[13px] items-start"
       >
-        <div class="flex items-center gap-[11px]">
+        <div class="flex items-center gap-[10px]">
           <span
             class="text-[#0071E7] text-[13px] font-medium tabular-nums tracking-wide"
           >
             {{ String(Math.max(1, revealed && active + 1)).padStart(2, "0") }}
             / 04
           </span>
-          <div class="flex flex-1 gap-[5px]">
+          <div class="flex flex-1 gap-[4px]">
             <span
               v-for="i in 4"
               :key="i"
@@ -360,14 +360,14 @@ onBeforeUnmount(() => {
             ></span>
           </div>
         </div>
-        <div class="min-h-[86px] md:min-h-[65px]" aria-live="polite">
+        <div class="min-h-[77px] md:min-h-[58px]" aria-live="polite">
           <Transition name="hw-caption" mode="out-in">
             <div :key="active">
               <p class="text-[#0B2C5D] text-[14px] xl:text-[15px] font-medium">
                 {{ steps[active].title }}
               </p>
               <p
-                class="mt-[5px] max-w-[648px] text-[#434750] text-[13px] md:text-[13px] xl:text-[14px] leading-[1.65]"
+                class="mt-[4px] max-w-[583px] text-[#434750] text-[13px] md:text-[13px] xl:text-[14px] leading-[1.65]"
               >
                 {{ steps[active].description }}
               </p>

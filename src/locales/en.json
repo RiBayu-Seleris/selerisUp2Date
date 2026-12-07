@@ -1269,9 +1269,9 @@
           "description": "Insurance and healthcare companies that work with Seleris."
         },
         "reviews": {
-          "title": "Customer Reviews",
-          "previous": "Previous review",
-          "next": "Next review"
+          "title": "Testimonial",
+          "previous": "Previous testimonial",
+          "next": "Next testimonial"
         },
         "faq": {
           "titleLine1": "Answers",

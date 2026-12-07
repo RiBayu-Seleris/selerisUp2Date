@@ -184,17 +184,17 @@ onBeforeUnmount(() => {
     class="au-section relative w-full bg-[#F8FAFC]"
   >
     <div
-      class="au-inner flex flex-col justify-center py-[58px] md:py-[72px] lg:pt-[99px] lg:pb-[50px]"
+      class="au-inner flex flex-col justify-center py-[52px] md:py-[65px] lg:pt-[99px] lg:pb-[45px]"
     >
-      <div class="mx-auto w-full max-w-[1174px] px-8 lg:px-[22px]">
+      <div class="mx-auto w-full max-w-[1440px] px-8">
         <div>
           <h2
-            class="text-[#0B2C5D] font-medium tracking-[-0.01em] text-[25px] md:text-[31px] xl:text-[38px] leading-[1.15]"
+            class="text-[#0B2C5D] font-medium tracking-[-0.01em] text-[22px] md:text-[28px] xl:text-[34px] leading-[1.15]"
           >
             {{ $t("products.shield.landing.automation.title") }}
           </h2>
           <p
-            class="mt-[11px] md:mt-[14px] max-w-[558px] text-[#434750] text-[13px] md:text-[14px] xl:text-[15px] leading-[1.7]"
+            class="mt-[10px] md:mt-[13px] max-w-[502px] text-[#434750] text-[13px] md:text-[14px] xl:text-[15px] leading-[1.7]"
           >
             {{ $t("products.shield.landing.automation.description") }}
           </p>
@@ -203,7 +203,7 @@ onBeforeUnmount(() => {
         <div class="relative">
           <div
             ref="viewport"
-            class="au-viewport mt-[29px] md:mt-[36px] xl:mt-[50px] -mx-8 px-8 lg:mx-0 lg:px-0"
+            class="au-viewport mt-[26px] md:mt-[32px] xl:mt-[45px] -mx-8 px-8 lg:mx-0 lg:px-0"
           >
             <ul ref="track" class="au-track flex w-max">
               <li
@@ -213,7 +213,7 @@ onBeforeUnmount(() => {
                 :class="{ 'is-active': active === i }"
               >
                 <div
-                  class="au-card__media flex items-end justify-center h-[180px] md:h-[198px] xl:h-[236px] px-[22px] pt-[22px]"
+                  class="au-card__media flex items-end justify-center h-[162px] md:h-[178px] xl:h-[212px] px-[20px] pt-[20px]"
                 >
                   <img
                     :src="card.image"
@@ -227,15 +227,15 @@ onBeforeUnmount(() => {
                   />
                 </div>
                 <div
-                  class="px-[22px] pt-[14px] pb-[25px] xl:px-[32px] xl:pb-[32px]"
+                  class="px-[20px] pt-[13px] pb-[22px] xl:px-[29px] xl:pb-[29px]"
                 >
                   <h3
-                    class="au-card__title text-[18px] xl:text-[22px] font-normal leading-snug"
+                    class="au-card__title text-[17px] xl:text-[21px] font-normal leading-snug"
                   >
                     {{ card.title }}
                   </h3>
                   <p
-                    class="au-card__desc mt-[7px] text-[13px] xl:text-[15px] leading-[1.65]"
+                    class="au-card__desc mt-[6px] text-[13px] xl:text-[15px] leading-[1.65]"
                   >
                     {{ card.description }}
                   </p>
@@ -278,9 +278,9 @@ onBeforeUnmount(() => {
             </svg>
           </button>
         </div>
-        <div class="mt-[29px] xl:mt-[36px] flex items-center">
+        <div class="mt-[26px] xl:mt-[32px] flex items-center">
           <div
-            class="ml-auto flex items-center gap-[11px] w-full max-w-[234px]"
+            class="ml-auto flex items-center gap-[10px] w-full max-w-[211px]"
             aria-hidden="true"
           >
             <span
@@ -307,27 +307,27 @@ onBeforeUnmount(() => {
 <style scoped>
 .au-section {
   overflow-x: clip;
-  --au-card: min(78vw, 320px);
-  --au-gap: 14px;
+  --au-card: min(78vw, 288px);
+  --au-gap: 13px;
 }
 
 @media (min-width: 768px) {
   .au-section {
-    --au-card: 306px;
-    --au-gap: 18px;
+    --au-card: 275px;
+    --au-gap: 16px;
   }
 }
 
 @media (min-width: 1024px) {
   .au-section {
-    --au-card: 324px;
+    --au-card: 292px;
   }
 }
 
 @media (min-width: 1280px) {
   .au-section {
-    --au-card: 367px;
-    --au-gap: 22px;
+    --au-card: 330px;
+    --au-gap: 20px;
   }
 }
 

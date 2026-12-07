@@ -1269,9 +1269,9 @@
           "description": "Perusahaan asuransi dan layanan kesehatan yang bekerja sama dengan Seleris."
         },
         "reviews": {
-          "title": "Ulasan Pelanggan",
-          "previous": "Ulasan sebelumnya",
-          "next": "Ulasan berikutnya"
+          "title": "Testimoni",
+          "previous": "Testimoni sebelumnya",
+          "next": "Testimoni berikutnya"
         },
         "faq": {
           "titleLine1": "Jawaban",

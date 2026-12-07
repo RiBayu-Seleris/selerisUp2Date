@@ -44,16 +44,16 @@ const cards = computed(() =>
   <section
     id="about"
     ref="section"
-    class="relative w-full bg-[#F8FAFC] px-8 lg:px-[29px] pt-[50px] md:pt-[64px] lg:pt-[72px] pb-[58px] md:pb-[86px] scroll-mt-[90px]"
+    class="relative w-full bg-[#F8FAFC] px-8 pt-[45px] md:pt-[58px] lg:pt-[65px] pb-[52px] md:pb-[77px] scroll-mt-[90px]"
     :class="{ 'is-revealed': revealed }"
   >
     <h2
-      class="showcase-title mx-auto max-w-[1130px] text-[#0B2C5D] font-medium tracking-[-0.01em] text-[25px] md:text-[31px] xl:text-[36px] leading-tight"
+      class="showcase-title mx-auto max-w-[1376px] text-[#0B2C5D] font-medium tracking-[-0.01em] text-[22px] md:text-[28px] xl:text-[32px] leading-tight"
     >
       {{ $t("products.shield.landing.showcaseTitle") }}
     </h2>
     <div
-      class="mt-[29px] md:mt-[36px] mx-auto max-w-[1130px] grid grid-cols-1 md:grid-cols-3 gap-[18px] md:gap-[14px] lg:gap-[27px]"
+      class="mt-[26px] md:mt-[32px] mx-auto max-w-[1376px] grid grid-cols-1 md:grid-cols-3 gap-[16px] md:gap-[13px] lg:gap-[24px]"
     >
       <div
         v-for="(card, i) in cards"
@@ -66,21 +66,21 @@ const cards = computed(() =>
           :class="card.tone"
         >
           <div
-            class="px-[22px] pt-[25px] md:px-[18px] md:pt-[22px] lg:px-[29px] lg:pt-[32px]"
+            class="px-[20px] pt-[22px] md:px-[16px] md:pt-[20px] lg:px-[26px] lg:pt-[29px]"
           >
             <h3
-              class="text-[#0B2C5D] font-medium tracking-[-0.01em] text-[22px] md:text-[20px] lg:text-[24px] xl:text-[27px] leading-tight"
+              class="text-[#0B2C5D] font-medium tracking-[-0.01em] text-[21px] md:text-[19px] lg:text-[22px] xl:text-[24px] leading-tight"
             >
               {{ card.title }}
             </h3>
             <p
-              class="mt-[11px] text-[#434750] text-[13px] md:text-[13px] lg:text-[14px] leading-[1.6] max-w-[306px]"
+              class="mt-[10px] text-[#434750] text-[13px] md:text-[13px] lg:text-[14px] leading-[1.6] max-w-[275px]"
             >
               {{ card.description }}
             </p>
           </div>
           <div
-            class="mt-auto pt-[29px] md:pt-[36px] lg:pt-[43px] flex justify-center"
+            class="mt-auto pt-[26px] md:pt-[32px] lg:pt-[39px] flex justify-center"
           >
             <img
               :src="card.image"
@@ -89,7 +89,7 @@ const cards = computed(() =>
               height="404"
               loading="lazy"
               decoding="async"
-              class="showcase-card__phone block w-[216px] md:w-[85%] lg:w-[78%] max-w-[273px] h-auto"
+              class="showcase-card__phone block w-[194px] md:w-[85%] lg:w-[78%] max-w-[246px] h-auto"
             />
           </div>
         </article>

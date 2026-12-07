@@ -17,17 +17,17 @@ function toggle(i) {
 </script>
 
 <template>
-  <section id="faq" class="relative w-full px-0 md:px-0">
+  <section id="faq" class="relative w-full px-8">
     <div
-      class="faq-panel relative rounded-[25px] md:rounded-[36px] bg-[#253F65] px-8 py-[58px] lg:px-[36px] md:py-[86px] xl:py-[115px]"
+      class="faq-panel relative mx-auto max-w-[1376px] rounded-[25px] md:rounded-[36px] bg-[#253F65] px-8 py-[52px] lg:px-[32px] md:py-[77px] xl:py-[104px]"
     >
       <div class="faq-glow" aria-hidden="true"></div>
       <div
-        class="relative mx-auto grid max-w-[1130px] grid-cols-1 gap-[36px] lg:grid-cols-[minmax(0,414px)_1fr] lg:gap-[58px] xl:px-0"
+        class="relative mx-auto grid max-w-[1130px] grid-cols-1 gap-[32px] lg:grid-cols-[minmax(0,373px)_1fr] lg:gap-[52px] xl:px-0"
       >
         <h2
           data-aos="fade-up"
-          class="text-white font-normal tracking-[-0.015em] text-[31px] md:text-[40px] xl:text-[50px] leading-[1.25] lg:sticky lg:top-[126px] lg:self-start"
+          class="text-white font-normal tracking-[-0.015em] text-[28px] md:text-[36px] xl:text-[45px] leading-[1.25] lg:sticky lg:top-[126px] lg:self-start"
         >
           <span class="block">{{
             $t("products.shield.landing.faq.titleLine1")
@@ -40,7 +40,7 @@ function toggle(i) {
           }}</span>
         </h2>
 
-        <ul class="lg:max-w-[540px]">
+        <ul class="lg:max-w-[486px]">
           <li
             v-for="(faq, i) in faqs"
             :key="i"
@@ -51,24 +51,24 @@ function toggle(i) {
               <button
                 :id="`faq-q-${i}`"
                 type="button"
-                class="faq-q flex w-full items-center justify-between gap-[22px] py-[14px] md:py-[18px] text-left"
+                class="faq-q flex w-full items-center justify-between gap-[20px] py-[13px] md:py-[16px] text-left"
                 :aria-expanded="open === i"
                 :aria-controls="`faq-a-${i}`"
                 @click="toggle(i)"
               >
                 <span
-                  class="text-white text-[16px] md:text-[19px] xl:text-[22px] leading-snug tracking-[-0.01em]"
+                  class="text-white text-[15px] md:text-[18px] xl:text-[21px] leading-snug tracking-[-0.01em]"
                 >
                   {{ faq.question }}
                 </span>
                 <span
-                  class="faq-icon flex h-[29px] w-[29px] md:h-[32px] md:w-[32px] shrink-0 items-center justify-center rounded-full bg-white text-[#253F65]"
+                  class="faq-icon flex h-[26px] w-[26px] md:h-[29px] md:w-[29px] shrink-0 items-center justify-center rounded-full bg-white text-[#253F65]"
                   aria-hidden="true"
                 >
                   <svg
                     viewBox="0 0 20 20"
                     fill="none"
-                    class="h-[14px] w-[14px]"
+                    class="h-[13px] w-[13px]"
                   >
                     <path
                       d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5"
@@ -90,7 +90,7 @@ function toggle(i) {
             >
               <div class="overflow-hidden">
                 <div
-                  class="faq-a__body pb-[18px] pr-[43px] text-[#B9C6D8] text-[13px] md:text-[14px] xl:text-[15px] leading-[1.8]"
+                  class="faq-a__body pb-[16px] pr-[39px] text-[#B9C6D8] text-[13px] md:text-[14px] xl:text-[15px] leading-[1.8]"
                   v-html="bersihkanHtml(faq.answer)"
                 ></div>
               </div>

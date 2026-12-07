@@ -120,18 +120,18 @@ onBeforeUnmount(() => {
   <section
     id="testimonial"
     ref="root"
-    class="relative w-full bg-[#F8FAFC] px-8 lg:px-[29px] pt-[22px] pb-[72px] md:pb-[101px]"
+    class="relative w-full bg-[#F8FAFC] px-8 pt-[20px] pb-[65px] md:pb-[91px]"
   >
-    <div class="mx-auto max-w-[1130px]">
+    <div class="mx-auto max-w-[1376px]">
       <h2
         data-aos="fade-up"
-        class="text-[#0B2C5D] font-medium tracking-[-0.01em] text-[23px] md:text-[27px] xl:text-[31px] leading-tight"
+        class="text-[#0B2C5D] font-medium tracking-[-0.01em] text-[22px] md:text-[24px] xl:text-[28px] leading-tight"
       >
         {{ $t("products.shield.landing.reviews.title") }}
       </h2>
 
       <div
-        class="mt-[36px] md:mt-[50px] grid grid-cols-1 lg:grid-cols-[minmax(0,450px)_1fr] gap-[36px] lg:gap-[58px] items-center"
+        class="mt-[32px] md:mt-[45px] grid grid-cols-1 lg:grid-cols-[minmax(0,405px)_1fr] gap-[32px] lg:gap-[52px] items-center"
         role="region"
         aria-roledescription="carousel"
         :aria-label="$t('products.shield.landing.reviews.title')"
@@ -139,7 +139,7 @@ onBeforeUnmount(() => {
         @keydown="onKey"
       >
         <div
-          class="rv-names relative hidden lg:block h-[297px] overflow-hidden"
+          class="rv-names relative hidden lg:block h-[267px] overflow-hidden"
           aria-hidden="true"
         >
           <button
@@ -147,22 +147,22 @@ onBeforeUnmount(() => {
             :key="i"
             type="button"
             tabindex="-1"
-            class="rv-name absolute left-0 right-0 top-1/2 flex items-start gap-[18px] pl-[54px] text-left"
+            class="rv-name absolute left-0 right-0 top-1/2 flex items-start gap-[16px] pl-[49px] text-left"
             :class="{
               'is-active': i === active,
               'is-near': Math.abs(offsetOf(i)) === 1,
             }"
             :style="{
-              transform: `translateY(calc(-50% + ${offsetOf(i) * 99}px)) scale(${i === active ? 1 : 0.94})`,
+              transform: `translateY(calc(-50% + ${offsetOf(i) * 89}px)) scale(${i === active ? 1 : 0.94})`,
             }"
             @click="userGo(i)"
           >
             <span
-              class="rv-dot mt-[9px] h-[10px] w-[10px] shrink-0 rounded-full"
+              class="rv-dot mt-[8px] h-[9px] w-[9px] shrink-0 rounded-full"
             ></span>
             <span>
               <span
-                class="rv-name__title block text-[17px] xl:text-[21px] font-normal leading-snug"
+                class="rv-name__title block text-[16px] xl:text-[20px] font-normal leading-snug"
               >
                 {{ review.authorName }}
               </span>
@@ -183,7 +183,7 @@ onBeforeUnmount(() => {
           @pointercancel="onPointerUp"
         >
           <svg
-            class="h-[20px] w-[25px] text-[#0B2C5D]"
+            class="h-[18px] w-[22px] text-[#0B2C5D]"
             viewBox="0 0 28 22"
             fill="currentColor"
             aria-hidden="true"
@@ -194,7 +194,7 @@ onBeforeUnmount(() => {
           </svg>
 
           <div
-            class="relative mt-[22px] min-h-[207px] md:min-h-[180px]"
+            class="relative mt-[20px] min-h-[186px] md:min-h-[162px]"
             aria-live="polite"
           >
             <Transition
@@ -203,14 +203,14 @@ onBeforeUnmount(() => {
             >
               <figure :key="active" class="m-0">
                 <blockquote
-                  class="text-[#0B2C5D] italic text-[18px] md:text-[21px] xl:text-[22px] leading-[1.55] font-normal"
+                  class="text-[#0B2C5D] italic text-[17px] md:text-[20px] xl:text-[21px] leading-[1.55] font-normal"
                 >
                   {{ current.comment }}
                 </blockquote>
                 <figcaption
-                  class="mt-[29px] flex flex-wrap items-baseline gap-x-[7px] gap-y-[4px]"
+                  class="mt-[26px] flex flex-wrap items-baseline gap-x-[6px] gap-y-[4px]"
                 >
-                  <span class="text-[#0B2C5D] text-[15px] xl:text-[18px]">
+                  <span class="text-[#0B2C5D] text-[15px] xl:text-[17px]">
                     {{ current.authorName }}
                   </span>
                   <span class="text-[#434750] text-[12px] xl:text-[13px]">
@@ -221,7 +221,7 @@ onBeforeUnmount(() => {
             </Transition>
           </div>
 
-          <div class="mt-[29px] flex items-center gap-[14px]">
+          <div class="mt-[26px] flex items-center gap-[13px]">
             <button
               type="button"
               class="rv-arrow"
@@ -254,7 +254,7 @@ onBeforeUnmount(() => {
                 />
               </svg>
             </button>
-            <div class="flex flex-1 items-center gap-[5px] max-w-[234px]">
+            <div class="flex flex-1 items-center gap-[4px] max-w-[211px]">
               <button
                 v-for="(review, i) in reviews"
                 :key="i"

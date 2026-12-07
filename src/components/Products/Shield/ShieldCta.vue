@@ -3,23 +3,20 @@ import ShieldCtaWaves from "@/components/Products/Shield/ShieldCtaWaves.vue";
 </script>
 
 <template>
-  <section
-    id="bookdemo"
-    class="relative w-full px-8 lg:px-[22px] pt-[22px] md:pt-[36px]"
-  >
+  <section id="bookdemo" class="relative w-full px-8 pt-[20px] md:pt-[32px]">
     <div
-      class="cta-card relative overflow-hidden rounded-[22px] md:rounded-[29px] bg-white"
+      class="cta-card relative mx-auto max-w-[1376px] overflow-hidden rounded-[22px] md:rounded-[29px] bg-white"
     >
       <div class="cta-waves">
         <ShieldCtaWaves />
       </div>
 
       <div
-        class="relative z-10 mx-auto max-w-[810px] px-[22px] pt-[135px] pb-[99px] md:pt-[207px] md:pb-[117px] xl:pt-[243px] xl:pb-[135px] text-center"
+        class="relative z-10 mx-auto max-w-[729px] px-[20px] pt-[122px] pb-[89px] md:pt-[186px] md:pb-[105px] xl:pt-[219px] xl:pb-[122px] text-center"
       >
         <h2
           data-aos="fade-up"
-          class="text-[#0B1B33] font-medium tracking-[-0.02em] text-[27px] leading-[1.15] md:text-[40px] xl:text-[50px] xl:leading-[1.12]"
+          class="text-[#0B1B33] font-medium tracking-[-0.02em] text-[24px] leading-[1.15] md:text-[36px] xl:text-[45px] xl:leading-[1.12]"
         >
           <span class="block">{{
             $t("products.shield.landing.cta.titleLine1")
@@ -31,26 +28,26 @@ import ShieldCtaWaves from "@/components/Products/Shield/ShieldCtaWaves.vue";
         <p
           data-aos="fade-up"
           data-aos-delay="100"
-          class="mx-auto mt-[18px] max-w-[468px] text-[#3B4250] text-[14px] md:text-[16px] xl:text-[17px] leading-[1.6]"
+          class="mx-auto mt-[16px] max-w-[421px] text-[#3B4250] text-[14px] md:text-[15px] xl:text-[16px] leading-[1.6]"
         >
           {{ $t("products.shield.landing.cta.description") }}
         </p>
         <div
           data-aos="fade-up"
           data-aos-delay="180"
-          class="mt-[32px] md:mt-[40px]"
+          class="mt-[29px] md:mt-[36px]"
         >
           <a
             href="/book-a-demo"
             target="_blank"
             rel="noopener noreferrer"
-            class="cta-button inline-flex items-center gap-[7px] h-[41px] md:h-[45px] px-[29px] rounded-full bg-[#0071E7] text-white text-[14px] font-medium"
+            class="cta-button inline-flex items-center gap-[6px] h-[44px] md:h-[46px] px-[26px] rounded-full bg-[#0071E7] text-white text-[14px] font-medium"
           >
             {{ $t("products.shield.landing.cta.button") }}
             <svg
               viewBox="0 0 20 20"
               fill="none"
-              class="cta-button__arrow h-[14px] w-[14px]"
+              class="cta-button__arrow h-[13px] w-[13px]"
               aria-hidden="true"
             >
               <path

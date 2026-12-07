@@ -17,10 +17,10 @@ const ready = useContentReady();
     </div>
 
     <div
-      class="relative z-10 mx-auto max-w-[1180px] px-8 lg:px-[22px] w-full pt-[100px] md:pt-[110px] pb-[48px] md:pb-[56px] text-center"
+      class="relative z-10 mx-auto max-w-[1180px] px-8 w-full pt-[100px] md:pt-[110px] pb-[43px] md:pb-[50px] text-center"
     >
       <h1
-        class="shield-hero__title text-[#253F65] font-medium tracking-[-0.01em] text-[32px] leading-[1.18] sm:text-[40px] md:text-[54px] lg:text-[58px] xl:text-[68px] xl:leading-[1.12]"
+        class="shield-hero__title text-[#253F65] font-medium tracking-[-0.01em] text-[30px] leading-[1.18] sm:text-[36px] md:text-[46px] lg:text-[50px] xl:text-[56px] xl:leading-[1.12]"
       >
         <span class="shield-hero__line">
           <span>{{ $t("products.shield.landing.hero.titleLine1") }}</span>
@@ -30,24 +30,24 @@ const ready = useContentReady();
         </span>
       </h1>
       <p
-        class="shield-hero__fade shield-hero__fade--1 mx-auto mt-[20px] md:mt-[26px] max-w-[620px] text-[#434750] text-[16px] md:text-[18px] xl:text-[20px] leading-[1.7]"
+        class="shield-hero__fade shield-hero__fade--1 mx-auto mt-[18px] md:mt-[23px] max-w-[558px] text-[#434750] text-[15px] md:text-[17px] xl:text-[19px] leading-[1.7]"
       >
         {{ $t("products.shield.hero.description") }}
       </p>
       <div
-        class="shield-hero__fade shield-hero__fade--2 mt-[32px] md:mt-[40px] flex flex-wrap justify-center gap-[12px] md:gap-[14px]"
+        class="shield-hero__fade shield-hero__fade--2 mt-[29px] md:mt-[36px] flex flex-wrap justify-center gap-[11px] md:gap-[13px]"
       >
         <a
           href="/book-a-demo"
           target="_blank"
           rel="noopener noreferrer"
-          class="shield-hero__cta inline-flex items-center gap-[10px] h-[46px] md:h-[52px] px-[26px] md:px-[30px] rounded-full text-white text-[15px] md:text-[17px] font-medium"
+          class="shield-hero__cta inline-flex items-center gap-[9px] h-[44px] md:h-[48px] px-[24px] md:px-[28px] rounded-full text-white text-[14px] md:text-[16px] font-medium"
         >
           {{ $t("products.shield.landing.demoButton") }}
           <svg
             viewBox="0 0 20 20"
             fill="none"
-            class="h-[16px] w-[16px]"
+            class="h-[14px] w-[14px]"
             aria-hidden="true"
           >
             <path
@@ -61,7 +61,7 @@ const ready = useContentReady();
         </a>
         <a
           href="#how-it-works"
-          class="shield-hero__ghost inline-flex items-center h-[46px] md:h-[52px] px-[26px] md:px-[30px] rounded-full text-[#0B2C5D] text-[15px] md:text-[17px] font-medium"
+          class="shield-hero__ghost inline-flex items-center h-[44px] md:h-[48px] px-[24px] md:px-[28px] rounded-full text-[#0B2C5D] text-[14px] md:text-[16px] font-medium"
           @click.prevent.stop="scrollToSection('how-it-works')"
         >
           {{ $t("products.shield.landing.howButton") }}
