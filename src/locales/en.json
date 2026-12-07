@@ -1042,14 +1042,21 @@
       "hero": {
         "title": "Automated Life Insurance",
         "subtitle": "Underwriting",
-        "description": "Accelerate life policy approvals with intelligent, accurate, and customizable AI underwriting."
+        "description": "Assure helps insurance companies analyze the risk of prospective insureds with AI technology, making the assessment process and underwriting decisions more efficient."
       },
       "name": "Assure",
       "about": {
-        "title": "AI Underwriting Insurance Application",
-        "description": "Assure is an intelligent AI platform designed to automate the underwriting process for individual and group life insurance policies. With a 90% faster decision-making engine and configurable business rules, Assure empowers insurers to streamline risk assessment, minimize human errors, and deliver exceptional customer experience all through a scalable, API-ready architecture."
+        "title": "Understand Prospective Insureds' Health Risks with AI",
+        "description": "Assure is an AI platform that supports underwriting for individual and group life insurance. Assure analyzes health information to produce a risk profile that can be taken into consideration in the underwriting process."
       },
-      "bookDemo": "Assure A Complete Solution for Your Health Needs",
+      "bookDemo": "Optimize Your Life Insurance Underwriting Process.",
+      "bookDemoText": "See how Assure helps insurance companies speed up risk analysis and make underwriting more efficient.",
+      "demoButton": "Book an Assure Demo",
+      "howButton": "Learn How It Works",
+      "features": {
+        "title": "More Efficient Underwriting with",
+        "subtitle": "AI-Based Analysis"
+      },
       "healthCheck": [
         {
           "title": "90% Faster Underwriting",
@@ -1119,7 +1126,7 @@
       "hero": {
         "title": "Shield",
         "subtitle": "Application",
-        "description": "Enhance efficiency and accuracy in health insurance operations with AI-driven medical data automation."
+        "description": "Shield helps health insurers assess the risk of prospective members through a 30-second face scan and AI analysis."
       },
       "name": "Shield",
       "about": {
@@ -1207,13 +1214,16 @@
       ],
       "landing": {
         "downloadApp": "Download app",
+        "demoButton": "Book a Shield Demo",
+        "howButton": "See How It Works",
+        "showcaseTitle": "One Scan, Complete Results in 30 Seconds",
         "hero": {
-          "titleLine1": "Shield Your",
-          "titleLine2": "Connected Risk Coach"
+          "titleLine1": "Faster Health Insurance",
+          "titleLine2": "Underwriting with AI."
         },
         "showcase": [
           {
-            "title": "Dashboard",
+            "title": "App Dashboard",
             "description": "See your latest scan at a glance: health score, biological age, and estimated monthly premium in one place."
           },
           {
@@ -1227,7 +1237,7 @@
         ],
         "how": {
           "eyebrow": "How It Works",
-          "title": "How Shield Works",
+          "title": "The Technology Behind Shield",
           "description": "Risk signals can come from multiple sources, formats, and contexts. Shield brings them together into one useful view.",
           "aggregation": "Multimodal Signal Aggregation",
           "preview": "Architecture preview",
@@ -1252,7 +1262,8 @@
           ]
         },
         "automation": {
-          "description": "Shield uses AI to automate medical data processing and health claims."
+          "title": "Faster Health Risk Assessment with AI",
+          "description": "Shield uses AI to assess the health risk of prospective members from a 30-second face scan, making health insurance underwriting decisions faster and more consistent."
         },
         "clients": {
           "description": "Insurance and healthcare companies that work with Seleris."
@@ -1268,10 +1279,10 @@
           "titleLine3": "Questions"
         },
         "cta": {
-          "titleLine1": "Where the next decade",
-          "titleLine2": "of risk intelligence gets built",
+          "titleLine1": "Speed Up Health Risk Assessment",
+          "titleLine2": "with Shield",
           "description": "Book a demo today and see how Shield can help your organization.",
-          "button": "Get Started"
+          "button": "Book a Shield Demo"
         }
       }
     },

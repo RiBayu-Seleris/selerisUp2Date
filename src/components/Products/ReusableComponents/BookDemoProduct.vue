@@ -12,6 +12,14 @@ defineProps({
   bgProduct: {
     type: String,
   },
+  text: {
+    type: String,
+    default: "",
+  },
+  buttonLabel: {
+    type: String,
+    default: "",
+  },
 });
 </script>
 
@@ -36,6 +44,13 @@ defineProps({
           </div>
           <div class="w-full h-auto">
             <p
+              v-if="text"
+              class="hidden sm:block text-[#FAFAFA] font-[400] text-[9px] md:text-[14px] lg:text-[16px] xl:text-[18px] leading-snug max-w-[560px]"
+            >
+              {{ text }}
+            </p>
+            <p
+              v-else
               class="text-[#FAFAFA] font-[500] text-[10px] md:text-[20px] lg:text-[24px]"
             >
               {{ $t("products.shared.requestDemoNow") }}
@@ -56,9 +71,9 @@ defineProps({
                   ]"
                 >
                   <p
-                    class="font-[500] text-[10px] md:text-[19px] lg:text-[24px]"
+                    class="font-[500] text-[10px] md:text-[19px] lg:text-[24px] whitespace-nowrap"
                   >
-                    {{ $t("products.shared.bookDemo") }}
+                    {{ buttonLabel || $t("products.shared.bookDemo") }}
                   </p>
                   <svg
                     class="w-6 h-6 md:w-12 md:h-12"

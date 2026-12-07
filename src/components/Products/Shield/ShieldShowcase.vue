@@ -44,11 +44,16 @@ const cards = computed(() =>
   <section
     id="about"
     ref="section"
-    class="relative w-full bg-[#F8FAFC] px-8 lg:px-[29px] pt-[14px] md:pt-[22px] pb-[58px] md:pb-[86px] scroll-mt-[90px]"
+    class="relative w-full bg-[#F8FAFC] px-8 lg:px-[29px] pt-[50px] md:pt-[64px] lg:pt-[72px] pb-[58px] md:pb-[86px] scroll-mt-[90px]"
     :class="{ 'is-revealed': revealed }"
   >
+    <h2
+      class="showcase-title mx-auto max-w-[1130px] text-[#0B2C5D] font-medium tracking-[-0.01em] text-[25px] md:text-[31px] xl:text-[36px] leading-tight"
+    >
+      {{ $t("products.shield.landing.showcaseTitle") }}
+    </h2>
     <div
-      class="mx-auto max-w-[1130px] grid grid-cols-1 md:grid-cols-3 gap-[18px] md:gap-[14px] lg:gap-[27px]"
+      class="mt-[29px] md:mt-[36px] mx-auto max-w-[1130px] grid grid-cols-1 md:grid-cols-3 gap-[18px] md:gap-[14px] lg:gap-[27px]"
     >
       <div
         v-for="(card, i) in cards"
@@ -63,11 +68,11 @@ const cards = computed(() =>
           <div
             class="px-[22px] pt-[25px] md:px-[18px] md:pt-[22px] lg:px-[29px] lg:pt-[32px]"
           >
-            <h2
+            <h3
               class="text-[#0B2C5D] font-medium tracking-[-0.01em] text-[22px] md:text-[20px] lg:text-[24px] xl:text-[27px] leading-tight"
             >
               {{ card.title }}
-            </h2>
+            </h3>
             <p
               class="mt-[11px] text-[#434750] text-[13px] md:text-[13px] lg:text-[14px] leading-[1.6] max-w-[306px]"
             >
@@ -94,6 +99,19 @@ const cards = computed(() =>
 </template>
 
 <style scoped>
+.showcase-title {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.9s ease-out,
+    transform 1s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.is-revealed .showcase-title {
+  opacity: 1;
+  transform: none;
+}
+
 .showcase-reveal {
   opacity: 0;
   transform: translate3d(0, 48px, 0) scale(0.95);
@@ -109,6 +127,7 @@ const cards = computed(() =>
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .showcase-title,
   .showcase-reveal {
     opacity: 1;
     transform: none;

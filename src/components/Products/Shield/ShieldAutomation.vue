@@ -191,8 +191,7 @@ onBeforeUnmount(() => {
           <h2
             class="text-[#0B2C5D] font-medium tracking-[-0.01em] text-[25px] md:text-[31px] xl:text-[38px] leading-[1.15]"
           >
-            {{ $t("products.shared.easyQuickTitle") }}
-            {{ $t("products.shared.easyQuickSubtitle") }}
+            {{ $t("products.shield.landing.automation.title") }}
           </h2>
           <p
             class="mt-[11px] md:mt-[14px] max-w-[558px] text-[#434750] text-[13px] md:text-[14px] xl:text-[15px] leading-[1.7]"

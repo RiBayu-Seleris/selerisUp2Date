@@ -21,6 +21,10 @@ function scrollToId(id) {
   } else if (id === "howapplicationwork") {
     yOffset = -400; // offset lebih besar agar tidak tertutup navbar
   }
+  if (route.path === "/product/shield") {
+    const header = document.querySelector("header.fixed");
+    yOffset = -((header?.offsetHeight || 90) + 24);
+  }
 
   // Hitung posisi elemen + offset
   const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;

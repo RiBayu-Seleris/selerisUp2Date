@@ -1042,14 +1042,21 @@
       "hero": {
         "title": "Underwriting Asuransi Jiwa",
         "subtitle": "Otomatis",
-        "description": "Percepat persetujuan polis jiwa dengan underwriting AI yang cerdas, akurat, dan dapat disesuaikan."
+        "description": "Assure membantu perusahaan asuransi menganalisis risiko calon tertanggung melalui teknologi AI, sehingga proses penilaian dan keputusan underwriting menjadi lebih efisien."
       },
       "name": "Assure",
       "about": {
-        "title": "Aplikasi Underwriting Asuransi Berbasis AI",
-        "description": "Assure adalah platform AI cerdas yang dirancang untuk mengotomatiskan proses underwriting polis asuransi jiwa individu maupun kumpulan. Dengan mesin pengambilan keputusan 90% lebih cepat dan aturan bisnis yang dapat dikonfigurasi, Assure membantu perusahaan asuransi menyederhanakan penilaian risiko, menekan kesalahan manusia, dan menghadirkan pengalaman nasabah yang unggul — semuanya lewat arsitektur skalabel yang siap API."
+        "title": "Kenali Risiko Kesehatan Calon Tertanggung dengan AI",
+        "description": "Assure merupakan platform AI untuk mendukung proses underwriting asuransi jiwa individu maupun kumpulan. Assure menganalisis informasi kesehatan untuk menghasilkan gambaran risiko yang dapat menjadi bahan pertimbangan dalam proses underwriting."
       },
-      "bookDemo": "Assure, Solusi Lengkap untuk Kebutuhan Kesehatan Anda",
+      "bookDemo": "Optimalkan Proses Underwriting Asuransi Jiwa Anda.",
+      "bookDemoText": "Lihat bagaimana Assure membantu perusahaan asuransi mempercepat analisis risiko dan meningkatkan efisiensi proses underwriting.",
+      "demoButton": "Jadwalkan Demo Assure",
+      "howButton": "Pelajari Cara Kerja",
+      "features": {
+        "title": "Proses Underwriting Lebih Efisien dengan",
+        "subtitle": "Analisis Berbasis AI"
+      },
       "healthCheck": [
         {
           "title": "Underwriting 90% Lebih Cepat",
@@ -1119,7 +1126,7 @@
       "hero": {
         "title": "Shield",
         "subtitle": "Aplikasi",
-        "description": "Tingkatkan efisiensi dan akurasi operasional asuransi kesehatan dengan otomatisasi data medis berbasis AI."
+        "description": "Shield membantu perusahaan asuransi kesehatan menilai risiko calon peserta lewat pemindaian wajah 30 detik dan analisis AI."
       },
       "name": "Shield",
       "about": {
@@ -1207,13 +1214,16 @@
       ],
       "landing": {
         "downloadApp": "Unduh aplikasi",
+        "demoButton": "Jadwalkan Demo Shield",
+        "howButton": "Lihat Cara Kerja",
+        "showcaseTitle": "Satu Pemindaian, Hasil Lengkap dalam 30 Detik",
         "hero": {
-          "titleLine1": "Shield, Pendamping Risiko",
-          "titleLine2": "yang Selalu Terhubung"
+          "titleLine1": "Underwriting Asuransi Kesehatan",
+          "titleLine2": "Lebih Cepat dengan AI."
         },
         "showcase": [
           {
-            "title": "Dasbor",
+            "title": "Dasbor Aplikasi",
             "description": "Lihat hasil pemindaian terakhir sekilas: skor kesehatan, usia biologis, dan perkiraan premi bulanan dalam satu tempat."
           },
           {
@@ -1227,7 +1237,7 @@
         ],
         "how": {
           "eyebrow": "Cara Kerja",
-          "title": "Cara Kerja Shield",
+          "title": "Teknologi di Balik Shield",
           "description": "Sinyal risiko bisa datang dari berbagai sumber, format, dan konteks. Shield menyatukannya menjadi satu tampilan yang berguna.",
           "aggregation": "Agregasi Sinyal Multimodal",
           "preview": "Pratinjau arsitektur",
@@ -1252,7 +1262,8 @@
           ]
         },
         "automation": {
-          "description": "Shield memakai AI untuk mengotomatiskan pemrosesan data medis dan klaim kesehatan."
+          "title": "Penilaian Risiko Kesehatan Lebih Cepat dengan AI",
+          "description": "Shield memakai AI untuk menilai risiko kesehatan calon peserta dari pemindaian wajah 30 detik, sehingga keputusan underwriting asuransi kesehatan lebih cepat dan konsisten."
         },
         "clients": {
           "description": "Perusahaan asuransi dan layanan kesehatan yang bekerja sama dengan Seleris."
@@ -1268,10 +1279,10 @@
           "titleLine3": "Populer"
         },
         "cta": {
-          "titleLine1": "Di sinilah masa depan",
-          "titleLine2": "kecerdasan risiko dibangun",
+          "titleLine1": "Percepat Penilaian Risiko Kesehatan",
+          "titleLine2": "Bersama Shield",
           "description": "Jadwalkan demo hari ini dan lihat bagaimana Shield dapat membantu organisasi Anda.",
-          "button": "Mulai Sekarang"
+          "button": "Jadwalkan Demo Shield"
         }
       }
     },

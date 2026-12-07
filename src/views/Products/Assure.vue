@@ -15,6 +15,7 @@ import FaqFrame from "@productComponents/FaqFrame.vue";
 import DownloadFrame from "@productComponents/DownloadFrame.vue";
 import BookDemoProduct from "@productComponents/BookDemoProduct.vue";
 import playstore from "@/assets/images/playstore.png";
+import { scrollToSection } from "@/utils/scrollToSection";
 
 import TestimonialCommentFrame from "@productComponents/TestimonialCommentFrame.vue";
 import CircleGradientLeft from "@productComponents/Svg/CircleGradientLeft.vue";
@@ -73,7 +74,7 @@ const localizedSteps = useLocalizedList(
   <div class="relative w-full min-h-screen overflow-hidden">
     <section class="relative w-full h-full rounded-[20px] z-20 p-4" id="hero">
       <div
-        class="relative w-full h-[400px] md:h-[700px] lg:h-[650px] rounded-[20px] z-20"
+        class="relative w-full h-auto pb-[160px] md:pb-[316px] rounded-[20px] z-20"
       >
         <HeroText
           class="relative"
@@ -83,7 +84,41 @@ const localizedSteps = useLocalizedList(
           subtitlecolor="text-[#0E4BC7]"
           :description="$t('products.assure.hero.description')"
           descriptioncolor="text-[#6F6F6F]"
-        />
+        >
+          <div
+            class="flex flex-wrap justify-center gap-3 px-10 sm:px-0 pt-2 md:pt-3"
+          >
+            <a
+              href="/book-a-demo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="assure-cta inline-flex items-center justify-center gap-2 h-11 md:h-12 px-6 rounded-full bg-[#0E4BC7] text-white text-[14px] md:text-[16px] font-medium"
+            >
+              {{ $t("products.assure.demoButton") }}
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                class="w-4 h-4"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <a
+              href="#howapplicationwork"
+              class="assure-cta-ghost inline-flex items-center justify-center h-11 md:h-12 px-6 rounded-full border border-[#0E4BC7]/30 bg-white text-[#0E4BC7] text-[14px] md:text-[16px] font-medium"
+              @click.prevent.stop="scrollToSection('howapplicationwork')"
+            >
+              {{ $t("products.assure.howButton") }}
+            </a>
+          </div>
+        </HeroText>
       </div>
 
       <div
@@ -122,9 +157,9 @@ const localizedSteps = useLocalizedList(
       </div> -->
 
       <div
-        class="w-full max-w-sm mx-auto h-auto max-smallest:px-8 px-0 mt-10 md:mt-20"
+        class="w-full max-w-sm mx-auto h-auto max-smallest:px-8 px-0 mt-8 md:mt-12"
       >
-        <div class="w-full h-[100px] flex justify-center">
+        <div class="w-full h-auto flex justify-center">
           <a
             href="https://play.google.com/store/search?q=blooxia&c=apps&hl=id"
             target="_blank"
@@ -135,7 +170,7 @@ const localizedSteps = useLocalizedList(
               <img
                 :src="playstore"
                 alt="Playstore"
-                class="w-full h-[30px] sm:h-[60px] md:h-[45px] lg:h-[60px] object-contain object-center"
+                class="w-full h-[30px] md:h-[36px] lg:h-[40px] object-contain object-center"
                 loading="lazy"
                 decoding="async"
               />
@@ -203,8 +238,8 @@ const localizedSteps = useLocalizedList(
       >
         <div class="w-full h-auto flex flex-col gap-y-2">
           <EasyQuickText
-            :title="$t('products.shared.easyQuickTitle')"
-            :subtitle="$t('products.shared.easyQuickSubtitle')"
+            :title="$t('products.assure.features.title')"
+            :subtitle="$t('products.assure.features.subtitle')"
             subtitlecolor="text-[#0E4BC7]"
             sub:subtitle="$t('products.shared.company')"
           />
@@ -308,6 +343,8 @@ const localizedSteps = useLocalizedList(
     >
       <BookDemoProduct
         :title="$t('products.assure.bookDemo')"
+        :text="$t('products.assure.bookDemoText')"
+        :button-label="$t('products.assure.demoButton')"
         :framebookdemo="assureframebook"
         colorarrow="text-[#0E4BC7]"
         bgProduct="bg-[#0E4BC7]"
@@ -315,3 +352,45 @@ const localizedSteps = useLocalizedList(
     </section>
   </div>
 </template>
+
+<style scoped>
+.assure-cta {
+  box-shadow: 0 12px 26px -12px rgba(14, 75, 199, 0.65);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.assure-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -12px rgba(14, 75, 199, 0.8);
+}
+
+.assure-cta-ghost {
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.assure-cta-ghost:hover {
+  border-color: rgba(14, 75, 199, 0.6);
+  background-color: #f3f7ff;
+}
+
+.assure-cta:focus-visible,
+.assure-cta-ghost:focus-visible {
+  outline: 2px solid #0e4bc7;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assure-cta,
+  .assure-cta-ghost {
+    transition: none;
+  }
+
+  .assure-cta:hover {
+    transform: none;
+  }
+}
+</style>
