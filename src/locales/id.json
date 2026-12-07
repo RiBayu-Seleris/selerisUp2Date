@@ -1232,7 +1232,8 @@
         "downloadApp": "Unduh aplikasi",
         "demoButton": "Jadwalkan Demo Shield",
         "howButton": "Lihat Cara Kerja",
-        "showcaseTitle": "Satu Pemindaian, Hasil Lengkap dalam 30 Detik",
+        "showcaseTitle": "Dari Pemindaian hingga Hasil Pemeriksaan",
+        "showcaseSubtitle": "Proses pemeriksaan yang terintegrasi untuk membantu perusahaan asuransi mendapatkan informasi kesehatan calon peserta.",
         "hero": {
           "titleLine1": "Underwriting Asuransi Kesehatan",
           "titleLine2": "Lebih Cepat dengan AI."

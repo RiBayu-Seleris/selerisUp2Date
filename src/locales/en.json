@@ -1232,7 +1232,8 @@
         "downloadApp": "Download app",
         "demoButton": "Book a Shield Demo",
         "howButton": "See How It Works",
-        "showcaseTitle": "One Scan, Complete Results in 30 Seconds",
+        "showcaseTitle": "From Scan to Health Check Results",
+        "showcaseSubtitle": "An integrated check-up process that helps insurance companies obtain health information on prospective members.",
         "hero": {
           "titleLine1": "Faster Health Insurance",
           "titleLine2": "Underwriting with AI."

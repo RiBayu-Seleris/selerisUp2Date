@@ -47,11 +47,18 @@ const cards = computed(() =>
     class="relative w-full bg-[#F8FAFC] px-8 pt-[45px] md:pt-[58px] lg:pt-[65px] pb-[52px] md:pb-[77px] scroll-mt-[90px]"
     :class="{ 'is-revealed': revealed }"
   >
-    <h2
-      class="showcase-title mx-auto max-w-[1376px] text-[#0B2C5D] font-medium tracking-[-0.01em] text-[22px] md:text-[28px] xl:text-[32px] leading-tight"
-    >
-      {{ $t("products.shield.landing.showcaseTitle") }}
-    </h2>
+    <div class="showcase-title mx-auto max-w-[1376px] text-center">
+      <h2
+        class="text-[#0B2C5D] font-medium tracking-[-0.01em] text-[22px] md:text-[28px] xl:text-[32px] leading-tight text-balance"
+      >
+        {{ $t("products.shield.landing.showcaseTitle") }}
+      </h2>
+      <p
+        class="mx-auto mt-[10px] md:mt-[13px] max-w-[560px] text-[#434750] text-[13px] md:text-[14px] xl:text-[15px] leading-[1.7] text-balance"
+      >
+        {{ $t("products.shield.landing.showcaseSubtitle") }}
+      </p>
+    </div>
     <div
       class="mt-[26px] md:mt-[32px] mx-auto max-w-[1376px] grid grid-cols-1 md:grid-cols-3 gap-[16px] md:gap-[13px] lg:gap-[24px]"
     >
