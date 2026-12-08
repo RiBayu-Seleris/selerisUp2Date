@@ -19,13 +19,15 @@ const selectedProduct = ref(props.modelValue || null);
 // id dipakai sebagai nilai yang dikirim; diturunkan dari url produknya
 // supaya tetap stabil walau nama tampilannya kelak diubah.
 const products = computed(() =>
-  productList.map((prd) => ({
-    id: prd.url
-      .replace(/^https?:\/\//, "")
-      .replace(/[^a-zA-Z0-9]+/g, "-")
-      .replace(/^-|-$/g, ""),
-    name: prd.name,
-  })),
+  productList
+    .filter((prd) => prd.url)
+    .map((prd) => ({
+      id: prd.url
+        .replace(/^https?:\/\//, "")
+        .replace(/[^a-zA-Z0-9]+/g, "-")
+        .replace(/^-|-$/g, ""),
+      name: prd.name,
+    })),
 );
 
 function chooseProduct(product) {

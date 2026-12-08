@@ -30,11 +30,11 @@ const columns = [productList.slice(0, half), productList.slice(half)];
         :key="columnIndex"
         class="flex flex-col"
       >
-        <Navlink
+        <component
+          :is="product.url ? Navlink : 'span'"
           v-for="product in column"
-          :key="product.url"
-          :href="product.url"
-          :target="target"
+          :key="product.name"
+          v-bind="product.url ? { href: product.url, target } : {}"
           class="pt-3.5 xl:pt-4"
         >
           <span
@@ -52,7 +52,7 @@ const columns = [productList.slice(0, half), productList.slice(half)];
             </span>
             {{ product.name }}
           </span>
-        </Navlink>
+        </component>
       </div>
     </div>
   </div>

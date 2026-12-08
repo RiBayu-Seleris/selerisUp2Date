@@ -309,7 +309,7 @@ const shift = (delta) => goTo(baseIndex() + delta);
 const onCardClick = (index) => {
   if (suppressClick) return;
   if (index === active.value && !tween) {
-    window.open(items[index].url, "_blank", "noopener");
+    if (items[index].url) window.open(items[index].url, "_blank", "noopener");
     return;
   }
   select(index);
@@ -586,6 +586,11 @@ onBeforeUnmount(() => {
                 alt=""
                 draggable="false"
                 class="object-contain hidden dark:block"
+                :class="
+                  item.logoPlate
+                    ? 'box-content rounded-[calc(10px*var(--ks))] bg-white p-[calc(6px*var(--ks))]'
+                    : ''
+                "
                 :style="logoSize(item)"
               />
             </div>
@@ -617,7 +622,14 @@ onBeforeUnmount(() => {
           >
             {{ t(`home.banners.${item.key}`) }}
           </p>
+          <span
+            v-if="!item.url"
+            class="mt-auto inline-flex items-center justify-center px-4 sm:px-5 py-2 rounded-full border border-dashed border-[#195279] text-[#195279] text-[12px] sm:text-[13px] lg:text-[14px] font-[500] whitespace-nowrap dark:border-[#2AB857] dark:text-[#FAFAFA]"
+          >
+            {{ t("common.comingSoon") }}
+          </span>
           <a
+            v-else
             :href="item.url"
             target="_blank"
             rel="noopener noreferrer"

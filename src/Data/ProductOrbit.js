@@ -109,4 +109,15 @@ export const productOrbit = [
     logoWidth: 140,
     logoHeight: 46,
   },
+  {
+    key: "seledoc",
+    name: "Seledoc",
+    url: null,
+    logo: "seledoc.webp",
+    darkLogo: "seledoc.webp",
+    logoPlate: true,
+    color: "#0A54AB",
+    logoWidth: 160,
+    logoHeight: 35,
+  },
 ];

@@ -77,5 +77,12 @@ export const productList = [
     icon: "doctex.webp",
     color: "#4B1C8F",
   },
+  {
+    url: null,
+    name: "Seledoc",
+    target: "_blank",
+    icon: "seledoc.webp",
+    color: "#0A54AB",
+  },
   // { url: "/", name: "Seleris Cough" },
 ];

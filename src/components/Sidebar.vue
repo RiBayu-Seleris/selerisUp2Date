@@ -301,11 +301,15 @@ onUnmounted(() => {
                     v-if="isProductOpen"
                     class="w-full h-auto grid grid-cols-2 mt-1.5 sm:mt-3 md:mt-2.5 gap-x-2 gap-y-1.5 sm:gap-y-2.5"
                   >
-                    <Navlink
+                    <component
+                      :is="product.url ? Navlink : 'button'"
                       v-for="(product, index) in productList"
                       :key="index"
-                      :href="product.url"
-                      class="flex justify-start items-start group transition-all duration-300 cursor-pointer"
+                      v-bind="
+                        product.url ? { href: product.url } : { type: 'button' }
+                      "
+                      class="flex justify-start items-start group transition-all duration-300 cursor-pointer w-full text-left"
+                      @click="product.url || (showUnderConstructionModal = true)"
                     >
                       <div
                         class="w-full h-auto flex flex-row gap-x-2 sm:gap-x-3 items-center p-1.5 sm:p-2 rounded-md transition-colors duration-200"
@@ -348,7 +352,7 @@ onUnmounted(() => {
                           <ArrowRight class="w-full h-full" />
                         </span>
                       </div>
-                    </Navlink>
+                    </component>
                   </div>
                 </transition>
               </div>
