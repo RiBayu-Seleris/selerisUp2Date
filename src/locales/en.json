@@ -31,7 +31,9 @@
       "contact": "Contact",
       "product": "Product",
       "technology": "Technology",
-      "whyUs": "Why Us"
+      "whyUs": "Why Us",
+      "howItWorks": "How It Works",
+      "features": "Features"
     },
     "resources": "Resources",
     "newBadge": "NEW",
@@ -1308,18 +1310,42 @@
       "hero": {
         "title": "AI-Powered Credit",
         "subtitle": "Risk & Protection",
-        "description": "Simplify credit life insurance and loan protection processes with real-time risk analysis and compliance automation."
+        "description": "Seleris Credit Cover helps insurers and financing institutions speed up credit life insurance with AI risk analysis and automated compliance reports."
       },
       "name": "Seleris Credit Cover",
       "about": {
         "title": "AI Credit Insurance Application",
-        "description": "Seleris Credit Cover is a cutting-edge AI solution designed to streamline credit life insurance and loan protection. Our platform automates credit risk assessments, improves accuracy by up to 25%, and reduces processing time by 80%"
+        "description": "Seleris Credit Cover is an AI platform for credit life insurance and loan protection. It automates risk assessment, with up to 25% higher accuracy and up to 80% less processing time."
       },
-      "bookDemo": "Seleris Credit Cover A Complete Solution for Your Health Needs",
+      "bookDemo": "Speed Up Credit Insurance Processing with Seleris Credit Cover",
+      "bookDemoSubtext": "Book a demo and see how Seleris Credit Cover helps your organization process applications faster.",
+      "cta": {
+        "demo": "Book a Credit Cover Demo",
+        "howItWorks": "See How It Works"
+      },
+      "howItWorksSubtitle": "From application to underwriting decision in one flow.",
+      "features": {
+        "title": "Smarter Credit Underwriting",
+        "subtitle": "with AI Automation"
+      },
+      "downloadDescription": "Track applications, underwriting status, and risk analysis results anytime, anywhere with the Seleris Credit Cover app.",
+      "appScreen": {
+        "alt": "Sample screen of the Seleris Credit Cover app",
+        "sample": "Sample screen",
+        "title": "Usage Statistics",
+        "subtitle": "Number of Underwriting Decisions",
+        "legend": {
+          "preferred": "Accepted Preferred",
+          "standard": "Accepted Standard",
+          "substandard": "Accepted Substandard",
+          "postponed": "Postponed",
+          "declined": "Declined"
+        }
+      },
       "healthCheck": [
         {
-          "title": "Real-Time Credit Assessment",
-          "description": "Instantly analyze credit risk with AI-driven insights."
+          "title": "Real-Time Risk Assessment",
+          "description": "Analyze the risk of every application instantly with AI."
         },
         {
           "title": "Faster Application Processing",
@@ -1335,7 +1361,7 @@
         },
         {
           "title": "Seamless System Integration",
-          "description": "Connect easily to existing loan-origination and core systems via APIs."
+          "description": "Connect to your loan application and core systems via API."
         },
         {
           "title": "Scalable Performance",

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { useSidebarStore } from "@/stores/sidebar";
 import { useRoute } from "vue-router";
 import MenuIconClose from "@/components/icons/CloseIcon.vue";
@@ -10,6 +10,7 @@ import { productList } from "@/Data/ProductList";
 import { technologyList } from "@/Data/TechnologyList";
 import { usecaseList } from "@/Data/UseCaseList";
 import { industryList } from "@/Data/IndustryList";
+import { ccMenu } from "@/Data/Products/CreditCover/CCMenu";
 
 const sidebar = useSidebarStore();
 const route = useRoute();
@@ -101,6 +102,10 @@ const creditProductMenu = [
 ];
 
 const isSelerisCredit = ref(route.path === "/product/seleris-credit");
+const isCreditCover = computed(() => route.path === "/product/credit-cover");
+const productMenu = computed(() =>
+  isCreditCover.value ? ccMenu : defaultProductMenu,
+);
 </script>
 
 <template>
@@ -158,13 +163,23 @@ const isSelerisCredit = ref(route.path === "/product/seleris-credit");
             >
               <div
                 class="w-full h-auto"
-                v-for="(menuDefault, index) in defaultProductMenu"
+                v-for="(menuDefault, index) in productMenu"
                 :key="index"
+                @click="isCreditCover && sidebar.close()"
               >
                 <Navlink class="text-[11pt]" :href="menuDefault.href">
                   {{ $t(menuDefault.labelKey) }}
                 </Navlink>
               </div>
+              <a
+                v-if="isCreditCover"
+                href="/book-a-demo"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-4 w-full inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-lg bg-[#E84C7F] text-white text-[14px] font-medium"
+              >
+                {{ $t("products.shared.bookDemo") }}
+              </a>
             </nav>
           </div>
         </div>

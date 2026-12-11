@@ -27,7 +27,18 @@ function scrollToId(id) {
   }
 
   // Hitung posisi elemen + offset
-  const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+  let y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+
+  if (route.path === "/product/credit-cover") {
+    const header = document.querySelector("header.fixed");
+    let top = 0;
+    let node = el;
+    while (node) {
+      top += node.offsetTop;
+      node = node.offsetParent;
+    }
+    y = Math.max(0, top - (header?.offsetHeight || 72) - 16);
+  }
 
   // Scroll dengan animasi halus
   window.scrollTo({ top: y, behavior: "smooth" });

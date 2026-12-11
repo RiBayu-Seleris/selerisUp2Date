@@ -5,6 +5,7 @@ import NavbarScroll from "@productComponents/NavbarScroll.vue";
 import Footer from "@productComponents/Footer.vue";
 import Sidebar from "@productComponents/Sidebar.vue";
 import ShieldNavbar from "@/components/Products/Shield/ShieldNavbar.vue";
+import CCNavbar from "@/components/Products/CreditCover/CCNavbar.vue";
 // Dipakai bersama App.vue — letaknya di @/components, bukan
 // @productComponents, karena tampilannya sama di semua halaman.
 import ScrollTopButton from "@/components/reusable/ScrollTopButton.vue";
@@ -35,6 +36,8 @@ const isSelerisCredit = computed(
 );
 
 const isShield = computed(() => route.path === "/product/shield");
+
+const isCreditCover = computed(() => route.path === "/product/credit-cover");
 
 // Fungsi scroll ke hash (dengan retry)
 const scrollToHash = async (hash) => {
@@ -88,6 +91,9 @@ onUnmounted(() => {
     <main class="relative w-full mx-auto">
       <header v-if="isShield" class="fixed top-0 w-full z-50">
         <ShieldNavbar />
+      </header>
+      <header v-else-if="isCreditCover" class="fixed top-0 w-full z-50">
+        <CCNavbar />
       </header>
       <header v-else-if="!isSelerisCredit" class="fixed top-0 w-full z-50">
         <transition name="slide-down" mode="out-in">

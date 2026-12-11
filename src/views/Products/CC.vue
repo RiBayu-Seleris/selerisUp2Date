@@ -14,7 +14,9 @@ import TitleAndSubCard from "@productComponents/TitleAndSubCard.vue";
 import ClientCardFrameProduct from "@productComponents/ClientCardFrameProduct.vue";
 import FaqFrame from "@productComponents/FaqFrame.vue";
 import DownloadFrame from "@productComponents/DownloadFrame.vue";
-import BookDemoProduct from "@productComponents/BookDemoProduct.vue";
+import NavLink from "@productComponents/NavLink.vue";
+import CCPhoneStats from "@/components/Products/CreditCover/CCPhoneStats.vue";
+import CCBookDemo from "@/components/Products/CreditCover/CCBookDemo.vue";
 import playstore from "@/assets/images/playstore.png";
 
 import TestimonialCommentFrame from "@productComponents/TestimonialCommentFrame.vue";
@@ -23,9 +25,7 @@ import Circle from "@productComponents/Svg/Circle.vue";
 import CardWithIcon from "@productComponents/CardWithIcon.vue";
 import EasyQuickText from "@productComponents/EasyQuickText.vue";
 
-import imageAbout from "@/assets/Products/images/Credit-Cover/about-cc.png";
 import FrameLineWorks from "@productComponents/Svg/CCDescriptionWork.vue";
-import ccframebook from "@/assets/Products/images/bg-book-demo-cc.png";
 
 // FAQ
 import { ccFaq } from "@/Data/Products/CreditCover/CCFaq.js";
@@ -70,7 +70,7 @@ const localizedSteps = useLocalizedList(
   <div class="relative w-full min-h-screen overflow-hidden">
     <section class="relative w-full h-full rounded-[20px] z-20 p-2" id="hero">
       <div
-        class="w-full h-[400px] md:h-[550px] lg:h-[650px] bg-cc bg-no-repeat bg-cover bg-bottom rounded-[20px] z-20"
+        class="w-full min-h-[400px] md:min-h-[550px] lg:min-h-[650px] pb-[140px] md:pb-[220px] lg:pb-[280px] bg-cc bg-no-repeat bg-cover bg-bottom rounded-[20px] z-20"
       >
         <HeroText
           :title="$t('products.creditCover.hero.title')"
@@ -98,7 +98,27 @@ const localizedSteps = useLocalizedList(
       </div> -->
 
       <div
-        class="w-full max-w-sm mx-auto h-auto max-smallest:px-8 px-0 mt-10 md:mt-20"
+        class="relative z-20 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 px-6 mt-10 md:mt-14"
+      >
+        <a
+          href="/book-a-demo"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-lg border border-[#E84C7F] bg-[#E84C7F] text-white text-[14px] md:text-[16px] font-medium text-center transition-colors duration-300 hover:bg-[#D13A6C]"
+        >
+          {{ $t("products.creditCover.cta.demo") }}
+        </a>
+        <NavLink
+          href="#howapplicationwork"
+          :aria-label="$t('products.creditCover.cta.howItWorks')"
+          class="min-h-[48px] px-6 py-3 rounded-lg border border-[#E84C7F] bg-white text-[#E84C7F] text-[14px] md:text-[16px] text-center transition-colors duration-300 hover:bg-[#FDECF2]"
+        >
+          {{ $t("products.creditCover.cta.howItWorks") }}
+        </NavLink>
+      </div>
+
+      <div
+        class="relative z-20 w-full max-w-sm mx-auto h-auto max-smallest:px-8 px-0 mt-6 md:mt-8"
       >
         <div class="w-full h-[100px] flex justify-center">
           <a
@@ -134,17 +154,16 @@ const localizedSteps = useLocalizedList(
       <div
         class="relative w-full flex flex-col justify-center items-center z-20 mt-16 md:mt-20 lg:mt-40 px-8"
       >
-        <AboutUs
-          :title="$t('products.shared.aboutUs')"
-          :subtitle="$t('products.creditCover.name')"
-          subtitleColor="text-[#E84C7F]"
-        />
+        <AboutUs :title="$t('products.shared.aboutUs')" />
         <div class="w-full h-auto mt-10 md:mt-10 lg:mt-10">
           <AboutUsDescription
-            :image="imageAbout"
             :title="$t('products.creditCover.about.title')"
             :description="$t('products.creditCover.about.description')"
-          />
+          >
+            <template #image>
+              <CCPhoneStats />
+            </template>
+          </AboutUsDescription>
         </div>
       </div>
     </section>
@@ -158,7 +177,7 @@ const localizedSteps = useLocalizedList(
         class="relative w-full flex flex-col justify-center items-center z-20"
       >
         <ApplicationWorkText
-          :productname="$t('products.creditCover.name')"
+          :productname="$t('products.creditCover.howItWorksSubtitle')"
           textcolor="text-[#E84C7F]"
         />
         <div class="relative w-full h-auto mt-10 md:mt-12 lg:mt-14">
@@ -183,10 +202,8 @@ const localizedSteps = useLocalizedList(
       >
         <div class="w-full h-auto flex flex-col gap-y-2">
           <EasyQuickText
-            :title="$t('products.shared.easyQuickTitle')"
-            :subtitle="$t('products.shared.easyQuickSubtitle')"
-            subtitlecolor="text-[#E84C7F]"
-            sub:subtitle="$t('products.shared.company')"
+            :title="$t('products.creditCover.features.title')"
+            :subtitle="$t('products.creditCover.features.subtitle')"
           />
         </div>
         <div
@@ -216,7 +233,7 @@ const localizedSteps = useLocalizedList(
       <div class="w-full h-auto flex flex-col">
         <TitleAndSubCard
           :title="$t('products.shared.ourClient')"
-          :subtitle="$t('products.shared.company')"
+          :subtitle="$t('products.creditCover.name')"
           subtitleColor="text-[#E84C7F]"
         />
         <div class="mt-10 max-smallest:px-0 lg:px-12">
@@ -241,7 +258,7 @@ const localizedSteps = useLocalizedList(
         <div class="w-full h-auto px-8">
           <TitleAndSubCard
             :title="$t('products.shared.testimonial')"
-            :subtitle="$t('products.shared.company')"
+            :subtitle="$t('products.creditCover.name')"
             subtitleColor="text-[#E84C7F]"
           />
         </div>
@@ -271,7 +288,7 @@ const localizedSteps = useLocalizedList(
           <div class="w-full h-auto px-8">
             <TitleAndSubCard
               :title="$t('products.shared.faq')"
-              :subtitle="$t('products.shared.company')"
+              :subtitle="$t('products.creditCover.name')"
               subtitleColor="text-[#E84C7F]"
             />
           </div>
@@ -290,7 +307,7 @@ const localizedSteps = useLocalizedList(
       <div class="w-full h-auto md:max-w-6xl mx-auto">
         <DownloadFrame
           :appname="$t('products.creditCover.name')"
-          :description="$t('products.shared.downloadDescription')"
+          :description="$t('products.creditCover.downloadDescription')"
           :img="DownloadImage"
         />
       </div>
@@ -301,12 +318,7 @@ const localizedSteps = useLocalizedList(
       class="relative w-full h-auto max-w-[1440px] mx-auto mt-20 lg:mt-40 px-8"
       id="bookdemo"
     >
-      <BookDemoProduct
-        :title="$t('products.creditCover.bookDemo')"
-        :framebookdemo="ccframebook"
-        colorarrow="text-[#E84C7F]"
-        bgProduct="bg-[#E84C7F]"
-      />
+      <CCBookDemo />
     </section>
   </div>
 </template>

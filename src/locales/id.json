@@ -31,7 +31,9 @@
       "contact": "Kontak",
       "product": "Produk",
       "technology": "Teknologi",
-      "whyUs": "Kenapa Kami"
+      "whyUs": "Kenapa Kami",
+      "howItWorks": "Cara Kerja",
+      "features": "Fitur"
     },
     "resources": "Sumber Daya",
     "newBadge": "BARU",
@@ -1308,18 +1310,42 @@
       "hero": {
         "title": "Risiko & Proteksi Kredit",
         "subtitle": "Berbasis AI",
-        "description": "Sederhanakan proses asuransi jiwa kredit dan proteksi pinjaman dengan analisis risiko real-time dan otomatisasi kepatuhan."
+        "description": "Seleris Credit Cover membantu perusahaan asuransi dan lembaga pembiayaan mempercepat proses asuransi jiwa kredit dengan analisis risiko AI dan laporan kepatuhan otomatis."
       },
       "name": "Seleris Credit Cover",
       "about": {
         "title": "Aplikasi Asuransi Kredit Berbasis AI",
-        "description": "Seleris Credit Cover adalah solusi AI mutakhir yang dirancang untuk menyederhanakan asuransi jiwa kredit dan proteksi pinjaman. Platform kami mengotomatiskan penilaian risiko kredit, meningkatkan akurasi hingga 25%, dan memangkas waktu proses hingga 80%"
+        "description": "Seleris Credit Cover adalah platform AI untuk asuransi jiwa kredit dan proteksi pinjaman. Platform ini mengotomatiskan penilaian risiko, hingga 25% lebih akurat dan memangkas waktu proses hingga 80%."
       },
-      "bookDemo": "Seleris Credit Cover, Solusi Lengkap untuk Kebutuhan Kesehatan Anda",
+      "bookDemo": "Percepat Proses Asuransi Kredit Bersama Seleris Credit Cover",
+      "bookDemoSubtext": "Jadwalkan demo dan lihat bagaimana Seleris Credit Cover membantu organisasi Anda memproses pengajuan lebih cepat.",
+      "cta": {
+        "demo": "Jadwalkan Demo Credit Cover",
+        "howItWorks": "Lihat Cara Kerja"
+      },
+      "howItWorksSubtitle": "Dari pengajuan sampai keputusan underwriting dalam satu alur.",
+      "features": {
+        "title": "Underwriting Kredit Lebih Cerdas",
+        "subtitle": "dengan Otomatisasi AI"
+      },
+      "downloadDescription": "Pantau pengajuan, status underwriting, dan hasil analisis risiko kapan pun dan di mana pun lewat aplikasi Seleris Credit Cover.",
+      "appScreen": {
+        "alt": "Contoh tampilan aplikasi Seleris Credit Cover",
+        "sample": "Contoh tampilan",
+        "title": "Statistik Penggunaan",
+        "subtitle": "Jumlah Keputusan Underwriting",
+        "legend": {
+          "preferred": "Diterima Preferred",
+          "standard": "Diterima Standar",
+          "substandard": "Diterima Substandar",
+          "postponed": "Ditunda",
+          "declined": "Ditolak"
+        }
+      },
       "healthCheck": [
         {
-          "title": "Penilaian Kredit Real-Time",
-          "description": "Analisis risiko kredit seketika dengan wawasan berbasis AI."
+          "title": "Penilaian Risiko Real-Time",
+          "description": "Analisis risiko setiap pengajuan seketika dengan AI."
         },
         {
           "title": "Pemrosesan Pengajuan Lebih Cepat",
@@ -1335,7 +1361,7 @@
         },
         {
           "title": "Integrasi Sistem yang Mulus",
-          "description": "Terhubung mudah ke sistem loan origination dan core system lewat API."
+          "description": "Hubungkan ke sistem pengajuan pinjaman dan core system Anda lewat API."
         },
         {
           "title": "Performa Skalabel",
