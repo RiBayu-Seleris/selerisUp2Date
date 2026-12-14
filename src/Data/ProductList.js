@@ -78,7 +78,7 @@ export const productList = [
     color: "#4B1C8F",
   },
   {
-    url: null,
+    url: "https://lp-seledoc.seleris.ai/",
     name: "Seledoc",
     target: "_blank",
     icon: "seledoc.webp",

@@ -112,7 +112,7 @@ export const productOrbit = [
   {
     key: "seledoc",
     name: "Seledoc",
-    url: null,
+    url: "https://lp-seledoc.seleris.ai/",
     logo: "seledoc.webp",
     darkLogo: "seledoc.webp",
     logoPlate: true,
