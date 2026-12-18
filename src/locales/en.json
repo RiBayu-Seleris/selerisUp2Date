@@ -1489,26 +1489,26 @@
     "hero": {
       "title1": "AI Powered ",
       "title2": "Credit Life",
-      "title3": "Underwriting Intelligence",
-      "descBefore": "Point your camera to your face and let",
-      "descHighlight": "artificial intelligence",
-      "descAfter": "do the work.",
-      "viewDemo": "View Demo",
-      "requestDemo": "Request Demo"
+      "title3": "Underwriting",
+      "descBefore": "An AI platform for insurers and financial institutions:",
+      "descHighlight": "assessing debtor mortality risk",
+      "descAfter": "through facial scanning, for faster and more objective decisions.",
+      "bookDemo": "Book a Demo",
+      "howItWorks": "See How It Works"
     },
     "clients": "Seleris Credit Clients",
     "about": {
       "title1": "Transforming",
       "title2": "Credit Insurance",
-      "descBefore": "As an evolution of the",
+      "descBefore": "Seleris Credit is the successor to the",
       "descHighlight": "Smart Credit",
-      "descAfter": "application already used by our insurance and broker partners, Seleris Credit brings a new generation of underwriting built on data, actuarial science, and predictive analytics."
+      "descAfter": "application already used by our insurance company and broker partners, with an approach built on data, actuarial science, and predictive analytics."
     },
     "whatWeDo": {
       "title": "What Does Seleris Credit Do?",
       "subtitle1": "Seleris Credit detects and assesses",
-      "subtitle2": "debtor mortality risk through analysis of",
-      "footnote": "These parameters are processed with AI technology to build a comprehensive and consistent risk assessment model, so that undetected health risks can be identified earlier and more objectively.",
+      "subtitle2": "debtor mortality risk by analyzing the following three data groups:",
+      "footnote": "From these three data groups, AI builds a consistent risk assessment model, so potential health risks are detected earlier.",
       "items": [
         {
           "title": "Vital Signs",
@@ -1516,28 +1516,27 @@
         },
         {
           "title": "Health Biomarkers",
-          "description": "AI processes health biomarkers to produce objective, measurable insight into overall health condition"
+          "description": "AI processes health biomarkers to provide insight into overall health condition"
         },
         {
           "title": "Disease Risk Prediction",
-          "description": "AI technology analyzes health data to predict disease risk more accurately"
+          "description": "AI technology analyzes health data to help predict disease risk"
         }
       ]
     },
     "advantages": {
       "title1": "Key Advantages of",
-      "title2": "Seleris Credit",
       "items": [
         {
-          "title": "Extra Mortality Calculation",
+          "title": "Extra Mortality Calculation (additional mortality risk)",
           "description": "Produces extra mortality values quantitatively and based on data."
         },
         {
-          "title": "Prudent & Objective Risk Assessment",
+          "title": "Prudent and Objective Risk Assessment",
           "description": "Reduces subjectivity, improves consistency, and strengthens risk governance."
         },
         {
-          "title": "Faster Time to Yes / No",
+          "title": "Faster Approve or Decline Decisions",
           "description": "Accelerates approval of credit that requires credit life insurance protection."
         }
       ],
@@ -1560,8 +1559,8 @@
       "title1": "Who Is",
       "title2": "Seleris ",
       "title3": "Credit For?",
-      "desc1": "Seleris Credit detects and assesses",
-      "desc2": "debtor mortality risk through analysis of",
+      "desc1": "Seleris Credit is designed for those who assess",
+      "desc2": "and bear credit life insurance risk.",
       "items": [
         {
           "title": "Life Insurance, General Insurance and Credit Guarantee Companies",
@@ -1579,18 +1578,19 @@
       "title3": "Credit?",
       "descBefore": "In the age of digital and AI, underwriting can no longer rely on intuition and manual processes.",
       "descHighlight": "Seleris Credit",
-      "descAfter": "delivers underwriting intelligence aligned with prudential principles, regulation, and the needs of the modern financial industry.",
-      "requestDemo": "Request Demo"
+      "descAfter": "helps make underwriting more objective and aligned with prudential principles.",
+      "bookDemo": "Book a Demo"
     },
     "cta": {
       "title1": "Smarter Risk. Faster Decision.",
       "title2": "Sustainable Protection",
-      "subtitle": "Request Demo Now!",
+      "subtitle": "Book a Seleris Credit Demo Now!",
       "button": "Book a Demo"
     },
     "intro": {
-      "highlight": "Seleris Credit is an underwriting platform",
-      "rest": "for credit life insurance powered by Artificial Intelligence (AI), designed to help insurers and financial institutions make risk decisions faster, more accurately, and more prudently."
+      "title1": "What Is",
+      "highlight": "Seleris Credit is an AI-powered underwriting platform for credit life insurance.",
+      "rest": "It helps insurers and financial institutions make risk decisions faster, more accurately, and more prudently."
     }
   },
   "about": {

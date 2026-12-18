@@ -13,6 +13,7 @@ import { Navigation, Pagination, Autoplay } from "swiper/modules";
 
 import { useVideoOnView } from "@/composables/useVideoOnView";
 import { buatCarousel } from "@/utils/carousel";
+import { scrollToSection } from "@/utils/scrollToSection";
 
 const kartu = buatCarousel();
 
@@ -194,26 +195,27 @@ useVideoOnView(selerisVideo, selerisBlock);
             <div
               class="w-full h-auto flex flex-row gap-x-5 justify-center md:justify-start pl-0 md:pl-12 lg:pl-0"
             >
-              <button
-                aria-label="View Demo Seleris Credit"
-                class="w-auto h-auto px-6 py-2 bg-[#195279] rounded-[40px]"
-              >
-                <p
-                  class="text-[#FFFFFF] text-[14px] md:text-[12px] lg:text-[16px]"
-                >
-                  {{ $t("creditPage.hero.viewDemo") }}
-                </p>
-              </button>
               <router-link
                 to="/book-a-demo"
-                class="w-auto h-auto px-6 py-2 bg-[#1889D1] rounded-[40px]"
+                class="w-auto h-auto px-6 py-2 bg-[#195279] border-[1.5px] border-[#195279] rounded-[40px]"
               >
                 <p
                   class="text-[#FFFFFF] text-[14px] md:text-[12px] lg:text-[16px]"
                 >
-                  {{ $t("creditPage.hero.requestDemo") }}
+                  {{ $t("creditPage.hero.bookDemo") }}
                 </p>
               </router-link>
+              <button
+                type="button"
+                @click.prevent.stop="scrollToSection('technology')"
+                class="w-auto h-auto px-6 py-2 bg-white border-[1.5px] border-[#195279] rounded-[40px]"
+              >
+                <p
+                  class="text-[#195279] text-[14px] md:text-[12px] lg:text-[16px]"
+                >
+                  {{ $t("creditPage.hero.howItWorks") }}
+                </p>
+              </button>
             </div>
           </div>
 
@@ -296,9 +298,11 @@ useVideoOnView(selerisVideo, selerisBlock);
           >
             <div class="w-full h-auto">
               <p
-                class="text-[#1889D1] font-[600] text-[24px] md:text-[26px] lg:text-[40px]"
+                class="text-[#195279] font-[600] text-[24px] md:text-[26px] lg:text-[40px]"
               >
-                Seleris <span class="text-[#FDB403]">Credit</span>
+                {{ $t("creditPage.intro.title1") }}
+                <span class="text-[#1485CB]">Seleris</span>
+                <span class="text-[#FDB403]">Credit?</span>
               </p>
             </div>
             <div class="w-full h-auto">
@@ -325,7 +329,7 @@ useVideoOnView(selerisVideo, selerisBlock);
           >
             <div class="w-full h-auto">
               <p
-                class="text-[#111827] font-[600] text-[24px] md:text-[24px] lg:text-[40px] text-center sm:text-start"
+                class="text-[#195279] font-[600] text-[24px] md:text-[24px] lg:text-[40px] text-center sm:text-start"
               >
                 {{ $t("creditPage.about.title1") }}
                 <br class="hidden sm:block" />
@@ -375,7 +379,7 @@ useVideoOnView(selerisVideo, selerisBlock);
       <div class="w-full h-auto flex flex-col gap-y-4 px-8">
         <div class="w-full h-auto flex justify-center items-center">
           <p
-            class="font-[600] text-[18px] sm:text-[28px] lg:text-[40px] text-center text-[#2C3131]"
+            class="font-[600] text-[18px] sm:text-[28px] lg:text-[40px] text-center text-[#195279]"
           >
             {{ $t("creditPage.whatWeDo.title") }}
           </p>
@@ -531,11 +535,12 @@ useVideoOnView(selerisVideo, selerisBlock);
             class="flex flex-col gap-y-8 lg:gap-y-10 w-full h-full pt-10 pb-10 sm:pt-10 sm:pb-0 lg:pt-8"
           >
             <h2
-              class="text-[#1889D1] font-[600] text-[26px] sm:text-[24px] lg:text-[38px] px-8 sm:px-12 lg:px-20"
+              class="text-[#195279] font-[600] text-[26px] sm:text-[24px] lg:text-[38px] px-8 sm:px-12 lg:px-20"
             >
               {{ $t("creditPage.advantages.title1") }}
               <br class="hidden sm:block" />
-              {{ $t("creditPage.advantages.title2") }}
+              <span class="text-[#1485CB]">Seleris</span>
+              <span class="text-[#FDB403]">Credit</span>
             </h2>
 
             <div class="relative w-full max-w-full overflow-hidden h-auto">
@@ -754,7 +759,7 @@ useVideoOnView(selerisVideo, selerisBlock);
             class="w-full h-full flex flex-col justify-between px-8 gap-y-4 sm:gap-y-0 sm:px-0 sm:pl-12 lg:pl-20 sm:pr-8 lg:pr-20"
           >
             <div class="w-full h-auto">
-              <p class="text-[28px] lg:text-[38px] font-[600]">
+              <p class="text-[#195279] text-[28px] lg:text-[38px] font-[600]">
                 {{ $t("creditPage.why.title1") }}
                 <br class="hidden sm:block" />
                 <span class="text-[#1485CB]">{{
@@ -779,11 +784,10 @@ useVideoOnView(selerisVideo, selerisBlock);
             <div class="w-full h-auto">
               <router-link to="/book-a-demo">
                 <button
-                  aria-label="Request Demo Seleris Credit"
                   class="w-auto h-auto px-8 py-3 bg-[#1485CB] rounded-[8px]"
                 >
                   <p class="text-[#FFFFFF] font-[600] text-[14px]">
-                    {{ $t("creditPage.why.requestDemo") }}
+                    {{ $t("creditPage.why.bookDemo") }}
                   </p>
                 </button>
               </router-link>

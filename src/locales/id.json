@@ -1489,55 +1489,54 @@
     "hero": {
       "title1": "Underwriting ",
       "title2": "Asuransi Jiwa Kredit",
-      "title3": "Cerdas Berbasis AI",
-      "descBefore": "Arahkan kamera ke wajah Anda dan biarkan",
-      "descHighlight": "kecerdasan buatan",
-      "descAfter": "yang bekerja.",
-      "viewDemo": "Lihat Demo",
-      "requestDemo": "Ajukan Demo"
+      "title3": "Berbasis AI",
+      "descBefore": "Platform AI untuk perusahaan asuransi dan lembaga keuangan:",
+      "descHighlight": "menilai risiko mortalitas debitur",
+      "descAfter": "lewat pemindaian wajah, agar keputusan lebih cepat dan objektif.",
+      "bookDemo": "Jadwalkan Demo",
+      "howItWorks": "Lihat Cara Kerja"
     },
     "clients": "Klien Seleris Credit",
     "about": {
-      "title1": "Tranformasi",
+      "title1": "Transformasi",
       "title2": "Asuransi Kredit",
-      "descBefore": "Sebagai transformasi dari aplikasi",
+      "descBefore": "Seleris Credit adalah penerus aplikasi",
       "descHighlight": "Smart Credit",
-      "descAfter": "yang telah digunakan oleh mitra perusahaan asuransi dan broker asuransi, Seleris Credit menghadirkan pendekatan underwriting generasi baru yang berbasis data, sains aktuaria, dan analitik prediktif."
+      "descAfter": "yang sudah dipakai mitra perusahaan asuransi dan broker asuransi, dengan pendekatan berbasis data, sains aktuaria, dan analitik prediktif."
     },
     "whatWeDo": {
       "title": "Apa yang Dikerjakan Seleris Credit?",
       "subtitle1": "Seleris Credit melakukan deteksi dan penilaian",
-      "subtitle2": "risiko mortalitas debitur melalui analisis",
-      "footnote": "Parameter-parameter ini diolah menggunakan teknologi AI untuk membangun model penilaian risiko yang komprehensif dan konsisten, sehingga potensi risiko kesehatan yang belum terdeteksi dapat diidentifikasi lebih dini dan objektif.",
+      "subtitle2": "risiko mortalitas debitur melalui analisis tiga kelompok data berikut:",
+      "footnote": "Dari tiga kelompok data ini, AI membangun model penilaian risiko yang konsisten, sehingga potensi risiko kesehatan terdeteksi lebih dini.",
       "items": [
         {
           "title": "Tanda Vital",
-          "description": "Dengan teknologi facial scanning, AI menganalisis tanda vital dan menilai kondisi kesehatan secara cepat"
+          "description": "Dengan teknologi pemindaian wajah, AI menganalisis tanda vital dan menilai kondisi kesehatan secara cepat"
         },
         {
-          "title": "Biomarker kesehatan",
-          "description": "AI mengolah biomarker kesehatan untuk menghasilkan insight objektif dan terukur mengenai kondisi kesehatan secara menyeluruh"
+          "title": "Biomarker Kesehatan",
+          "description": "AI mengolah biomarker kesehatan untuk memberikan wawasan mengenai kondisi kesehatan secara menyeluruh"
         },
         {
           "title": "Prediksi Risiko Penyakit",
-          "description": "Teknologi AI menganalisis data kesehatan untuk memprediksi risiko penyakit secara lebih akurat"
+          "description": "Teknologi AI menganalisis data kesehatan untuk membantu memprediksi risiko penyakit"
         }
       ]
     },
     "advantages": {
       "title1": "Keunggulan Utama",
-      "title2": "Seleris Credit",
       "items": [
         {
-          "title": "Perhitungan Extra Mortality",
+          "title": "Perhitungan Extra Mortality (tambahan risiko kematian)",
           "description": "Menghasilkan nilai extra mortality secara kuantitatif dan berbasis data."
         },
         {
-          "title": "Penilaian Risiko yang Prudent & Objektif",
+          "title": "Penilaian Risiko yang Hati-hati dan Objektif",
           "description": "Mengurangi subjektivitas, meningkatkan konsistensi, dan memperkuat tata kelola risiko."
         },
         {
-          "title": "Keputusan Ya / Tidak Lebih Cepat",
+          "title": "Keputusan Setuju atau Tolak Lebih Cepat",
           "description": "Mempercepat proses persetujuan kredit yang membutuhkan proteksi asuransi jiwa kredit."
         }
       ],
@@ -1560,8 +1559,8 @@
       "title1": "Untuk Siapa",
       "title2": "Seleris ",
       "title3": "Credit?",
-      "desc1": "Seleris Credit melakukan deteksi dan penilaian",
-      "desc2": "risiko mortalitas debitur melalui analisis",
+      "desc1": "Seleris Credit dirancang untuk pihak yang menilai",
+      "desc2": "dan menanggung risiko asuransi jiwa kredit.",
       "items": [
         {
           "title": "Perusahaan Asuransi Jiwa, Asuransi Umum dan Penjaminan Kredit",
@@ -1579,18 +1578,19 @@
       "title3": "Credit?",
       "descBefore": "Di era digital dan AI, underwriting tidak lagi cukup berbasis intuisi dan proses manual.",
       "descHighlight": "Seleris Credit",
-      "descAfter": "menghadirkan underwriting intelligence yang selaras dengan prinsip kehati-hatian, regulasi, dan kebutuhan industri keuangan modern.",
-      "requestDemo": "Ajukan Demo"
+      "descAfter": "membantu underwriting yang lebih objektif dan sejalan dengan prinsip kehati-hatian.",
+      "bookDemo": "Jadwalkan Demo"
     },
     "cta": {
       "title1": "Risiko Lebih Cerdas. Keputusan Lebih Cepat.",
       "title2": "Perlindungan Berkelanjutan",
-      "subtitle": "Ajukan Demo Sekarang!",
+      "subtitle": "Jadwalkan Demo Seleris Credit Sekarang!",
       "button": "Jadwalkan Demo"
     },
     "intro": {
-      "highlight": "Seleris Credit adalah platform underwriting",
-      "rest": "asuransi jiwa kredit berbasis Artificial Intelligence (AI) yang dirancang untuk membantu perusahaan asuransi dan lembaga keuangan mengambil keputusan risiko secara lebih cepat, akurat, dan prudent."
+      "title1": "Apa Itu",
+      "highlight": "Seleris Credit adalah platform underwriting asuransi jiwa kredit berbasis kecerdasan buatan (AI).",
+      "rest": "Platform ini membantu perusahaan asuransi dan lembaga keuangan mengambil keputusan risiko dengan lebih cepat, akurat, dan hati-hati."
     }
   },
   "about": {
