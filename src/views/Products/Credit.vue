@@ -7,6 +7,7 @@ import TitleAndSubCard from "@productComponents/TitleAndSubCard.vue";
 import ClientCardFrameProduct from "@productComponents/ClientCardFrameProduct.vue";
 import { clientLogos } from "@/Data/Products/SelerisCredit/SCClients";
 import ChecklistIcon from "@/components/icons/Checklist.vue";
+import KartuUntukSiapa from "@/components/Products/SelerisCredit/KartuUntukSiapa.vue";
 
 import { Swiper, SwiperSlide } from "swiper/vue";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
@@ -528,11 +529,13 @@ useVideoOnView(selerisVideo, selerisBlock);
     >
       <div
         ref="keunggulanBlock"
-        class="relative w-full h-auto sm:h-[480px] lg:h-[550px] flex flex-col-reverse sm:flex-row"
+        class="relative w-full h-auto sm:min-h-[480px] lg:min-h-[550px] flex flex-col-reverse sm:flex-row"
       >
-        <div class="relative flex w-full sm:w-[55%] lg:w-1/2 h-full bg-white">
+        <div
+          class="relative flex w-full sm:w-[55%] lg:w-1/2 h-auto shrink-0 bg-white"
+        >
           <div
-            class="flex flex-col gap-y-8 lg:gap-y-10 w-full h-full pt-10 pb-10 sm:pt-10 sm:pb-0 lg:pt-8"
+            class="flex flex-col justify-center gap-y-8 lg:gap-y-10 w-full h-auto py-10 lg:py-12"
           >
             <h2
               class="text-[#195279] font-[600] text-[26px] sm:text-[24px] lg:text-[38px] px-8 sm:px-12 lg:px-20"
@@ -566,7 +569,7 @@ useVideoOnView(selerisVideo, selerisBlock);
                           {{ data_slider1.title }}
                         </p>
                       </div>
-                      <div class="w-full h-auto flex flex-col pr-0 lg:pr-28">
+                      <div class="w-full h-auto flex flex-col pr-0 xl:pr-16">
                         <p
                           class="text-[#626262] font-[400] text-[14px] lg:text-[16px]"
                         >
@@ -689,9 +692,15 @@ useVideoOnView(selerisVideo, selerisBlock);
                 {{ $t("creditPage.forWho.desc2") }}
               </p>
             </div>
-            <div
-              class="w-full max-smallest:h-[170px] h-[130px] sm:h-[140px] lg:h-[240px] flex items-center justify-center"
-            >
+            <div class="relative grid w-full h-auto">
+              <KartuUntukSiapa
+                v-for="(item, index) in localizedWhos"
+                :key="`ukur-${index}`"
+                :title="item.title"
+                :subtitle="item.subtitle"
+                aria-hidden="true"
+                class="invisible [grid-area:1/1]"
+              />
               <Swiper
                 :modules="[Navigation, Autoplay, Pagination]"
                 :direction="'vertical'"
@@ -699,44 +708,17 @@ useVideoOnView(selerisVideo, selerisBlock);
                 :pagination="false"
                 :autoplay="{ delay: 3000, disableOnInteraction: false }"
                 loop
-                class="h-full rounded-xl overflow-hidden flex justify-center items-center cursor-pointer"
+                class="!absolute inset-0 w-full h-full rounded-[22px] overflow-hidden cursor-pointer"
               >
                 <SwiperSlide
                   v-for="(item, index) in localizedWhos"
                   :key="index"
                   class="!flex items-center justify-center"
                 >
-                  <div
-                    class="w-full h-auto bg-[#FFFFFF] border-[2px] rounded-[22px] px-8 lg:px-12 py-4 lg:py-10"
-                  >
-                    <div class="w-full h-auto flex flex-row gap-x-5">
-                      <div class="w-auto h-auto pt-0.5 sm:pt-1">
-                        <img
-                          src="@/assets/Products/icons/shield.png"
-                          alt=""
-                          class="w-10 sm:w-12 lg:w-16 h-auto object-cover object-center p-1.5 lg:p-3 rounded-full bg-[#1485CB]"
-                        />
-                      </div>
-                      <div
-                        class="w-full h-auto flex flex-col gap-y-3 lg:gap-y-5"
-                      >
-                        <div class="w-full h-auto">
-                          <p
-                            class="text-[#195279] font-[600] text-[12px] sm:text-[14px] lg:text-[20px]"
-                          >
-                            {{ item.title }}
-                          </p>
-                        </div>
-                        <div class="w-full h-auto">
-                          <p
-                            class="text-[#626262] font-[400] text-[10px] sm:text-[12px] lg:text-[16px]"
-                          >
-                            {{ item.subtitle }}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  <KartuUntukSiapa
+                    :title="item.title"
+                    :subtitle="item.subtitle"
+                  />
                 </SwiperSlide>
               </Swiper>
             </div>
