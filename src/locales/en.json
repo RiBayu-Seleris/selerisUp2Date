@@ -571,9 +571,8 @@
       "subtitle": "Seleris Meditekno Internasional"
     },
     "supported": {
-      "title": "Official Statement",
-      "descriptionLine1": "SELICA is classified as an AI-based Medical Device under the regulations of",
-      "descriptionLine2": "the Ministry of Health of the Republic of Indonesia and complies with Permenkes No.14 of 2021"
+      "title": "Legality & Licensing",
+      "subtitle": "Official documents from the Ministry of Health of the Republic of Indonesia"
     },
     "howItWorks": {
       "eyebrow": "AI Technology",
@@ -2265,8 +2264,19 @@
   ],
   "supported": [
     {
-      "name": "MINISTRY OF HEALTH OF THE REPUBLIC OF INDONESIA",
-      "description": "SELICA is classified as an AI-based medical device in accordance with the regulations of the Ministry of Health of the Republic of Indonesia and complies with Minister of Health Regulation No. 14 of 2021"
+      "title": "Official Statement",
+      "numberLabel": "Document No.",
+      "name": "Ministry of Health of the Republic of Indonesia",
+      "product": "SELICA",
+      "classification": "AI-based medical device",
+      "description": "{product} is classified as an {classification} in accordance with the regulations of the Ministry of Health of the Republic of Indonesia and complies with Minister of Health Regulation No. 14 of 2021"
+    },
+    {
+      "title": "Certificate",
+      "numberLabel": "IDAK No.:",
+      "name": "Medical Device Distribution License",
+      "company": "PT SELERIS MEDITEKNO INTERNASIONAL",
+      "category": "Non-Radiation Electromedical"
     }
   ],
   "scanSdk": {

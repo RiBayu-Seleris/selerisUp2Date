@@ -571,9 +571,8 @@
       "subtitle": "Seleris Meditekno Internasional"
     },
     "supported": {
-      "title": "Surat Keterangan",
-      "descriptionLine1": "SELICA diklasifikasikan sebagai Alat Kesehatan berbasis AI sesuai regulasi",
-      "descriptionLine2": "Kementerian Kesehatan RI dan mengikuti ketentuan Permenkes No.14 Tahun 2021"
+      "title": "Legalitas & Perizinan",
+      "subtitle": "Dokumen resmi dari Kementerian Kesehatan Republik Indonesia"
     },
     "howItWorks": {
       "eyebrow": "Teknologi AI",
@@ -2265,8 +2264,19 @@
   ],
   "supported": [
     {
-      "name": "KEMENTERIAN KESEHATAN REPUBLIK INDONESIA",
-      "description": "SELICA diklasifikasikan sebagai alat kesehatan berbasis AI sesuai regulasi Kementerian Kesehatan Republik Indonesia dan mematuhi ketentuan Permenkes No. 14 Tahun 2021"
+      "title": "Pernyataan Resmi",
+      "numberLabel": "No. Dokumen",
+      "name": "Kementerian Kesehatan Republik Indonesia",
+      "product": "SELICA",
+      "classification": "alat kesehatan berbasis AI",
+      "description": "{product} diklasifikasikan sebagai {classification} sesuai regulasi Kementerian Kesehatan Republik Indonesia dan mematuhi ketentuan Permenkes No. 14 Tahun 2021"
+    },
+    {
+      "title": "Surat Keterangan",
+      "numberLabel": "No. IDAK:",
+      "name": "Izin Distribusi Alat Kesehatan",
+      "company": "PT SELERIS MEDITEKNO INTERNASIONAL",
+      "category": "Elektromedik Non Radiasi"
     }
   ],
   "scanSdk": {

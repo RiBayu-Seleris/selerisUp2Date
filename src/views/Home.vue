@@ -47,7 +47,7 @@ import WorkshopPopup from "@/components/Home/WorkshopPopup.vue";
 
   <section
     data-aos="fade-up"
-    class="flex flex-col relative w-full h-auto mt-10 lg:mt-14 min-xls:mt-28 px-8 xls:px-8"
+    class="flex flex-col relative w-full h-auto mt-10 lg:mt-14 motion-safe:[@media(min-width:1024px)_and_(min-height:740px)]:mt-0 px-8 xls:px-8"
   >
     <Description />
   </section>
