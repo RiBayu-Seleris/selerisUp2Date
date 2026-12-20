@@ -132,7 +132,7 @@ onUnmounted(() => {
                     :class="
                       SolutionLists.indexOf(data) === activeIndex
                         ? 'dark:text-[#2AB857]'
-                        : 'text-[#374151] dark:text-[#357EAF]'
+                        : 'text-[#374151] dark:text-[#FAFAFA]'
                     "
                   >
                     {{ $t(`solutions.${data.slug}.title`) }}
@@ -202,7 +202,7 @@ onUnmounted(() => {
                       :class="
                         SolutionLists.indexOf(data) === activeIndex
                           ? 'dark:text-[#2AB857]'
-                          : 'text-[#374151] dark:text-[#357EAF]'
+                          : 'text-[#374151] dark:text-[#FAFAFA]'
                       "
                       >{{ $t(`solutions.${data.slug}.title`) }}</span
                     >
@@ -268,7 +268,7 @@ onUnmounted(() => {
                     :class="
                       SolutionLists.indexOf(data) === activeIndex
                         ? 'dark:text-[#2AB857]'
-                        : 'text-[#374151] dark:text-[#357EAF]'
+                        : 'text-[#374151] dark:text-[#FAFAFA]'
                     "
                     >{{ $t(`solutions.${data.slug}.title`) }}</span
                   >
@@ -384,7 +384,7 @@ onUnmounted(() => {
                   :class="
                     index === activeIndex
                       ? 'dark:text-[#2AB857]'
-                      : 'text-[#374151] dark:text-[#357EAF]'
+                      : 'text-[#374151] dark:text-[#FAFAFA]'
                   "
                   >{{ $t(`solutions.${data.slug}.title`) }}</span
                 >

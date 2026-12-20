@@ -115,7 +115,6 @@ export const productOrbit = [
     url: "https://lp-seledoc.seleris.ai/",
     logo: "seledoc.webp",
     darkLogo: "seledoc.webp",
-    logoPlate: true,
     color: "#0A54AB",
     logoWidth: 160,
     logoHeight: 35,
