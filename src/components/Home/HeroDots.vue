@@ -2,7 +2,14 @@
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useIsDark } from "@/utils/useIsDark";
 
-const props = defineProps(["globe", "section", "block", "live"]);
+const props = defineProps([
+  "globe",
+  "section",
+  "block",
+  "live",
+  "lamps",
+  "lampScale",
+]);
 
 const canvas = ref(null);
 const isDark = useIsDark();
@@ -42,8 +49,8 @@ let base = null;
 let baseKey = "";
 let mask = null;
 let maskKey = "";
-let route = null;
-let u = 0;
+let routes = [];
+let us = [];
 let ro = null;
 let io = null;
 
@@ -144,13 +151,13 @@ function buildMask() {
   }
 }
 
-function pick(from) {
+function pick(from, band = [0.12, 0.88]) {
   const diag = Math.hypot(W, H) || 1;
   let found = null;
   for (let k = 0; k < 24; k++) {
     const c = {
       x: 0.08 + Math.random() * 0.84,
-      y: 0.12 + Math.random() * 0.76,
+      y: band[0] + Math.random() * (band[1] - band[0]),
     };
     if (G.r && Math.hypot(c.x * W - G.x, c.y * H - G.y) < G.r * 0.95) {
       continue;
@@ -162,22 +169,29 @@ function pick(from) {
   return found || { x: 0.3, y: 0.4 };
 }
 
-function lamp(dt) {
-  if (!route) {
-    const start = { x: 0.5, y: 0.25 };
-    const second = pick(start);
-    route = [start, start, second, pick(second)];
+function lamp(i, dt) {
+  if (!routes[i]) {
+    const n = Math.max(1, props.lamps || 1);
+    const band =
+      n === 1
+        ? [0.12, 0.88]
+        : [0.08 + (0.84 * i) / n, 0.08 + (0.84 * (i + 1)) / n];
+    const start = { x: 0.5, y: n === 1 ? 0.25 : (band[0] + band[1]) / 2 };
+    const second = pick(start, band);
+    routes[i] = { band, titik: [start, start, second, pick(second, band)] };
+    us[i] = 0;
   }
-  u += dt / 8;
-  while (u >= 1) {
-    u -= 1;
+  const { band, titik: route } = routes[i];
+  us[i] += dt / 8;
+  while (us[i] >= 1) {
+    us[i] -= 1;
     route.shift();
-    route.push(pick(route[2]));
+    route.push(pick(route[2], band));
   }
   const [a, b, c, d] = route;
   return {
-    x: spline(a.x, b.x, c.x, d.x, u) * W,
-    y: spline(a.y, b.y, c.y, d.y, u) * H,
+    x: spline(a.x, b.x, c.x, d.x, us[i]) * W,
+    y: spline(a.y, b.y, c.y, d.y, us[i]) * H,
   };
 }
 
@@ -201,19 +215,27 @@ function frame(dt) {
   }
   ctx.clearRect(0, 0, W, H);
   ctx.drawImage(base.c, 0, 0, W, H);
-  const L = lamp(dt);
-  const LR = Math.max(150, Math.min(W * 0.23, 340));
-  const halo = ctx.createRadialGradient(L.x, L.y, 0, L.x, L.y, LR);
-  halo.addColorStop(0, `rgba(${pal.glow},${pal.haloA})`);
-  halo.addColorStop(1, `rgba(${pal.glow},0)`);
-  ctx.fillStyle = halo;
-  ctx.fillRect(L.x - LR, L.y - LR, LR * 2, LR * 2);
+  const LR =
+    Math.max(150, Math.min(W * 0.23, 340)) * (Number(props.lampScale) || 1);
+  const lights = [];
+  for (let i = 0; i < Math.max(1, props.lamps || 1); i++) {
+    const L = lamp(i, dt);
+    lights.push(L);
+    const halo = ctx.createRadialGradient(L.x, L.y, 0, L.x, L.y, LR);
+    halo.addColorStop(0, `rgba(${pal.glow},${pal.haloA})`);
+    halo.addColorStop(1, `rgba(${pal.glow},0)`);
+    ctx.fillStyle = halo;
+    ctx.fillRect(L.x - LR, L.y - LR, LR * 2, LR * 2);
+  }
   for (const p of pts) {
-    const dx = p.x - L.x;
-    const dy = p.y - L.y;
-    const q = (dx * dx + dy * dy) / (LR * LR);
-    if (q >= 1) continue;
-    const s = (1 - q) * (1 - q);
+    let s = 0;
+    for (const L of lights) {
+      const dx = p.x - L.x;
+      const dy = p.y - L.y;
+      const q = (dx * dx + dy * dy) / (LR * LR);
+      if (q < 1) s = Math.max(s, (1 - q) * (1 - q));
+    }
+    if (s <= 0) continue;
     ctx.fillStyle = `rgba(${pal.glow},${(pal.litA * s).toFixed(3)})`;
     ctx.beginPath();
     ctx.arc(p.x, p.y, 1.1 + 1.4 * s, 0, Math.PI * 2);

@@ -658,9 +658,7 @@ onMounted(() => {
           isBookDemoRoute
             ? 'min-h-[100dvh] w-full dark:lg:bg-[radial-gradient(circle_at_0%_30%,_#3CFF7A_-70%,_#17181A_30%)]'
             : '',
-          isCompanyRoute
-            ? 'min-h-[100dvh] w-full dark:bg-[radial-gradient(circle_at_120%_0%,_#3CFF7A_-50%,_#17181A_10%)] dark:md:bg-[radial-gradient(circle_at_120%_0%,_#3CFF7A_-50%,_#17181A_15%)] dark:lg:bg-[radial-gradient(circle_at_120%_0%,_#3CFF7A_-40%,_#17181A_30%)]'
-            : '',
+          isCompanyRoute ? 'min-h-[100dvh] w-full' : '',
           !isBlogDetail ? 'overflow-x-clip' : '',
         ]"
       >

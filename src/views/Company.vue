@@ -7,12 +7,15 @@ import StepDescription from "@/components/About/StepDescription.vue";
 import Certificate from "@/components/Certificate.vue";
 import Deliver from "@/components/About/Deliver.vue";
 import Visionary from "@/components/About/Visionary.vue";
+import HeroDots from "@/components/Home/HeroDots.vue";
 
 import { Swiper, SwiperSlide } from "swiper/vue";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import { ref, onMounted, onUnmounted, watch } from "vue"; // ← Tambahkan ini!
 // import { useScrollStore } from "@/stores/scroll";
 import { useSidebarStore } from "@/stores/sidebar";
+
+const bagianAtasGelap = ref(null);
 </script>
 
 <template>
@@ -29,7 +32,17 @@ import { useSidebarStore } from "@/stores/sidebar";
     <DescAbout />
   </section>
 
-  <div class="hidden dark:flex dark:flex-col dark:w-full dark:h-auto">
+  <div
+    ref="bagianAtasGelap"
+    class="relative hidden dark:flex dark:flex-col dark:w-full dark:h-auto"
+  >
+    <HeroDots
+      :section="bagianAtasGelap"
+      :live="true"
+      :lamps="2"
+      :lamp-scale="1.35"
+    />
+
     <section
       data-aos="fade-up"
       class="flex flex-col relative w-full h-auto md:px-20"
