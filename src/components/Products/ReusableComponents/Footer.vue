@@ -53,9 +53,6 @@ const footerTitle = computed(() => {
   if (route.path === "/product/assure") {
     return "Assure";
   }
-  if (route.path === "/product/health-care") {
-    return "Seleris Care";
-  }
   if (route.path === "/product/seleris-credit") {
     return "Seleris Credit";
   }
@@ -70,9 +67,6 @@ const connectColor = computed(() => {
     return "text-[#0071E7]";
   }
   if (route.path === "/product/assure") {
-    return "text-[#2AB857]";
-  }
-  if (route.path === "/product/health-care") {
     return "text-[#2AB857]";
   }
   return ""; // rute lain: pakai warna bawaan

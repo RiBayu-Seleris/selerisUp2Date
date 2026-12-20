@@ -25,12 +25,6 @@ export function useProductLogoColor() {
         import.meta.url,
       ).href;
     }
-    if (route.path === "/product/health-care") {
-      return new URL(
-        "@/assets/Products/images/Logo/Care-Logo.png",
-        import.meta.url,
-      ).href;
-    }
     if (route.path === "/product/seleris-credit") {
       return new URL(
         "@/assets/Products/images/Logo/credit-logo.png",

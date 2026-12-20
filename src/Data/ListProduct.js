@@ -27,6 +27,6 @@ export const productBannerLists = [
     banner: "care.png",
     product_name: "Seleris Care",
     color: "text-[#13b89c]",
-    url: "/product/health-care#howapplicationwork",
+    url: "https://seleriscare.ai/",
   },
 ];

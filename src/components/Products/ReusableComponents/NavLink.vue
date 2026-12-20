@@ -61,11 +61,9 @@ function scrollToId(id) {
       'relative inline-block font-medium',
       route.path === '/product/assure'
         ? 'text-[#374151]'
-        : route.path === '/product/health-care'
+        : route.path === href
           ? 'text-[#374151]'
-          : route.path === href
-            ? 'text-[#374151]'
-            : '',
+          : '',
     ]"
   >
     <slot />
@@ -78,11 +76,9 @@ function scrollToId(id) {
       'relative inline-block font-medium',
       route.path === '/product/assure'
         ? 'text-[#374151]'
-        : route.path === '/product/health-care'
+        : route.path === href
           ? 'text-[#374151]'
-          : route.path === href
-            ? 'text-[#374151]'
-            : '',
+          : '',
     ]"
   >
     <slot />

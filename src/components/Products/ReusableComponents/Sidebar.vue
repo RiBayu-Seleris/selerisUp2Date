@@ -46,9 +46,6 @@ const titleSidebar = () => {
   if (route.path === "/product/shield") {
     return "Shield";
   }
-  if (route.path === "/product/health-care") {
-    return "Seleris Care";
-  }
   if (route.path === "/product/seleris-credit") {
     return "Seleris Credit";
   }

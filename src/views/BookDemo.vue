@@ -350,8 +350,17 @@ function onSlideChange(swiper) {
                     </span>
                   </transition>
                 </div>
-                <router-link
-                  :to="productBannerLists[activeIndex].url"
+                <component
+                  :is="
+                    productBannerLists[activeIndex].url.startsWith('http')
+                      ? 'a'
+                      : 'router-link'
+                  "
+                  v-bind="
+                    productBannerLists[activeIndex].url.startsWith('http')
+                      ? { href: productBannerLists[activeIndex].url }
+                      : { to: productBannerLists[activeIndex].url }
+                  "
                   class="w-full h-auto cursor-pointer flex flex-row items-center justify-start"
                   :class="productBannerLists[activeIndex].color"
                 >
@@ -389,7 +398,7 @@ function onSlideChange(swiper) {
                       />
                     </svg>
                   </div>
-                </router-link>
+                </component>
               </div>
             </div>
           </div>

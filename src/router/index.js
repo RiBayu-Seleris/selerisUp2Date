@@ -149,9 +149,11 @@ const routes = [
       },
       {
         path: "health-care",
-        name: "HealthCare",
-        component: () => import("@/views/Products/HealthCare.vue"),
-        meta: { title: "Health Care" },
+        component: { render: () => null },
+        beforeEnter: () => {
+          window.location.replace("https://seleriscare.ai/");
+          return false;
+        },
       },
       {
         path: "seleris-credit",
