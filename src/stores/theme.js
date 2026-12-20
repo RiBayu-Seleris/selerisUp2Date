@@ -7,11 +7,8 @@ export const useThemeStore = defineStore("theme", () => {
 
   const applyTheme = () => {
     const root = document.documentElement;
-    if (isDark.value) {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
+    const halamanTerang = window.location.pathname.startsWith("/product");
+    root.classList.toggle("dark", isDark.value && !halamanTerang);
   };
 
   const loadTheme = () => {

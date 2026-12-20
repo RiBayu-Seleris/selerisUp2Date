@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from "vue";
+import { computed, inject, onMounted, onUnmounted, ref } from "vue";
 import { useScrollStore } from "@/stores/scroll";
 import { useRoute } from "vue-router";
 import Navlink from "@/components/Navlink.vue";
@@ -69,6 +69,21 @@ onUnmounted(() => {
   window.removeEventListener("scroll", handleScroll);
   if (idFrame) cancelAnimationFrame(idFrame);
 });
+
+const bukaProdukTabBaru = inject("bukaProdukTabBaru", (url) =>
+  window.open(url, "_blank", "noopener"),
+);
+
+const klikProduk = (event, product) => {
+  if (!product.url) {
+    showUnderConstructionModal.value = true;
+    return;
+  }
+  if (!product.url.startsWith("/")) return;
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.button) return;
+  event.preventDefault();
+  bukaProdukTabBaru(product.url);
+};
 </script>
 
 <template>
@@ -190,7 +205,7 @@ onUnmounted(() => {
                     : { type: 'button' }
                 "
                 class="flex justify-start items-start group transition-all duration-300 text-left"
-                @click="product.url || (showUnderConstructionModal = true)"
+                @click="klikProduk($event, product)"
               >
                 <div
                   class="w-[232px] h-auto flex flex-row gap-x-3 items-center p-2 rounded-md transition-colors duration-200"

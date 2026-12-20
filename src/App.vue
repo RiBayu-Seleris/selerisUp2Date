@@ -3,7 +3,15 @@ import loadingAnimation from "@/assets/images/loading.webm";
 
 import loadingAnimationSafari from "@/assets/images/loading.mov";
 import { useRoute, useRouter } from "vue-router";
-import { onMounted, onUnmounted, ref, computed, watch, nextTick } from "vue";
+import {
+  onMounted,
+  onUnmounted,
+  ref,
+  computed,
+  watch,
+  nextTick,
+  provide,
+} from "vue";
 import AOS from "aos";
 import { useScrollStore } from "@/stores/scroll";
 import { useThemeStore } from "@/stores/theme";
@@ -129,6 +137,15 @@ const DURASI_BUKA_MS = 1100 + JEDA_DAUN_MS;
 const DURASI_TUTUP_MS = 700 + JEDA_DAUN_MS;
 const gerbangTampil = ref(true);
 const gerbangMembuka = ref(false);
+const gerbangGelap = ref(
+  localStorage.getItem("isDark") === "true" &&
+    !window.location.pathname.startsWith("/product"),
+);
+const gerbangMemutih = ref(false);
+const gerbangTampakGelap = computed(
+  () => gerbangGelap.value && !gerbangMemutih.value,
+);
+const DURASI_PUTIH_MS = 1100;
 let penghitungGerbang = null;
 
 let scrollRafId = null;
@@ -145,10 +162,14 @@ const toggleTooltip = () => {
 };
 
 // Dark mode exception
+const halamanTerangSaja = (path) => path.startsWith("/product");
+
 function updateDarkMode() {
   const html = document.documentElement;
-  const isLightOnlyPage = route.path.startsWith("/product");
-  if (isLightOnlyPage) html.classList.remove("dark");
+  const isLightOnlyPage = halamanTerangSaja(
+    route.matched.length ? route.path : window.location.pathname,
+  );
+  html.classList.toggle("dark", !isLightOnlyPage && themeStore.isDark);
 }
 
 // Halaman standalone (tanpa navbar, footer, touch, loading)
@@ -237,6 +258,7 @@ const tutupGerbang = () =>
 
     cahayaJalan.value = false; // cahaya diam selama gerbang menutup
 
+    gerbangGelap.value = document.documentElement.classList.contains("dark");
     gerbangTampil.value = true;
     gerbangMembuka.value = true; // posisi awal: terbuka (di luar layar)
 
@@ -249,6 +271,58 @@ const tutupGerbang = () =>
       });
     });
   });
+
+const sebarPutih = () =>
+  new Promise((selesai) => {
+    gerbangMemutih.value = true;
+    setTimeout(() => {
+      gerbangGelap.value = false;
+      setTimeout(() => {
+        gerbangMemutih.value = false;
+      }, DURASI_TUTUP_MS + 100);
+      selesai();
+    }, DURASI_PUTIH_MS);
+  });
+
+const bukaGerbangKembali = () => {
+  gerbangMembuka.value = true;
+  penghitungGerbang = setTimeout(() => {
+    gerbangTampil.value = false;
+    gerbangGelap.value = document.documentElement.classList.contains("dark");
+  }, DURASI_BUKA_MS);
+  document.body.style.overflow = "";
+  perbaruiSmoothScroll();
+};
+
+let sedangBukaProduk = false;
+
+const bukaProdukTabBaru = async (url) => {
+  const gelap = document.documentElement.classList.contains("dark");
+  const gerakDikurangi = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (!halamanTerangSaja(url) || !gelap || gerakDikurangi || !isLoad.value) {
+    window.open(url, "_blank", "noopener");
+    return;
+  }
+  if (sedangBukaProduk) return;
+  sedangBukaProduk = true;
+
+  await tutupGerbang();
+  await sebarPutih();
+
+  const tab = window.open(url, "_blank");
+  if (tab) {
+    tab.opener = null;
+    bukaGerbangKembali();
+  } else {
+    await router.push(url);
+  }
+  sedangBukaProduk = false;
+};
+
+provide("bukaProdukTabBaru", bukaProdukTabBaru);
 
 const lepasPenjagaRute = router.beforeEach(async (to, from) => {
   if (!from.name) return true;
@@ -360,6 +434,7 @@ watch(() => pageLoading.pending, cobaTutupLayarLoading);
 
 onMounted(() => {
   themeStore.loadTheme();
+  updateDarkMode();
   languageStore.loadLanguage();
   window.addEventListener("scroll", handleScroll, { passive: true });
 
@@ -392,6 +467,7 @@ watch(
   () => route.fullPath,
   (newPath, oldPath) => {
     updateDarkMode();
+    if (halamanTerangSaja(route.path)) gerbangGelap.value = false;
 
     if (newPath !== oldPath) {
       // Standalone routes tidak perlu loading screen
@@ -463,7 +539,8 @@ onMounted(() => {
     >
       <div
         :class="[
-          'absolute bottom-0 left-0 w-full h-1/2 lg:bottom-auto lg:left-auto lg:top-0 lg:right-0 lg:w-1/2 lg:h-full bg-[#F9F9F9] dark:bg-[#17181A] transition-transform',
+          'absolute bottom-0 left-0 w-full h-1/2 lg:bottom-auto lg:left-auto lg:top-0 lg:right-0 lg:w-1/2 lg:h-full transition-[transform,background-color]',
+          gerbangGelap ? 'bg-[#17181A]' : 'bg-[#F9F9F9]',
           gerbangMembuka ? 'duration-[1100ms]' : 'duration-[700ms]',
           gerbangMembuka
             ? 'ease-[cubic-bezier(.16,1,.3,1)]'
@@ -473,11 +550,20 @@ onMounted(() => {
             ? 'translate-y-full lg:translate-y-0 lg:translate-x-full'
             : 'translate-x-0 translate-y-0',
         ]"
-      ></div>
+      >
+        <div
+          aria-hidden="true"
+          :class="[
+            'gerbang-putih gerbang-putih-a',
+            gerbangMemutih ? 'is-menyebar' : '',
+          ]"
+        ></div>
+      </div>
 
       <div
         :class="[
-          'absolute top-0 left-0 w-full h-1/2 lg:w-1/2 lg:h-full z-20 bg-[#F9F9F9] dark:bg-[#17181A] transition-transform',
+          'absolute top-0 left-0 w-full h-1/2 lg:w-1/2 lg:h-full z-20 transition-[transform,background-color]',
+          gerbangGelap ? 'bg-[#17181A]' : 'bg-[#F9F9F9]',
           gerbangMembuka ? 'duration-[1100ms]' : 'duration-[700ms]',
           gerbangMembuka
             ? 'ease-[cubic-bezier(.16,1,.3,1)]'
@@ -488,9 +574,18 @@ onMounted(() => {
         ]"
       >
         <div
+          aria-hidden="true"
           :class="[
-            'absolute left-1/2 bottom-0 lg:left-auto lg:bottom-auto lg:top-1/2 lg:right-0 flex items-center justify-center w-[170px] h-[170px] md:w-[240px] md:h-[240px] lg:w-[280px] lg:h-[280px] rounded-full bg-[#F9F9F9] dark:bg-[#17181A] shadow-2xl -translate-x-1/2 translate-y-1/2 lg:translate-x-1/2 lg:-translate-y-1/2 transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)]',
+            'gerbang-putih gerbang-putih-b',
+            gerbangMemutih ? 'is-menyebar' : '',
+          ]"
+        ></div>
+
+        <div
+          :class="[
+            'absolute left-1/2 bottom-0 lg:left-auto lg:bottom-auto lg:top-1/2 lg:right-0 flex items-center justify-center w-[170px] h-[170px] md:w-[240px] md:h-[240px] lg:w-[280px] lg:h-[280px] rounded-full shadow-2xl -translate-x-1/2 translate-y-1/2 lg:translate-x-1/2 lg:-translate-y-1/2 transition-[transform,background-color] duration-700 ease-[cubic-bezier(.16,1,.3,1)]',
             garisTumbuh && !gerbangMembuka ? 'scale-100' : 'scale-95',
+            gerbangTampakGelap ? 'bg-[#17181A]' : 'bg-[#F9F9F9]',
           ]"
         >
           <video
@@ -527,7 +622,10 @@ onMounted(() => {
             fill="none"
             stroke="currentColor"
             stroke-width="1"
-            class="text-black/10 dark:text-white/15"
+            :class="[
+              'transition-colors duration-700',
+              gerbangTampakGelap ? 'text-white/15' : 'text-black/10',
+            ]"
           />
 
           <g opacity="0.85">
@@ -619,6 +717,34 @@ onMounted(() => {
 </template>
 
 <style scoped>
+.gerbang-putih {
+  --pusat-putih: 50% 0%;
+  position: absolute;
+  inset: 0;
+  background: #f9f9f9;
+  clip-path: circle(0 at var(--pusat-putih));
+  pointer-events: none;
+}
+
+.gerbang-putih-b {
+  --pusat-putih: 50% 100%;
+}
+
+@media (min-width: 1024px) {
+  .gerbang-putih-a {
+    --pusat-putih: 0% 50%;
+  }
+
+  .gerbang-putih-b {
+    --pusat-putih: 100% 50%;
+  }
+}
+
+.gerbang-putih.is-menyebar {
+  clip-path: circle(150vmax at var(--pusat-putih));
+  transition: clip-path 1100ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
 .fade-slide-enter-active,
 .fade-slide-leave-active {
   transition:

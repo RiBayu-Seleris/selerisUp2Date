@@ -27,7 +27,9 @@
     <script>
       (function () {
         try {
-          var gelap = localStorage.getItem("isDark") === "true";
+          var gelap =
+            localStorage.getItem("isDark") === "true" &&
+            location.pathname.indexOf("/product") !== 0;
           document.documentElement.classList.toggle("dark", gelap);
         } catch (e) {
           /* localStorage diblokir (mode penyamaran) — biarkan mode terang */

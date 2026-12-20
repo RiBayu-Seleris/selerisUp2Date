@@ -1,5 +1,6 @@
 <script setup>
 import {
+  inject,
   nextTick,
   onBeforeUnmount,
   onMounted,
@@ -306,10 +307,20 @@ const select = (index) => {
 
 const shift = (delta) => goTo(baseIndex() + delta);
 
+const bukaProdukTabBaru = inject("bukaProdukTabBaru", (url) =>
+  window.open(url, "_blank", "noopener"),
+);
+
+const klikTautanProduk = (event, url) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.button) return;
+  event.preventDefault();
+  bukaProdukTabBaru(url);
+};
+
 const onCardClick = (index) => {
   if (suppressClick) return;
   if (index === active.value && !tween) {
-    if (items[index].url) window.open(items[index].url, "_blank", "noopener");
+    if (items[index].url) bukaProdukTabBaru(items[index].url);
     return;
   }
   select(index);
@@ -634,6 +645,7 @@ onBeforeUnmount(() => {
             target="_blank"
             rel="noopener noreferrer"
             :tabindex="i === active ? undefined : -1"
+            @click="klikTautanProduk($event, item.url)"
             class="orbit-link mt-auto inline-flex items-center justify-center gap-x-1.5 px-4 sm:px-5 py-2 rounded-full border border-[#195279] bg-[#195279] text-[#FAFAFA] text-[12px] sm:text-[13px] lg:text-[14px] font-[500] whitespace-nowrap dark:bg-[#2B2E32] dark:border-[#2AB857]"
             @pointerenter="onLinkEnter"
             @pointerleave="onLinkLeave"
