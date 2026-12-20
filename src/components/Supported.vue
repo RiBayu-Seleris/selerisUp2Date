@@ -41,7 +41,7 @@ onUnmounted(() => viewportObserver?.disconnect());
 
 <template>
   <div
-    class="statement-layout relative z-10 mx-auto max-w-[1440px] px-4 font-poppins md:px-10 lg:px-6 xl:px-8 [@media(max-width:359px)]:px-0"
+    class="statement-layout relative z-10 mx-auto max-w-[1440px] font-poppins lg:px-6 xl:px-8"
     :style="{ '--statement-viewport-width': viewportWidth }"
   >
     <header
@@ -70,6 +70,9 @@ onUnmounted(() => viewportObserver?.disconnect());
         @pointerenter="playStatementShine"
       >
         <div
+          :class="{
+            'justify-center md:justify-start': card.id === 'idak-statement',
+          }"
           class="statement-card relative isolate flex min-w-0 flex-col items-center rounded-[21px] bg-white px-3 py-5 text-center text-[#124365] sm:px-6 sm:py-6 xl:rounded-[27px] dark:rounded-xl dark:bg-[#17181A] dark:text-[#FAFAFA]"
         >
           <span class="statement-shine" aria-hidden="true">
