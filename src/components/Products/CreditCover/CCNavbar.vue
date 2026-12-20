@@ -27,11 +27,11 @@ onBeforeUnmount(() => {
 
 <template>
   <div
-    class="w-full border-b-[0.5px] transition-colors duration-300"
+    class="w-full border-b-[0.5px] transition-[background-color,border-color,padding] duration-300"
     :class="
       isScrolled
         ? 'bg-[#FDFDFD] border-[#DEDEDE] shadow-sm'
-        : 'bg-transparent border-transparent'
+        : 'bg-transparent border-transparent pt-3 lg:pt-5'
     "
   >
     <div
