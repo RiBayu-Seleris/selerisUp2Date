@@ -15,29 +15,13 @@ import { ref, onMounted, onUnmounted, watch } from "vue"; // ← Tambahkan ini!
 // import { useScrollStore } from "@/stores/scroll";
 import { useSidebarStore } from "@/stores/sidebar";
 
-const bagianAtasGelap = ref(null);
+const bagianAtas = ref(null);
 </script>
 
 <template>
-  <section
-    class="dark:hidden flex flex-col relative w-full h-auto md:px-8 lg:px-16 xl:px-20"
-  >
-    <Hero />
-  </section>
-
-  <section
-    data-aos="fade-up"
-    class="dark:hidden flex flex-col relative w-full h-auto px-8 mt-20 lg:mt-28"
-  >
-    <DescAbout />
-  </section>
-
-  <div
-    ref="bagianAtasGelap"
-    class="relative hidden dark:flex dark:flex-col dark:w-full dark:h-auto"
-  >
+  <div ref="bagianAtas" class="relative flex flex-col w-full h-auto">
     <HeroDots
-      :section="bagianAtasGelap"
+      :section="bagianAtas"
       :live="true"
       :lamps="2"
       :lamp-scale="1.35"
@@ -45,7 +29,7 @@ const bagianAtasGelap = ref(null);
 
     <section
       data-aos="fade-up"
-      class="flex flex-col relative w-full h-auto md:px-20"
+      class="flex flex-col relative w-full h-auto md:px-8 lg:px-16 xl:px-20 dark:md:px-20"
     >
       <Hero />
     </section>
