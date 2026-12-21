@@ -302,7 +302,7 @@ const bukaProdukTabBaru = async (url) => {
     "(prefers-reduced-motion: reduce)",
   ).matches;
 
-  if (!halamanTerangSaja(url) || !gelap || gerakDikurangi || !isLoad.value) {
+  if (!halamanTerangSaja(url) || gerakDikurangi || !isLoad.value) {
     window.open(url, "_blank", "noopener");
     return;
   }
@@ -310,7 +310,7 @@ const bukaProdukTabBaru = async (url) => {
   sedangBukaProduk = true;
 
   await tutupGerbang();
-  await sebarPutih();
+  if (gelap) await sebarPutih();
 
   const tab = window.open(url, "_blank");
   if (tab) {
