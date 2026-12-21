@@ -142,10 +142,16 @@ const gerbangGelap = ref(
     !window.location.pathname.startsWith("/product"),
 );
 const gerbangMemutih = ref(false);
+const gerbangMenggelap = ref(false);
+const piringanTertunda = ref(false);
 const gerbangTampakGelap = computed(
-  () => gerbangGelap.value && !gerbangMemutih.value,
+  () => gerbangGelap.value && !gerbangMemutih.value && !piringanTertunda.value,
 );
 const DURASI_PUTIH_MS = 1100;
+const DURASI_GELAP_MS = 1100;
+const PIRINGAN_GELAP_MS = 700;
+let penghitungWarna = null;
+let penghitungPiringan = null;
 let penghitungGerbang = null;
 
 let scrollRafId = null;
@@ -283,6 +289,48 @@ const sebarPutih = () =>
       selesai();
     }, DURASI_PUTIH_MS);
   });
+
+const batalkanSebarWarna = () => {
+  clearTimeout(penghitungWarna);
+  clearTimeout(penghitungPiringan);
+  gerbangMenggelap.value = false;
+  gerbangMemutih.value = false;
+  piringanTertunda.value = false;
+};
+
+const sebarPutihSaatLoading = () => {
+  batalkanSebarWarna();
+  if (
+    !gerbangGelap.value ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    gerbangGelap.value = false;
+    return;
+  }
+
+  gerbangMemutih.value = true;
+  penghitungWarna = setTimeout(() => {
+    gerbangGelap.value = false;
+    penghitungWarna = setTimeout(() => {
+      gerbangMemutih.value = false;
+    }, DURASI_TUTUP_MS + 100);
+  }, DURASI_PUTIH_MS);
+};
+
+const sebarGelap = () => {
+  batalkanSebarWarna();
+  gerbangGelap.value = true;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  gerbangMenggelap.value = true;
+  piringanTertunda.value = true;
+  penghitungPiringan = setTimeout(() => {
+    piringanTertunda.value = false;
+  }, PIRINGAN_GELAP_MS);
+  penghitungWarna = setTimeout(() => {
+    gerbangMenggelap.value = false;
+  }, DURASI_GELAP_MS);
+};
 
 const bukaGerbangKembali = () => {
   gerbangMembuka.value = true;
@@ -467,9 +515,7 @@ watch(
   () => route.fullPath,
   (newPath, oldPath) => {
     updateDarkMode();
-    if (halamanTerangSaja(route.path)) gerbangGelap.value = false;
-
-    if (newPath !== oldPath) {
+    if (newPath.split("#")[0] !== oldPath.split("#")[0]) {
       // Standalone routes tidak perlu loading screen
       if (standaloneRoutes.includes(newPath)) {
         isLoad.value = true;
@@ -477,6 +523,11 @@ watch(
         return;
       }
       mulaiLayarLoading();
+      if (halamanTerangSaja(newPath)) {
+        sebarPutihSaatLoading();
+      } else if (halamanTerangSaja(oldPath) && themeStore.isDark) {
+        sebarGelap();
+      }
     }
   },
 );
@@ -539,7 +590,10 @@ onMounted(() => {
     >
       <div
         :class="[
-          'absolute bottom-0 left-0 w-full h-1/2 lg:bottom-auto lg:left-auto lg:top-0 lg:right-0 lg:w-1/2 lg:h-full transition-[transform,background-color]',
+          'absolute bottom-0 left-0 w-full h-1/2 lg:bottom-auto lg:left-auto lg:top-0 lg:right-0 lg:w-1/2 lg:h-full',
+          gerbangMenggelap || gerbangMemutih
+            ? 'transition-transform'
+            : 'transition-[transform,background-color]',
           gerbangGelap ? 'bg-[#17181A]' : 'bg-[#F9F9F9]',
           gerbangMembuka ? 'duration-[1100ms]' : 'duration-[700ms]',
           gerbangMembuka
@@ -556,13 +610,17 @@ onMounted(() => {
           :class="[
             'gerbang-putih gerbang-putih-a',
             gerbangMemutih ? 'is-menyebar' : '',
+            gerbangMenggelap ? 'is-menyusut' : '',
           ]"
         ></div>
       </div>
 
       <div
         :class="[
-          'absolute top-0 left-0 w-full h-1/2 lg:w-1/2 lg:h-full z-20 transition-[transform,background-color]',
+          'absolute top-0 left-0 w-full h-1/2 lg:w-1/2 lg:h-full z-20',
+          gerbangMenggelap || gerbangMemutih
+            ? 'transition-transform'
+            : 'transition-[transform,background-color]',
           gerbangGelap ? 'bg-[#17181A]' : 'bg-[#F9F9F9]',
           gerbangMembuka ? 'duration-[1100ms]' : 'duration-[700ms]',
           gerbangMembuka
@@ -578,6 +636,7 @@ onMounted(() => {
           :class="[
             'gerbang-putih gerbang-putih-b',
             gerbangMemutih ? 'is-menyebar' : '',
+            gerbangMenggelap ? 'is-menyusut' : '',
           ]"
         ></div>
 
@@ -741,6 +800,19 @@ onMounted(() => {
 .gerbang-putih.is-menyebar {
   clip-path: circle(150vmax at var(--pusat-putih));
   transition: clip-path 1100ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.gerbang-putih.is-menyusut {
+  animation: gerbang-menyusut 1100ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes gerbang-menyusut {
+  from {
+    clip-path: circle(72vmax at var(--pusat-putih));
+  }
+  to {
+    clip-path: circle(0 at var(--pusat-putih));
+  }
 }
 
 .fade-slide-enter-active,

@@ -44,11 +44,7 @@ function scrollToId(id) {
   window.scrollTo({ top: y, behavior: "smooth" });
 
   // Update hash di URL tanpa reload halaman
-  if (history.pushState) {
-    history.pushState(null, null, `#${id}`);
-  } else {
-    window.location.hash = `#${id}`;
-  }
+  history.replaceState(history.state, "", `#${id}`);
 }
 </script>
 
