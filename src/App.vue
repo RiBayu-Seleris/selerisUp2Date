@@ -137,10 +137,13 @@ const DURASI_BUKA_MS = 1100 + JEDA_DAUN_MS;
 const DURASI_TUTUP_MS = 700 + JEDA_DAUN_MS;
 const gerbangTampil = ref(true);
 const gerbangMembuka = ref(false);
-const gerbangGelap = ref(
-  localStorage.getItem("isDark") === "true" &&
-    !window.location.pathname.startsWith("/product"),
+const datangDariGerbangTerang = document.documentElement.classList.contains(
+  "gerbang-dari-terang",
 );
+const temaGelapTersimpan =
+  localStorage.getItem("isDark") === "true" &&
+  !window.location.pathname.startsWith("/product");
+const gerbangGelap = ref(temaGelapTersimpan && !datangDariGerbangTerang);
 const gerbangMemutih = ref(false);
 const gerbangMenggelap = ref(false);
 const piringanTertunda = ref(false);
@@ -231,9 +234,10 @@ const mulaiLayarLoading = () => {
   // (fungsi ini berjalan setelah animasi menutup selesai).
   mulaiCahaya();
 
-  const waktuMinimum = baruDitutupUntukPindah
-    ? MIN_LOADING_PINDAH_MS
-    : MIN_LOADING_MS;
+  const waktuMinimum =
+    baruDitutupUntukPindah || datangDariGerbangTerang
+      ? MIN_LOADING_PINDAH_MS
+      : MIN_LOADING_MS;
   baruDitutupUntukPindah = false;
 
   penghitungMinimum = setTimeout(() => {
@@ -414,10 +418,20 @@ const tanganiTombolRefresh = (e) => {
   });
 };
 
+const lanjutkanGerbangTerang = () => {
+  mulaiLayarLoading();
+  if (temaGelapTersimpan) sebarGelap();
+  setTimeout(() => {
+    document.documentElement.classList.remove("gerbang-dari-terang");
+  }, DURASI_GELAP_MS);
+};
+
 // Dijalankan langsung saat komponen disiapkan — sebelum halaman di dalamnya
 // sempat mengambil data — supaya hitungannya tidak saling menimpa.
 if (isStandaloneRoute.value) {
   isLoad.value = true;
+} else if (datangDariGerbangTerang) {
+  lanjutkanGerbangTerang();
 } else {
   mulaiLayarLoading();
 }
