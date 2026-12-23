@@ -1,6 +1,8 @@
 // src/data/bannerLists.js
 // Teks deskripsi ada di src/locales/en.json & id.json pada kunci home.banners.<key>.
 
+import { productLandingPages } from "@/Data/ProductLandingPages";
+
 export const bannerLists = [
   {
     banner: "Assure.png",
@@ -8,7 +10,7 @@ export const bannerLists = [
     logo: "assure.png",
     darklogo: "assure.png",
     linelightcolor: "#2ab857",
-    url: "/product/assure",
+    url: productLandingPages.assure,
     logoWidth: {
       lg: 160,
       md: 90,
@@ -28,7 +30,7 @@ export const bannerLists = [
     logo: "shield.png",
     darklogo: "shield.png",
     linelightcolor: "#2ec4b6",
-    url: "/product/shield",
+    url: productLandingPages.shield,
     logoWidth: {
       lg: 150,
       md: 90,
@@ -48,7 +50,7 @@ export const bannerLists = [
     logo: "credit-cover.png",
     darklogo: "credit-cover.png",
     linelightcolor: "#e84c7f",
-    url: "/product/credit-cover",
+    url: productLandingPages.creditCover,
     logoWidth: {
       lg: 160,
       md: 90,

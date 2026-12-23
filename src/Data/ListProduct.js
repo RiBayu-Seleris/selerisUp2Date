@@ -1,4 +1,5 @@
 // src/data/listProduct.js
+import { productLandingPages } from "@/Data/ProductLandingPages";
 
 export const productBannerLists = [
   {
@@ -6,21 +7,21 @@ export const productBannerLists = [
     banner: "shield.png",
     product_name: "Shield",
     color: "text-[#2ec4b6]",
-    url: "/product/shield#howapplicationwork",
+    url: `${productLandingPages.shield}/#cara-kerja`,
   },
   {
     id: 2,
     banner: "cc.png",
     product_name: "Seleris Credit Cover",
     color: "text-[#e84c7f]",
-    url: "/product/credit-cover#howapplicationwork",
+    url: `${productLandingPages.creditCover}/#cara-kerja`,
   },
   {
     id: 3,
     banner: "assure.png",
     product_name: "Assure",
     color: "text-[#2ab857]",
-    url: "/product/assure#howapplicationwork",
+    url: `${productLandingPages.assure}/#cara-kerja`,
   },
   {
     id: 4,

@@ -5,6 +5,7 @@ import { useRoute } from "vue-router";
 import Navlink from "@/components/Navlink.vue";
 import PartnershipDropdown from "@/components/PartnershipDropdown.vue";
 import { productList } from "@/Data/ProductList";
+import { isLightProductUrl } from "@/Data/ProductLandingPages";
 import { aboutList } from "@/Data/AboutList";
 import { technologyList } from "@/Data/TechnologyList";
 import { SolutionLists } from "@/Data/SolutionLists";
@@ -80,7 +81,7 @@ const klikProduk = (event, product) => {
     showUnderConstructionModal.value = true;
     return;
   }
-  if (!product.url.startsWith("/")) return;
+  if (!isLightProductUrl(product.url)) return;
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.button) return;
   event.preventDefault();
   bukaProdukTabBaru(product.url);

@@ -1,28 +1,34 @@
 // src/data/productList.js
+import { productLandingPages } from "@/Data/ProductLandingPages";
+
 export const productList = [
   {
-    url: "/product/credit-cover",
+    url: productLandingPages.creditCover,
+    formId: "product-credit-cover",
     name: "Credit Cover",
     target: "_blank",
     icon: "credit-cover.webp",
     color: "#E84C7F",
   },
   {
-    url: "/product/assure",
+    url: productLandingPages.assure,
+    formId: "product-assure",
     name: "Assure",
     target: "_blank",
     icon: "assure.webp",
     color: "#2AB857",
   },
   {
-    url: "/product/shield",
+    url: productLandingPages.shield,
+    formId: "product-shield",
     name: "Shield",
     target: "_blank",
     icon: "shield.webp",
     color: "#2EC4B6",
   },
   {
-    url: "/product/seleris-credit",
+    url: productLandingPages.selerisCredit,
+    formId: "product-seleris-credit",
     name: "Credit",
     target: "_blank",
     icon: "credit.webp",

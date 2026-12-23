@@ -4,6 +4,7 @@ import { RouterLink } from "vue-router";
 import { useI18n } from "vue-i18n";
 import WorkshopEyebrow from "./WorkshopEyebrow.vue";
 import { useWorkshopContent } from "@/composables/useWorkshopContent";
+import { productLandingPages } from "@/Data/ProductLandingPages";
 import shieldMark from "@/assets/Products/images/Shield/v2/shield-mark.webp";
 import faceScanning from "@/assets/Products/images/Shield/v2/face-scanning.webp";
 import healthResult from "@/assets/Products/images/Shield/v2/health-result.webp";
@@ -56,7 +57,7 @@ const imageVisuals = computed(() => visuals.value.filter((v) => v.image));
 const flowIndex = computed(() => visuals.value.findIndex((v) => !v.image));
 
 const link = computed(() => {
-  const url = showcase.value?.linkUrl || "/product/shield";
+  const url = showcase.value?.linkUrl || productLandingPages.shield;
   const site = url.match(/^https?:\/\/(?:www\.)?seleris\.ai(\/[^?#]*)?/i);
   if (site) return { is: RouterLink, attrs: { to: site[1] || "/" } };
   if (url.startsWith("/")) return { is: RouterLink, attrs: { to: url } };

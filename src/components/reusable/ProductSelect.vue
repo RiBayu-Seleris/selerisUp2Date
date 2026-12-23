@@ -22,10 +22,12 @@ const products = computed(() =>
   productList
     .filter((prd) => prd.url)
     .map((prd) => ({
-      id: prd.url
-        .replace(/^https?:\/\//, "")
-        .replace(/[^a-zA-Z0-9]+/g, "-")
-        .replace(/^-|-$/g, ""),
+      id:
+        prd.formId ??
+        prd.url
+          .replace(/^https?:\/\//, "")
+          .replace(/[^a-zA-Z0-9]+/g, "-")
+          .replace(/^-|-$/g, ""),
       name: prd.name,
     })),
 );

@@ -24,6 +24,7 @@ import {
   copotSmoothScroll,
 } from "@/utils/smoothScroll";
 import { useSidebarStore } from "@/stores/sidebar";
+import { isLightProductUrl } from "@/Data/ProductLandingPages";
 
 import Navbar from "@/components/Navbar.vue";
 import GestureScroll from "@/components/GestureScroll.vue";
@@ -354,7 +355,7 @@ const bukaProdukTabBaru = async (url) => {
     "(prefers-reduced-motion: reduce)",
   ).matches;
 
-  if (!halamanTerangSaja(url) || gerakDikurangi || !isLoad.value) {
+  if (!isLightProductUrl(url) || gerakDikurangi || !isLoad.value) {
     window.open(url, "_blank", "noopener");
     return;
   }
@@ -368,8 +369,10 @@ const bukaProdukTabBaru = async (url) => {
   if (tab) {
     tab.opener = null;
     bukaGerbangKembali();
-  } else {
+  } else if (url.startsWith("/")) {
     await router.push(url);
+  } else {
+    window.location.assign(url);
   }
   sedangBukaProduk = false;
 };

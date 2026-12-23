@@ -1,8 +1,10 @@
+import { productLandingPages } from "@/Data/ProductLandingPages";
+
 export const productOrbit = [
   {
     key: "credit-cover",
     name: "Credit Cover",
-    url: "/product/credit-cover",
+    url: productLandingPages.creditCover,
     logo: "credit-cover.png",
     darkLogo: "credit-cover.png",
     color: "#E84C7F",
@@ -12,7 +14,7 @@ export const productOrbit = [
   {
     key: "assure",
     name: "Assure",
-    url: "/product/assure",
+    url: productLandingPages.assure,
     logo: "assure.png",
     darkLogo: "assure.png",
     color: "#2AB857",
@@ -22,7 +24,7 @@ export const productOrbit = [
   {
     key: "shield",
     name: "Shield",
-    url: "/product/shield",
+    url: productLandingPages.shield,
     logo: "shield.png",
     darkLogo: "shield.png",
     color: "#2EC4B6",
@@ -32,7 +34,7 @@ export const productOrbit = [
   {
     key: "credit",
     name: "Credit",
-    url: "/product/seleris-credit",
+    url: productLandingPages.selerisCredit,
     logo: "credit.png",
     darkLogo: "credit.png",
     color: "#1485CB",
