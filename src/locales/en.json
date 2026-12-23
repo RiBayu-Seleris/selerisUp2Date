@@ -50,6 +50,17 @@
         "title": "Workshops",
         "desc": "Learning sessions & latest events"
       }
+    },
+    "partnership": "Partnership",
+    "partnership_items": {
+      "services": {
+        "title": "API Services",
+        "desc": "Integrate Seleris AI into your systems"
+      },
+      "partnership": {
+        "title": "Partner Program",
+        "desc": "Become a referral, reseller, or solution partner"
+      }
     }
   },
   "solutions": {
@@ -2914,6 +2925,129 @@
         "closed": "Registration for this workshop is closed.",
         "full": "This workshop is fully booked."
       }
+    }
+  },
+  "partnershipPage": {
+    "seo": {
+      "title": "Partner Program",
+      "description": "Explore partnership opportunities with Seleris through our referral, reseller, and solution partner programs."
+    },
+    "hero": {
+      "eyebrow": "Partner Program",
+      "title": "Grow with",
+      "titleHighlight": "Seleris",
+      "description": "Create new business opportunities with Seleris through a partner program that connects AI technology with the needs of businesses and industries.",
+      "primaryCta": "Become a Partner",
+      "secondaryCta": "Explore Partnership Paths",
+      "scrollCue": "Scroll to the next section"
+    },
+    "benefits": {
+      "eyebrow": "Partner Benefits",
+      "title": "Why Partner with Seleris?",
+      "items": {
+        "revenue": {
+          "title": "New Revenue Streams",
+          "points": [
+            "Grow your business with Seleris AI solutions",
+            "Extend your offering to relevant business networks",
+            "Build collaboration opportunities through your partnership path"
+          ]
+        },
+        "support": {
+          "title": "Full Support",
+          "points": [
+            "Sales assistance",
+            "Technical and implementation support",
+            "Training and certification materials"
+          ]
+        },
+        "marketing": {
+          "title": "Joint Marketing",
+          "points": [
+            "Joint marketing campaigns",
+            "Activations at industry events",
+            "Ready-to-use marketing materials"
+          ]
+        }
+      }
+    },
+    "paths": {
+      "eyebrow": "Partnership Paths",
+      "title": "Choose Your Partnership Path",
+      "suitableFor": "Ideal for",
+      "cta": "Register as a partner",
+      "items": {
+        "referral": {
+          "title": "Referral Partner",
+          "tagline": "Connect opportunities, build your network.",
+          "description": "Refer potential customers or relevant business opportunities to Seleris.",
+          "suitableFor": [
+            "Independent professionals",
+            "Consultants",
+            "Business network owners"
+          ]
+        },
+        "reseller": {
+          "title": "Reseller Partner",
+          "tagline": "Expand your business offering.",
+          "description": "Market Seleris solutions to customers through the reseller partnership path.",
+          "suitableFor": [
+            "Marketing companies",
+            "Technology solution providers",
+            "Distributors and businesses"
+          ]
+        },
+        "solution": {
+          "title": "Solution Partner",
+          "tagline": "Deliver more integrated solutions.",
+          "description": "Collaborate on delivering Seleris solutions that fit customer and industry needs.",
+          "suitableFor": [
+            "System integrators",
+            "Technology providers",
+            "Consulting and implementation firms"
+          ]
+        }
+      }
+    },
+    "steps": {
+      "eyebrow": "Three Steps",
+      "title": "How to Join",
+      "items": {
+        "register": {
+          "title": "Register on SelerisHub",
+          "description": "Start by registering through the SelerisHub platform."
+        },
+        "onboarding": {
+          "title": "Verification & Onboarding",
+          "description": "Complete the verification and onboarding process for your partnership path."
+        },
+        "partnering": {
+          "title": "Start Partnering",
+          "description": "Begin exploring and pursuing collaboration opportunities with Seleris."
+        }
+      }
+    },
+    "otherOpportunities": {
+      "title": "Looking for another kind of partnership?",
+      "items": {
+        "licensing": {
+          "title": "Licensing & White-Label",
+          "description": "Explore collaboration through technology licensing, white-label, OEM, and B2B partnerships."
+        },
+        "api": {
+          "title": "API Services",
+          "description": "Integrate Seleris AI technology into your systems and business solutions."
+        }
+      }
+    },
+    "closingCta": {
+      "title": "Ready to Grow with Seleris?",
+      "description": "Find the partnership path that suits you and start your collaboration with Seleris.",
+      "button": "Register on SelerisHub",
+      "note": "You will be redirected to selerishub.com."
+    },
+    "accessibility": {
+      "newTab": "(opens in a new tab)"
     }
   }
 }

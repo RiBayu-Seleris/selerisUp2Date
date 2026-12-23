@@ -1,0 +1,16 @@
+<template>
+  <svg
+    class="w-full h-full"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M12 3.5 3.5 8 12 12.5 20.5 8 12 3.5Z" />
+    <path d="M3.5 12 12 16.5 20.5 12" />
+    <path d="M3.5 16 12 20.5 20.5 16" />
+  </svg>
+</template>

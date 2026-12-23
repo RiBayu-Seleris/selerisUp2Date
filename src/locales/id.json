@@ -50,6 +50,17 @@
         "title": "Workshop",
         "desc": "Sesi edukasi & event terbaru"
       }
+    },
+    "partnership": "Kerja Sama",
+    "partnership_items": {
+      "services": {
+        "title": "Layanan API",
+        "desc": "Integrasikan AI Seleris ke sistem Anda"
+      },
+      "partnership": {
+        "title": "Peluang Kemitraan",
+        "desc": "Jadi mitra referensi, reseller, atau solusi"
+      }
     }
   },
   "solutions": {
@@ -2909,6 +2920,129 @@
         "closed": "Pendaftaran untuk workshop ini sudah ditutup.",
         "full": "Kuota workshop ini sudah penuh."
       }
+    }
+  },
+  "partnershipPage": {
+    "seo": {
+      "title": "Peluang Kemitraan",
+      "description": "Jelajahi peluang kemitraan bersama Seleris melalui program mitra referensi, reseller, dan solusi."
+    },
+    "hero": {
+      "eyebrow": "Peluang Kemitraan",
+      "title": "Tumbuh Bersama",
+      "titleHighlight": "Seleris",
+      "description": "Bangun peluang bisnis baru bersama Seleris melalui program kemitraan yang menghubungkan teknologi AI dengan kebutuhan bisnis dan industri.",
+      "primaryCta": "Daftar Jadi Mitra",
+      "secondaryCta": "Lihat Jalur Kemitraan",
+      "scrollCue": "Gulir ke bagian berikutnya"
+    },
+    "benefits": {
+      "eyebrow": "Manfaat Kemitraan",
+      "title": "Mengapa Bermitra dengan Seleris?",
+      "items": {
+        "revenue": {
+          "title": "Sumber Pendapatan Baru",
+          "points": [
+            "Peluang mengembangkan bisnis melalui solusi AI Seleris",
+            "Memperluas penawaran kepada jaringan bisnis yang relevan",
+            "Membangun peluang kerja sama berdasarkan jalur kemitraan"
+          ]
+        },
+        "support": {
+          "title": "Dukungan Penuh",
+          "points": [
+            "Pendampingan penjualan",
+            "Dukungan teknis dan implementasi",
+            "Materi pelatihan dan sertifikasi"
+          ]
+        },
+        "marketing": {
+          "title": "Pemasaran Bersama",
+          "points": [
+            "Kampanye pemasaran bersama",
+            "Aktivasi di acara industri",
+            "Materi pemasaran siap pakai"
+          ]
+        }
+      }
+    },
+    "paths": {
+      "eyebrow": "Jalur Kemitraan",
+      "title": "Pilih Jalur Kemitraan Anda",
+      "suitableFor": "Cocok untuk",
+      "cta": "Daftar sebagai mitra",
+      "items": {
+        "referral": {
+          "title": "Mitra Referensi",
+          "tagline": "Hubungkan peluang, bangun jaringan.",
+          "description": "Mereferensikan calon pelanggan atau peluang bisnis yang relevan kepada Seleris.",
+          "suitableFor": [
+            "Profesional independen",
+            "Konsultan",
+            "Pemilik jaringan bisnis"
+          ]
+        },
+        "reseller": {
+          "title": "Mitra Reseller",
+          "tagline": "Perluas penawaran bisnis Anda.",
+          "description": "Memasarkan solusi Seleris kepada pelanggan melalui jalur kemitraan reseller.",
+          "suitableFor": [
+            "Perusahaan pemasaran",
+            "Penyedia solusi teknologi",
+            "Distributor dan pelaku bisnis"
+          ]
+        },
+        "solution": {
+          "title": "Mitra Solusi",
+          "tagline": "Hadirkan solusi yang lebih terintegrasi.",
+          "description": "Berkolaborasi dalam menghadirkan solusi Seleris yang relevan dengan kebutuhan pelanggan dan industri.",
+          "suitableFor": [
+            "Integrator sistem",
+            "Penyedia teknologi",
+            "Perusahaan konsultan dan implementasi"
+          ]
+        }
+      }
+    },
+    "steps": {
+      "eyebrow": "Tiga Langkah",
+      "title": "Cara Bergabung",
+      "items": {
+        "register": {
+          "title": "Daftar di SelerisHub",
+          "description": "Mulai dengan melakukan pendaftaran melalui platform SelerisHub."
+        },
+        "onboarding": {
+          "title": "Verifikasi & Onboarding",
+          "description": "Ikuti proses verifikasi dan onboarding sesuai jalur kemitraan yang relevan."
+        },
+        "partnering": {
+          "title": "Mulai Bermitra",
+          "description": "Mulai menjajaki dan menjalankan peluang kerja sama bersama Seleris."
+        }
+      }
+    },
+    "otherOpportunities": {
+      "title": "Mencari bentuk kerja sama lain?",
+      "items": {
+        "licensing": {
+          "title": "Lisensi & White-Label",
+          "description": "Jelajahi peluang kerja sama melalui lisensi teknologi, white-label, OEM, dan kemitraan B2B."
+        },
+        "api": {
+          "title": "Layanan API",
+          "description": "Integrasikan teknologi AI Seleris ke dalam sistem dan solusi bisnis Anda."
+        }
+      }
+    },
+    "closingCta": {
+      "title": "Siap Tumbuh Bersama Seleris?",
+      "description": "Temukan jalur kemitraan yang sesuai dan mulai peluang kerja sama Anda bersama Seleris.",
+      "button": "Daftar di SelerisHub",
+      "note": "Anda akan diarahkan ke selerishub.com."
+    },
+    "accessibility": {
+      "newTab": "(membuka tab baru)"
     }
   }
 }

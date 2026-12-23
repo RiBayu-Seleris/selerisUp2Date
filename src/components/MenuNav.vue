@@ -3,6 +3,7 @@ import { computed, inject, onMounted, onUnmounted, ref } from "vue";
 import { useScrollStore } from "@/stores/scroll";
 import { useRoute } from "vue-router";
 import Navlink from "@/components/Navlink.vue";
+import PartnershipDropdown from "@/components/PartnershipDropdown.vue";
 import { productList } from "@/Data/ProductList";
 import { aboutList } from "@/Data/AboutList";
 import { technologyList } from "@/Data/TechnologyList";
@@ -91,8 +92,8 @@ const klikProduk = (event, product) => {
     :class="[
       'flex items-start text-md font-[400] text-[#374151] transition-all duration-500 ease-in',
       isScrolled
-        ? 'lg:gap-[20px] xl:gap-[45px] xls:gap-[55px] dark:text-[#DEDEDE]'
-        : 'lg:gap-[25px] xl:gap-[55px] xls:gap-[60px] justify-start dark:text-[#DEDEDE]',
+        ? 'lg:gap-[20px] xl:gap-[40px] xls:gap-[55px] dark:text-[#DEDEDE]'
+        : 'lg:gap-[25px] xl:gap-[50px] xls:gap-[60px] justify-start dark:text-[#DEDEDE]',
     ]"
   >
     <li>
@@ -497,14 +498,7 @@ const klikProduk = (event, product) => {
         </div>
       </div>
     </li>
-    <li>
-      <Navlink
-        class="text-[12pt] lg:text-[10pt] xl:text-[12pt] text-animate-hover dark:dark-text-animate-hover font-[500]"
-        href="/services"
-      >
-        {{ $t("nav.services") }}
-      </Navlink>
-    </li>
+    <PartnershipDropdown />
   </ul>
 
   <Teleport to="body">

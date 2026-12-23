@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from "vue-router";
 import { healthPricing360 } from "@/Data/workshops/healthpricing360";
 import { WORKSHOP_DYNAMIC, WORKSHOP_LIST_PATH } from "@/Data/workshops";
 import { loadWorkshopDetail } from "@/consumeAPI/workshopsApi";
+import { PARTNERSHIP_PAGE_PATH } from "@/Data/PartnershipList";
 
 // "ai-powered" -> "Ai Powered"
 const slugToTitle = (slug) =>
@@ -64,6 +65,16 @@ const routes = [
     name: "Service",
     component: () => import("@/views/Service.vue"),
     meta: { title: "Service" },
+  },
+  {
+    path: PARTNERSHIP_PAGE_PATH,
+    name: "Partnership",
+    component: () => import("@/views/Partnership.vue"),
+    meta: { title: "Partnership" },
+  },
+  {
+    path: "/partnership",
+    redirect: PARTNERSHIP_PAGE_PATH,
   },
   {
     path: "/contact",
