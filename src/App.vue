@@ -141,10 +141,15 @@ const gerbangMembuka = ref(false);
 const datangDariGerbangTerang = document.documentElement.classList.contains(
   "gerbang-dari-terang",
 );
+const datangDariGerbangGelap =
+  document.documentElement.classList.contains("gerbang-dari-gelap");
 const temaGelapTersimpan =
   localStorage.getItem("isDark") === "true" &&
   !window.location.pathname.startsWith("/product");
-const gerbangGelap = ref(temaGelapTersimpan && !datangDariGerbangTerang);
+const gelapSudahDisebarSitusLain = datangDariGerbangGelap && temaGelapTersimpan;
+const gerbangGelap = ref(
+  datangDariGerbangGelap || (temaGelapTersimpan && !datangDariGerbangTerang),
+);
 const gerbangMemutih = ref(false);
 const gerbangMenggelap = ref(false);
 const piringanTertunda = ref(false);
@@ -201,18 +206,34 @@ const MIN_LOADING_MS = 2000; // muat pertama / refresh
 // terbaca: palang selesai melintang pada 400 + 300 = 700 ms, jadi 1200 ms
 // menyisakan setengah detik dalam keadaan terkunci sebelum dibuka lagi.
 const MIN_LOADING_PINDAH_MS = 1200;
+const MIN_LOADING_SETELAH_SEBAR_GELAP_MS =
+  MIN_LOADING_PINDAH_MS - DURASI_GELAP_MS;
 
 // Menandai bahwa gerbang baru saja ditutup oleh perpindahan halaman, supaya
 // mulaiLayarLoading() tahu harus memakai waktu minimum yang mana.
 let baruDitutupUntukPindah = false;
 const MAX_LOADING_MS = 10000; // pengaman: jangan sampai tertahan selamanya
 
+const pilihWaktuMinimum = () => {
+  if (baruDitutupUntukPindah) return MIN_LOADING_PINDAH_MS;
+  if (gelapSudahDisebarSitusLain) return MIN_LOADING_SETELAH_SEBAR_GELAP_MS;
+  if (datangDariGerbangTerang || datangDariGerbangGelap) {
+    return MIN_LOADING_PINDAH_MS;
+  }
+  return MIN_LOADING_MS;
+};
+
 const waktuMinimumLewat = ref(false);
+const ruteAwalTergambar = ref(false);
 let penghitungMinimum = null;
 let penghitungMaksimum = null;
 
 const cobaTutupLayarLoading = () => {
-  if (waktuMinimumLewat.value && pageLoading.pending === 0) {
+  if (
+    waktuMinimumLewat.value &&
+    ruteAwalTergambar.value &&
+    pageLoading.pending === 0
+  ) {
     clearTimeout(penghitungMaksimum);
     isLoad.value = true;
   }
@@ -235,10 +256,7 @@ const mulaiLayarLoading = () => {
   // (fungsi ini berjalan setelah animasi menutup selesai).
   mulaiCahaya();
 
-  const waktuMinimum =
-    baruDitutupUntukPindah || datangDariGerbangTerang
-      ? MIN_LOADING_PINDAH_MS
-      : MIN_LOADING_MS;
+  const waktuMinimum = pilihWaktuMinimum();
   baruDitutupUntukPindah = false;
 
   penghitungMinimum = setTimeout(() => {
@@ -421,20 +439,30 @@ const tanganiTombolRefresh = (e) => {
   });
 };
 
-const lanjutkanGerbangTerang = () => {
+const lanjutkanGerbangSitusLain = () => {
   mulaiLayarLoading();
-  if (temaGelapTersimpan) sebarGelap();
+  if (datangDariGerbangTerang && temaGelapTersimpan) sebarGelap();
   setTimeout(() => {
-    document.documentElement.classList.remove("gerbang-dari-terang");
+    document.documentElement.classList.remove(
+      "gerbang-dari-terang",
+      "gerbang-dari-gelap",
+    );
   }, DURASI_GELAP_MS);
 };
+
+router.isReady().finally(() =>
+  nextTick(() => {
+    ruteAwalTergambar.value = true;
+    cobaTutupLayarLoading();
+  }),
+);
 
 // Dijalankan langsung saat komponen disiapkan — sebelum halaman di dalamnya
 // sempat mengambil data — supaya hitungannya tidak saling menimpa.
 if (isStandaloneRoute.value) {
   isLoad.value = true;
-} else if (datangDariGerbangTerang) {
-  lanjutkanGerbangTerang();
+} else if (datangDariGerbangTerang || datangDariGerbangGelap) {
+  lanjutkanGerbangSitusLain();
 } else {
   mulaiLayarLoading();
 }
@@ -518,6 +546,10 @@ onMounted(() => {
   requestAnimationFrame(() => {
     garisTumbuh.value = true;
   });
+
+  if (datangDariGerbangGelap && !temaGelapTersimpan) {
+    requestAnimationFrame(() => requestAnimationFrame(sebarPutihSaatLoading));
+  }
 });
 
 onUnmounted(() => {

@@ -19,6 +19,9 @@
       html.dark.gerbang-dari-terang {
         background-color: #f9f9f9;
       }
+      html.gerbang-dari-gelap {
+        background-color: #17181a;
+      }
     </style>
 
     <!-- Tema tersimpan diterapkan sebelum halaman digambar, supaya tidak ada
@@ -34,10 +37,17 @@
             localStorage.getItem("isDark") === "true" &&
             location.pathname.indexOf("/product") !== 0;
           document.documentElement.classList.toggle("dark", gelap);
-          if (/(?:^|;\s*)seleris-gate=light(?:;|$)/.test(document.cookie)) {
+          var serahan = document.cookie.match(
+            /(?:^|;\s*)seleris-gate=(light|dark)(?:;|$)/,
+          );
+          if (serahan) {
             document.cookie =
               "seleris-gate=; domain=seleris.ai; path=/; max-age=0; secure; samesite=lax";
-            document.documentElement.classList.add("gerbang-dari-terang");
+            document.documentElement.classList.add(
+              serahan[1] === "dark"
+                ? "gerbang-dari-gelap"
+                : "gerbang-dari-terang",
+            );
           }
         } catch (e) {
           /* localStorage diblokir (mode penyamaran) — biarkan mode terang */
