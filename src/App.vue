@@ -439,6 +439,22 @@ const tanganiTombolRefresh = (e) => {
   });
 };
 
+const tutupGerbangSebelumDisimpan = (event) => {
+  if (!event.persisted || isStandaloneRoute.value) return;
+  if (gerbangTampil.value && !gerbangMembuka.value) return;
+  clearTimeout(penghitungGerbang);
+  cahayaJalan.value = false;
+  gerbangGelap.value = document.documentElement.classList.contains("dark");
+  gerbangMembuka.value = false;
+  gerbangTampil.value = true;
+};
+
+const lanjutkanSetelahDipulihkan = (event) => {
+  if (!event.persisted || isStandaloneRoute.value) return;
+  baruDitutupUntukPindah = true;
+  mulaiLayarLoading();
+};
+
 const lanjutkanGerbangSitusLain = () => {
   mulaiLayarLoading();
   if (datangDariGerbangTerang && temaGelapTersimpan) sebarGelap();
@@ -537,6 +553,8 @@ onMounted(() => {
   perbaruiSmoothScroll();
 
   window.addEventListener("keydown", tanganiTombolRefresh);
+  window.addEventListener("pagehide", tutupGerbangSebelumDisimpan);
+  window.addEventListener("pageshow", lanjutkanSetelahDipulihkan);
 
   hitungSirkuit();
   window.addEventListener("resize", hitungSirkuit, { passive: true });
@@ -555,6 +573,8 @@ onMounted(() => {
 onUnmounted(() => {
   lepasPenjagaRute();
   window.removeEventListener("keydown", tanganiTombolRefresh);
+  window.removeEventListener("pagehide", tutupGerbangSebelumDisimpan);
+  window.removeEventListener("pageshow", lanjutkanSetelahDipulihkan);
   window.removeEventListener("resize", hitungSirkuit);
   window.removeEventListener("scroll", handleScroll);
   if (scrollRafId) cancelAnimationFrame(scrollRafId);
