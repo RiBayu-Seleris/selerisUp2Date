@@ -2198,7 +2198,7 @@
   ],
   "supported": [
     {
-      "title": "Pernyataan Resmi",
+      "title": "Surat Keterangan",
       "numberLabel": "No. Dokumen",
       "name": "Kementerian Kesehatan Republik Indonesia",
       "product": "SELICA",
@@ -2206,7 +2206,7 @@
       "description": "{product} diklasifikasikan sebagai {classification} sesuai regulasi Kementerian Kesehatan Republik Indonesia dan mematuhi ketentuan Permenkes No. 14 Tahun 2021"
     },
     {
-      "title": "Surat Keterangan",
+      "title": "Legalitas Distribusi Alat Kesehatan",
       "numberLabel": "No. IDAK:",
       "name": "Izin Distribusi Alat Kesehatan",
       "company": "PT SELERIS MEDITEKNO INTERNASIONAL",

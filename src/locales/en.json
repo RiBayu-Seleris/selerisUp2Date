@@ -2198,7 +2198,7 @@
   ],
   "supported": [
     {
-      "title": "Official Statement",
+      "title": "Certificate",
       "numberLabel": "Document No.",
       "name": "Ministry of Health of the Republic of Indonesia",
       "product": "SELICA",
@@ -2206,7 +2206,7 @@
       "description": "{product} is classified as an {classification} in accordance with the regulations of the Ministry of Health of the Republic of Indonesia and complies with Minister of Health Regulation No. 14 of 2021"
     },
     {
-      "title": "Certificate",
+      "title": "Medical Device Distribution Legality",
       "numberLabel": "IDAK No.:",
       "name": "Medical Device Distribution License",
       "company": "PT SELERIS MEDITEKNO INTERNASIONAL",

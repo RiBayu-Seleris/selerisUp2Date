@@ -60,20 +60,20 @@ onUnmounted(() => viewportObserver?.disconnect());
     </header>
 
     <div
-      class="relative isolate grid auto-rows-fr grid-cols-1 gap-6 md:gap-8 lg:grid-cols-2 lg:gap-10 xl:gap-12"
+      class="relative isolate grid auto-rows-fr grid-cols-1 gap-6 md:gap-8 lg:auto-rows-auto lg:grid-cols-2 lg:gap-x-10 lg:gap-y-0 xl:gap-x-12"
     >
       <article
         v-for="card in localizedSupported"
         :key="card.id"
         :aria-labelledby="`${card.id}-title`"
-        class="animated-border-wrapper relative grid min-w-0 rounded-[22px] p-[1px] xl:rounded-[28px] dark:rounded-xl"
+        class="animated-border-wrapper relative grid min-w-0 rounded-[22px] p-[1px] lg:row-span-5 lg:grid-rows-subgrid xl:rounded-[28px] dark:rounded-xl"
         @pointerenter="playStatementShine"
       >
         <div
           :class="{
             'justify-center md:justify-start': card.id === 'idak-statement',
           }"
-          class="statement-card relative isolate flex min-w-0 flex-col items-center rounded-[21px] bg-white px-3 py-5 text-center text-[#124365] sm:px-6 sm:py-6 xl:rounded-[27px] dark:rounded-xl dark:bg-[#17181A] dark:text-[#FAFAFA]"
+          class="statement-card relative isolate flex min-w-0 flex-col items-center rounded-[21px] bg-white px-3 py-5 text-center text-[#124365] sm:px-6 sm:py-6 lg:row-span-5 lg:grid lg:grid-cols-1 lg:grid-rows-subgrid lg:items-start lg:justify-items-center xl:rounded-[27px] dark:rounded-xl dark:bg-[#17181A] dark:text-[#FAFAFA]"
         >
           <span class="statement-shine" aria-hidden="true">
             <span class="statement-shine-band"></span>
@@ -81,7 +81,7 @@ onUnmounted(() => viewportObserver?.disconnect());
 
           <h3
             :id="`${card.id}-title`"
-            class="statement-divider flex w-full items-center gap-2 text-xl font-semibold leading-tight tracking-tight sm:gap-4 sm:text-[22px] lg:text-[26px] dark:bg-gradient-to-br dark:from-[#FAFAFA] dark:via-[#D4D4D4] dark:to-[#AAAAAA] dark:bg-clip-text dark:text-transparent"
+            class="statement-divider flex w-full items-center gap-2 text-xl font-semibold leading-tight tracking-tight sm:gap-4 sm:text-[22px] lg:self-center lg:text-[26px] dark:bg-gradient-to-br dark:from-[#FAFAFA] dark:via-[#D4D4D4] dark:to-[#AAAAAA] dark:bg-clip-text dark:text-transparent"
           >
             <span>{{ card.title }}</span>
           </h3>
@@ -119,7 +119,7 @@ onUnmounted(() => viewportObserver?.disconnect());
           </p>
 
           <p
-            class="statement-divider mt-4 flex w-full items-center gap-2 text-sm font-medium leading-snug sm:mt-5 sm:gap-4 lg:text-base"
+            class="statement-divider mt-4 flex w-full items-center gap-2 text-sm font-medium leading-snug sm:mt-5 sm:gap-4 lg:self-center lg:text-base"
           >
             <span>{{ card.name }}</span>
           </p>
@@ -143,7 +143,7 @@ onUnmounted(() => viewportObserver?.disconnect());
             </template>
           </I18nT>
 
-          <template v-else>
+          <div v-else class="flex w-full flex-col items-center">
             <p
               class="mt-3 text-sm font-medium leading-snug text-[#636363] sm:mt-4 lg:text-base dark:text-[#D4D4D4]"
             >
@@ -154,7 +154,7 @@ onUnmounted(() => viewportObserver?.disconnect());
             >
               {{ $t("supported.1.category") }}
             </p>
-          </template>
+          </div>
         </div>
       </article>
     </div>
