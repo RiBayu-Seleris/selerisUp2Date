@@ -1893,7 +1893,7 @@
         "body": "Memilih zona wajah tertentu (seperti dahi atau pipi) tempat sinyal aliran darah paling terlihat. Memfokuskan pada ROI meningkatkan kekuatan sinyal dan keandalan."
       },
       {
-        "title": "Ekstraksi Sinyal Mentah (RGB)",
+        "title": "Ekstraksi Sinyal",
         "body": "Mengekstrak nilai kanal warna (Merah, Hijau, Biru) dari ROI. Sinyal mentah ini menjadi dasar analisis fisiologis lanjutan, menangkap perubahan halus yang tak kasat mata."
       }
     ],

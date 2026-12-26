@@ -1893,7 +1893,7 @@
         "body": "Selects specific facial zones (like the forehead or cheeks) where blood flow signals are most visible. Focusing on ROI improves signal strength and reduces noise from unrelated areas."
       },
       {
-        "title": "Raw (RGB) Signals Extraction",
+        "title": "Signal Extraction",
         "body": "Extracts color channel values (Red, Green, Blue) from the ROI. These raw signals form the basis for further physiological analysis, capturing subtle changes caused by blood flow variations."
       }
     ],
