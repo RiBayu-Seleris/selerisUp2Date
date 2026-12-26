@@ -2,7 +2,10 @@ import { createRouter, createWebHistory } from "vue-router";
 import { healthPricing360 } from "@/Data/workshops/healthpricing360";
 import { WORKSHOP_DYNAMIC, WORKSHOP_LIST_PATH } from "@/Data/workshops";
 import { loadWorkshopDetail } from "@/consumeAPI/workshopsApi";
-import { PARTNERSHIP_PAGE_PATH } from "@/Data/PartnershipList";
+import {
+  PARTNERSHIP_ENABLED,
+  PARTNERSHIP_PAGE_PATH,
+} from "@/Data/PartnershipList";
 
 // "ai-powered" -> "Ai Powered"
 const slugToTitle = (slug) =>
@@ -11,6 +14,19 @@ const slugToTitle = (slug) =>
     .filter(Boolean)
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(" ");
+
+const partnershipRoutes = [
+  {
+    path: PARTNERSHIP_PAGE_PATH,
+    name: "Partnership",
+    component: () => import("@/views/Partnership.vue"),
+    meta: { title: "Partnership" },
+  },
+  {
+    path: "/partnership",
+    redirect: PARTNERSHIP_PAGE_PATH,
+  },
+];
 
 const routes = [
   {
@@ -66,16 +82,7 @@ const routes = [
     component: () => import("@/views/Service.vue"),
     meta: { title: "Service" },
   },
-  {
-    path: PARTNERSHIP_PAGE_PATH,
-    name: "Partnership",
-    component: () => import("@/views/Partnership.vue"),
-    meta: { title: "Partnership" },
-  },
-  {
-    path: "/partnership",
-    redirect: PARTNERSHIP_PAGE_PATH,
-  },
+  ...(PARTNERSHIP_ENABLED ? partnershipRoutes : []),
   {
     path: "/contact",
     name: "Contact",

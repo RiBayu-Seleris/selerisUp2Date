@@ -13,6 +13,7 @@ import { technologyList } from "@/Data/TechnologyList";
 import { SolutionLists } from "@/Data/SolutionLists";
 import { resourceList } from "@/Data/ResourceList";
 import {
+  PARTNERSHIP_ENABLED,
   isPartnershipItemActive,
   partnershipList,
 } from "@/Data/PartnershipList";
@@ -727,7 +728,10 @@ onUnmounted(() => {
                 </transition>
               </div>
 
-              <div class="w-full h-auto flex flex-col">
+              <div
+                v-if="PARTNERSHIP_ENABLED"
+                class="w-full h-auto flex flex-col"
+              >
                 <button
                   id="buttonPartnershipListMenu"
                   type="button"
@@ -817,6 +821,16 @@ onUnmounted(() => {
                     </Navlink>
                   </div>
                 </transition>
+              </div>
+              <div v-else class="w-full h-auto">
+                <Navlink href="/services">
+                  <p
+                    class="font-[500] text-[16px] sm:text-[18px]"
+                    :class="labelClass(isCurrent('/services'))"
+                  >
+                    {{ $t("nav.services") }}
+                  </p>
+                </Navlink>
               </div>
             </nav>
           </div>

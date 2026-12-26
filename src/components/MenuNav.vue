@@ -4,6 +4,7 @@ import { useScrollStore } from "@/stores/scroll";
 import { useRoute } from "vue-router";
 import Navlink from "@/components/Navlink.vue";
 import PartnershipDropdown from "@/components/PartnershipDropdown.vue";
+import { PARTNERSHIP_ENABLED } from "@/Data/PartnershipList";
 import { productList } from "@/Data/ProductList";
 import { isLightProductUrl } from "@/Data/ProductLandingPages";
 import { aboutList } from "@/Data/AboutList";
@@ -32,6 +33,9 @@ const isResourceRoute = computed(
 );
 const showUnderConstructionModal = ref(false);
 const isScrolled = ref(false);
+const NAV_XL_GAP = PARTNERSHIP_ENABLED
+  ? { scrolled: "xl:gap-[40px]", top: "xl:gap-[50px]" }
+  : { scrolled: "xl:gap-[45px]", top: "xl:gap-[55px]" };
 
 // Di dalam setup() atau <script setup>
 const isHovered = ref(null);
@@ -93,8 +97,9 @@ const klikProduk = (event, product) => {
     :class="[
       'flex items-start text-md font-[400] text-[#374151] transition-all duration-500 ease-in',
       isScrolled
-        ? 'lg:gap-[20px] xl:gap-[40px] xls:gap-[55px] dark:text-[#DEDEDE]'
-        : 'lg:gap-[25px] xl:gap-[50px] xls:gap-[60px] justify-start dark:text-[#DEDEDE]',
+        ? 'lg:gap-[20px] xls:gap-[55px] dark:text-[#DEDEDE]'
+        : 'lg:gap-[25px] xls:gap-[60px] justify-start dark:text-[#DEDEDE]',
+      isScrolled ? NAV_XL_GAP.scrolled : NAV_XL_GAP.top,
     ]"
   >
     <li>
@@ -499,7 +504,15 @@ const klikProduk = (event, product) => {
         </div>
       </div>
     </li>
-    <PartnershipDropdown />
+    <PartnershipDropdown v-if="PARTNERSHIP_ENABLED" />
+    <li v-else>
+      <Navlink
+        class="text-[12pt] lg:text-[10pt] xl:text-[12pt] text-animate-hover dark:dark-text-animate-hover font-[500]"
+        href="/services"
+      >
+        {{ $t("nav.services") }}
+      </Navlink>
+    </li>
   </ul>
 
   <Teleport to="body">
