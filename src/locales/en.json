@@ -12,6 +12,7 @@
     "about": "About",
     "products": "Products",
     "technology": "Technology",
+    "platform": "Platform",
     "solutions": "Solutions",
     "blogs": "Blogs",
     "services": "Services",
@@ -20,6 +21,9 @@
       "company": "Company",
       "team": "Our Team",
       "innovation": "Innovations",
+      "blooxia": "About Blooxia",
+      "partnership": "Partnership",
+      "careers": "Careers",
       "faq": "FAQ",
       "contact": "Contact Us"
     },
@@ -37,6 +41,7 @@
     },
     "resources": "Resources",
     "newBadge": "NEW",
+    "soonBadge": "SOON",
     "resource_items": {
       "blogs": {
         "title": "Blogs",
@@ -49,6 +54,14 @@
       "workshops": {
         "title": "Workshops",
         "desc": "Learning sessions & latest events"
+      },
+      "customerStories": {
+        "title": "Customer Stories",
+        "desc": "Stories from clients using Seleris technology"
+      },
+      "events": {
+        "title": "Events",
+        "desc": "Webinars, events & workshops"
       }
     },
     "partnership": "Partnership",
@@ -61,6 +74,9 @@
         "title": "Partner Program",
         "desc": "Become a referral, reseller, or solution partner"
       }
+    },
+    "platform_items": {
+      "services": "API Services"
     }
   },
   "solutions": {

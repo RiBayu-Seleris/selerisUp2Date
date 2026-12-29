@@ -12,6 +12,7 @@
     "about": "Tentang",
     "products": "Produk",
     "technology": "Teknologi",
+    "platform": "Platform",
     "solutions": "Solusi",
     "blogs": "Blog",
     "services": "Layanan",
@@ -20,6 +21,9 @@
       "company": "Perusahaan",
       "team": "Tim Kami",
       "innovation": "Inovasi",
+      "blooxia": "Tentang Blooxia",
+      "partnership": "Kemitraan",
+      "careers": "Karier",
       "faq": "FAQ",
       "contact": "Hubungi Kami"
     },
@@ -37,6 +41,7 @@
     },
     "resources": "Sumber Daya",
     "newBadge": "BARU",
+    "soonBadge": "SEGERA",
     "resource_items": {
       "blogs": {
         "title": "Blog",
@@ -49,6 +54,14 @@
       "workshops": {
         "title": "Workshop",
         "desc": "Sesi edukasi & event terbaru"
+      },
+      "customerStories": {
+        "title": "Kisah Klien",
+        "desc": "Cerita klien yang memakai teknologi Seleris"
+      },
+      "events": {
+        "title": "Acara",
+        "desc": "Webinar, event, dan workshop"
       }
     },
     "partnership": "Kerja Sama",
@@ -61,6 +74,9 @@
         "title": "Peluang Kemitraan",
         "desc": "Jadi mitra referensi, reseller, atau solusi"
       }
+    },
+    "platform_items": {
+      "services": "Layanan API"
     }
   },
   "solutions": {

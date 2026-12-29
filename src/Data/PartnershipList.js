@@ -7,14 +7,9 @@ import PartnerSupport from "@/components/icons/PartnerSupport.vue";
 import PartnershipApi from "@/components/icons/PartnershipApi.vue";
 import PartnershipHandshake from "@/components/icons/PartnershipHandshake.vue";
 import PartnershipLicense from "@/components/icons/PartnershipLicense.vue";
+import { IS_PREVIEW_HOST } from "@/utils/previewHost";
 
-const PREVIEW_HOSTS = ["localhost", "127.0.0.1", "selerisup2date.pages.dev"];
-
-const isPreviewHost = (host) =>
-  PREVIEW_HOSTS.includes(host) || host.endsWith(".selerisup2date.pages.dev");
-
-export const PARTNERSHIP_ENABLED =
-  typeof window !== "undefined" && isPreviewHost(window.location.hostname);
+export const PARTNERSHIP_ENABLED = IS_PREVIEW_HOST;
 
 export const PARTNER_REGISTER_URL = "https://selerishub.com/register";
 

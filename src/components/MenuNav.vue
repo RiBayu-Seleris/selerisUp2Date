@@ -8,12 +8,17 @@ import { PARTNERSHIP_ENABLED } from "@/Data/PartnershipList";
 import { productList } from "@/Data/ProductList";
 import { isLightProductUrl } from "@/Data/ProductLandingPages";
 import { aboutList } from "@/Data/AboutList";
-import { technologyList } from "@/Data/TechnologyList";
+import {
+  NEW_NAV_ENABLED,
+  PLATFORM_LABEL_KEY,
+  platformList,
+} from "@/Data/NavMenu";
 import { SolutionLists } from "@/Data/SolutionLists";
 import { resourceList } from "@/Data/ResourceList";
 import { WORKSHOP_DYNAMIC } from "@/Data/workshops";
 import { loadWorkshopList } from "@/consumeAPI/workshopsApi";
 import ArrowRight from "@/components/icons/ArrowRight.vue";
+import ArrowUpRight from "@/components/icons/ArrowUpRight.vue";
 
 // const { isScrolled } = useScrollStore();
 const route = useRoute();
@@ -28,14 +33,15 @@ const hasNewResource = computed(() =>
 const isResourceRoute = computed(
   () =>
     route.path.startsWith("/blog") ||
-    route.path.startsWith("/careers") ||
+    (!NEW_NAV_ENABLED && route.path.startsWith("/careers")) ||
     route.path.startsWith("/workshop"),
 );
 const showUnderConstructionModal = ref(false);
 const isScrolled = ref(false);
-const NAV_XL_GAP = PARTNERSHIP_ENABLED
-  ? { scrolled: "xl:gap-[40px]", top: "xl:gap-[50px]" }
-  : { scrolled: "xl:gap-[45px]", top: "xl:gap-[55px]" };
+const NAV_XL_GAP =
+  PARTNERSHIP_ENABLED && !NEW_NAV_ENABLED
+    ? { scrolled: "xl:gap-[40px]", top: "xl:gap-[50px]" }
+    : { scrolled: "xl:gap-[45px]", top: "xl:gap-[55px]" };
 
 // Di dalam setup() atau <script setup>
 const isHovered = ref(null);
@@ -138,6 +144,7 @@ const klikProduk = (event, product) => {
               v-for="(about, index) in aboutList"
               :key="index"
               :href="about.url"
+              :target="about.isExternal ? '_blank' : undefined"
               class="group w-full"
             >
               <div
@@ -157,6 +164,13 @@ const klikProduk = (event, product) => {
                   class="text-[15px] font-[600] text-[#1F2937] dark:text-[#FAFAFA]"
                   >{{ $t("nav.about_items." + about.key) }}</span
                 >
+                <span
+                  v-if="about.isExternal"
+                  class="ml-auto w-4 h-4 shrink-0 text-[#9CA3AF] group-hover:text-[#159447] dark:text-[#8E8E8E] transition-colors duration-200"
+                  aria-hidden="true"
+                >
+                  <ArrowUpRight />
+                </span>
               </div>
             </Navlink>
           </div>
@@ -266,7 +280,7 @@ const klikProduk = (event, product) => {
       <span
         class="cursor-pointer relative inline-block text-animate-hover dark:dark-text-animate-hover font-[500] text-[12pt] lg:text-[10pt] xl:text-[12pt]"
       >
-        {{ $t("nav.technology") }} ▾
+        {{ $t(PLATFORM_LABEL_KEY) }} ▾
       </span>
 
       <div
@@ -282,7 +296,7 @@ const klikProduk = (event, product) => {
             class="flex flex-col w-[320px] bg-white p-2 rounded-2xl shadow-lg gap-1 dark:bg-[#1D2426]"
           >
             <Navlink
-              v-for="(technology, index) in technologyList"
+              v-for="(technology, index) in platformList"
               :key="index"
               :href="technology.url"
               class="group w-full"
@@ -302,7 +316,11 @@ const klikProduk = (event, product) => {
                 </span>
                 <span
                   class="text-[15px] font-[600] text-[#1F2937] dark:text-[#FAFAFA]"
-                  >{{ technology.name }}</span
+                  >{{
+                    technology.key
+                      ? $t(`nav.platform_items.${technology.key}`)
+                      : technology.name
+                  }}</span
                 >
               </div>
             </Navlink>
@@ -457,13 +475,21 @@ const klikProduk = (event, product) => {
           <div
             class="flex flex-col w-[330px] bg-white p-2 rounded-2xl shadow-lg gap-1 dark:bg-[#1D2426]"
           >
-            <Navlink
+            <component
+              :is="resource.isComingSoon ? 'button' : Navlink"
               v-for="resource in resourceList"
               :key="resource.key"
-              :href="resource.url"
+              v-bind="
+                resource.isComingSoon
+                  ? { type: 'button', class: 'text-left' }
+                  : { href: resource.url }
+              "
               class="group w-full"
+              @click="
+                resource.isComingSoon && (showUnderConstructionModal = true)
+              "
             >
-              <div
+              <span
                 class="flex items-center gap-3.5 w-full rounded-xl px-3 py-3 transition-colors duration-200"
                 :class="
                   route.path === resource.url ||
@@ -498,21 +524,28 @@ const klikProduk = (event, product) => {
                   class="shrink-0 self-start mt-0.5 rounded-full bg-[#1AB24F] px-2 py-[3px] text-[10px] font-[700] tracking-[0.06em] text-white"
                   >{{ $t("nav.newBadge") }}</span
                 >
-              </div>
-            </Navlink>
+                <span
+                  v-else-if="resource.isComingSoon"
+                  class="shrink-0 self-start mt-0.5 rounded-full bg-[#F3F4F6] px-2 py-[3px] text-[10px] font-[700] tracking-[0.06em] text-[#6B7280] dark:bg-white/[0.08] dark:text-[#C9C9C9]"
+                  >{{ $t("nav.soonBadge") }}</span
+                >
+              </span>
+            </component>
           </div>
         </div>
       </div>
     </li>
-    <PartnershipDropdown v-if="PARTNERSHIP_ENABLED" />
-    <li v-else>
-      <Navlink
-        class="text-[12pt] lg:text-[10pt] xl:text-[12pt] text-animate-hover dark:dark-text-animate-hover font-[500]"
-        href="/services"
-      >
-        {{ $t("nav.services") }}
-      </Navlink>
-    </li>
+    <template v-if="!NEW_NAV_ENABLED">
+      <PartnershipDropdown v-if="PARTNERSHIP_ENABLED" />
+      <li v-else>
+        <Navlink
+          class="text-[12pt] lg:text-[10pt] xl:text-[12pt] text-animate-hover dark:dark-text-animate-hover font-[500]"
+          href="/services"
+        >
+          {{ $t("nav.services") }}
+        </Navlink>
+      </li>
+    </template>
   </ul>
 
   <Teleport to="body">
