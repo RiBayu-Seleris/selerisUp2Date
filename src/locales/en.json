@@ -22,7 +22,6 @@
       "team": "Our Team",
       "innovation": "Innovations",
       "blooxia": "About Blooxia",
-      "partnership": "Partnership",
       "careers": "Careers",
       "faq": "FAQ",
       "contact": "Contact Us"
@@ -62,6 +61,10 @@
       "events": {
         "title": "Events",
         "desc": "Webinars, events & workshops"
+      },
+      "faq": {
+        "title": "FAQ",
+        "desc": "Answers to frequently asked questions"
       }
     },
     "partnership": "Partnership",
@@ -73,10 +76,18 @@
       "partnership": {
         "title": "Partner Program",
         "desc": "Become a referral, reseller, or solution partner"
+      },
+      "licensing": {
+        "title": "Licensing & White-Label",
+        "desc": "Technology licensing, white-label & OEM"
+      },
+      "contact": {
+        "title": "Contact Us",
+        "desc": "Talk to the Seleris team"
       }
     },
     "platform_items": {
-      "services": "API Services"
+      "innovation": "Innovations"
     }
   },
   "solutions": {

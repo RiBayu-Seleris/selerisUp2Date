@@ -17,20 +17,23 @@ export const PARTNERSHIP_PAGE_PATH = "/kemitraan";
 
 export const PARTNER_PATHS_SECTION_ID = "jalur-kemitraan";
 
-export const partnershipList = [
-  {
-    key: "services",
-    url: "/services",
-    icon: PartnershipApi,
-    isNew: false,
-  },
-  {
-    key: "partnership",
-    url: PARTNERSHIP_PAGE_PATH,
-    icon: PartnershipHandshake,
-    isNew: true,
-  },
-];
+export const LICENSING_SOLUTION_PATH = "/solution/b2b-partnership";
+
+export const apiServicesItem = {
+  key: "services",
+  url: "/services",
+  icon: PartnershipApi,
+  isNew: false,
+};
+
+export const partnerProgramItem = {
+  key: "partnership",
+  url: PARTNERSHIP_PAGE_PATH,
+  icon: PartnershipHandshake,
+  isNew: true,
+};
+
+export const partnershipList = [apiServicesItem, partnerProgramItem];
 
 export const partnerPaths = [
   { key: "referral", icon: PartnerReferral },
@@ -49,7 +52,7 @@ export const joinSteps = ["register", "onboarding", "partnering"];
 export const otherPartnershipOptions = [
   {
     key: "licensing",
-    url: "/solution/b2b-partnership",
+    url: LICENSING_SOLUTION_PATH,
     icon: PartnershipLicense,
   },
   { key: "api", url: "/services", icon: PartnershipApi },

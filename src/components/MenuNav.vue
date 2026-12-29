@@ -4,17 +4,17 @@ import { useScrollStore } from "@/stores/scroll";
 import { useRoute } from "vue-router";
 import Navlink from "@/components/Navlink.vue";
 import PartnershipDropdown from "@/components/PartnershipDropdown.vue";
-import { PARTNERSHIP_ENABLED } from "@/Data/PartnershipList";
 import { productList } from "@/Data/ProductList";
 import { isLightProductUrl } from "@/Data/ProductLandingPages";
 import { aboutList } from "@/Data/AboutList";
 import {
   NEW_NAV_ENABLED,
+  PARTNERSHIP_MENU_ENABLED,
   PLATFORM_LABEL_KEY,
   platformList,
+  solutionMenuList,
 } from "@/Data/NavMenu";
-import { SolutionLists } from "@/Data/SolutionLists";
-import { resourceList } from "@/Data/ResourceList";
+import { FAQ_PATH, resourceList } from "@/Data/ResourceList";
 import { WORKSHOP_DYNAMIC } from "@/Data/workshops";
 import { loadWorkshopList } from "@/consumeAPI/workshopsApi";
 import ArrowRight from "@/components/icons/ArrowRight.vue";
@@ -34,14 +34,14 @@ const isResourceRoute = computed(
   () =>
     route.path.startsWith("/blog") ||
     (!NEW_NAV_ENABLED && route.path.startsWith("/careers")) ||
+    (NEW_NAV_ENABLED && route.path === FAQ_PATH) ||
     route.path.startsWith("/workshop"),
 );
 const showUnderConstructionModal = ref(false);
 const isScrolled = ref(false);
-const NAV_XL_GAP =
-  PARTNERSHIP_ENABLED && !NEW_NAV_ENABLED
-    ? { scrolled: "xl:gap-[40px]", top: "xl:gap-[50px]" }
-    : { scrolled: "xl:gap-[45px]", top: "xl:gap-[55px]" };
+const NAV_XL_GAP = PARTNERSHIP_MENU_ENABLED
+  ? { scrolled: "xl:gap-[40px]", top: "xl:gap-[50px]" }
+  : { scrolled: "xl:gap-[45px]", top: "xl:gap-[55px]" };
 
 // Di dalam setup() atau <script setup>
 const isHovered = ref(null);
@@ -364,7 +364,7 @@ const klikProduk = (event, product) => {
             </div>
             <div class="grid grid-cols-2 w-auto gap-3">
               <Navlink
-                v-for="(solution, index) in SolutionLists"
+                v-for="(solution, index) in solutionMenuList"
                 :key="index"
                 :href="solution.url"
                 class="flex justify-start items-start group transition-all duration-300"
@@ -535,17 +535,15 @@ const klikProduk = (event, product) => {
         </div>
       </div>
     </li>
-    <template v-if="!NEW_NAV_ENABLED">
-      <PartnershipDropdown v-if="PARTNERSHIP_ENABLED" />
-      <li v-else>
-        <Navlink
-          class="text-[12pt] lg:text-[10pt] xl:text-[12pt] text-animate-hover dark:dark-text-animate-hover font-[500]"
-          href="/services"
-        >
-          {{ $t("nav.services") }}
-        </Navlink>
-      </li>
-    </template>
+    <PartnershipDropdown v-if="PARTNERSHIP_MENU_ENABLED" />
+    <li v-else>
+      <Navlink
+        class="text-[12pt] lg:text-[10pt] xl:text-[12pt] text-animate-hover dark:dark-text-animate-hover font-[500]"
+        href="/services"
+      >
+        {{ $t("nav.services") }}
+      </Navlink>
+    </li>
   </ul>
 
   <Teleport to="body">

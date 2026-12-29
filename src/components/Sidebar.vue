@@ -11,16 +11,14 @@ import { aboutList } from "@/Data/AboutList";
 import { productList } from "@/Data/ProductList";
 import {
   NEW_NAV_ENABLED,
+  PARTNERSHIP_MENU_ENABLED,
   PLATFORM_LABEL_KEY,
+  partnershipMenuList,
   platformList,
+  solutionMenuList,
 } from "@/Data/NavMenu";
-import { SolutionLists } from "@/Data/SolutionLists";
-import { resourceList } from "@/Data/ResourceList";
-import {
-  PARTNERSHIP_ENABLED,
-  isPartnershipItemActive,
-  partnershipList,
-} from "@/Data/PartnershipList";
+import { FAQ_PATH, resourceList } from "@/Data/ResourceList";
+import { isPartnershipItemActive } from "@/Data/PartnershipList";
 import { WORKSHOP_DYNAMIC } from "@/Data/workshops";
 import { loadWorkshopList } from "@/consumeAPI/workshopsApi";
 import { onMounted } from "vue";
@@ -117,18 +115,19 @@ const technologyActive = computed(() =>
   platformList.some((i) => isCurrent(i.url)),
 );
 const solutionActive = computed(() =>
-  SolutionLists.some((i) => isCurrent(i.url)),
+  solutionMenuList.some((i) => isCurrent(i.url)),
 );
 const resourceActive = computed(
   () =>
     route.path.startsWith("/blog") ||
     (!NEW_NAV_ENABLED && route.path.startsWith("/careers")) ||
+    (NEW_NAV_ENABLED && route.path === FAQ_PATH) ||
     route.path.startsWith("/workshop"),
 );
 const isPartnershipCurrent = (item) =>
   isPartnershipItemActive(item, route.path);
 const partnershipActive = computed(() =>
-  partnershipList.some(isPartnershipCurrent),
+  partnershipMenuList.some(isPartnershipCurrent),
 );
 
 watch(
@@ -502,7 +501,7 @@ onUnmounted(() => {
                     class="w-full flex flex-col gap-y-4"
                   >
                     <Navlink
-                      v-for="(solution, index) in SolutionLists"
+                      v-for="(solution, index) in solutionMenuList"
                       :key="index"
                       :href="solution.url"
                       class="flex justify-start items-start group transition-all duration-300 cursor-pointer"
@@ -759,114 +758,110 @@ onUnmounted(() => {
                 </transition>
               </div>
 
-              <template v-if="!NEW_NAV_ENABLED">
-                <div
-                  v-if="PARTNERSHIP_ENABLED"
-                  class="w-full h-auto flex flex-col"
+              <div
+                v-if="PARTNERSHIP_MENU_ENABLED"
+                class="w-full h-auto flex flex-col"
+              >
+                <button
+                  id="buttonPartnershipListMenu"
+                  type="button"
+                  :aria-expanded="isPartnershipOpen ? 'true' : 'false'"
+                  :aria-controls="PARTNERSHIP_LIST_ID"
+                  class="w-full h-auto flex flex-row justify-between items-center pr-1 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1AB24F] dark:focus-visible:outline-[#3DDC84]"
+                  @click.stop="togglePartnership"
                 >
-                  <button
-                    id="buttonPartnershipListMenu"
-                    type="button"
-                    :aria-expanded="isPartnershipOpen ? 'true' : 'false'"
-                    :aria-controls="PARTNERSHIP_LIST_ID"
-                    class="w-full h-auto flex flex-row justify-between items-center pr-1 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1AB24F] dark:focus-visible:outline-[#3DDC84]"
-                    @click.stop="togglePartnership"
-                  >
-                    <span class="w-full h-auto flex items-center gap-2">
-                      <span
-                        class="text-[16px] sm:text-[18px] font-[500]"
-                        :class="labelClass(partnershipActive)"
-                      >
-                        {{ $t("nav.partnership") }}
-                      </span>
-                      <span
-                        class="rounded-full bg-[#1AB24F] px-2 py-[2px] text-[9px] sm:text-[10px] font-[700] tracking-[0.06em] text-white"
-                        >{{ $t("nav.newBadge") }}</span
-                      >
+                  <span class="w-full h-auto flex items-center gap-2">
+                    <span
+                      class="text-[16px] sm:text-[18px] font-[500]"
+                      :class="labelClass(partnershipActive)"
+                    >
+                      {{ $t("nav.partnership") }}
                     </span>
                     <span
-                      class="text-[#374151] dark:text-[#FAFAFA]"
-                      aria-hidden="true"
+                      class="rounded-full bg-[#1AB24F] px-2 py-[2px] text-[9px] sm:text-[10px] font-[700] tracking-[0.06em] text-white"
+                      >{{ $t("nav.newBadge") }}</span
                     >
-                      <svg
-                        class="w-4 sm:w-5 h-auto transition-transform duration-200 transform"
-                        :class="{ 'rotate-90': isPartnershipOpen }"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="3"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M9 5l7 7-7 7"
-                        />
-                      </svg>
-                    </span>
-                  </button>
-                  <transition name="fade">
-                    <div
-                      v-show="isPartnershipOpen"
-                      :id="PARTNERSHIP_LIST_ID"
-                      class="w-full h-auto flex flex-col mt-2 sm:mt-3 gap-1"
+                  </span>
+                  <span
+                    class="text-[#374151] dark:text-[#FAFAFA]"
+                    aria-hidden="true"
+                  >
+                    <svg
+                      class="w-4 sm:w-5 h-auto transition-transform duration-200 transform"
+                      :class="{ 'rotate-90': isPartnershipOpen }"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      viewBox="0 0 24 24"
                     >
-                      <Navlink
-                        v-for="item in partnershipList"
-                        :key="item.key"
-                        :href="item.url"
-                        class="w-full rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1AB24F] dark:focus-visible:outline-[#3DDC84]"
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M9 5l7 7-7 7"
+                      />
+                    </svg>
+                  </span>
+                </button>
+                <transition name="fade">
+                  <div
+                    v-show="isPartnershipOpen"
+                    :id="PARTNERSHIP_LIST_ID"
+                    class="w-full h-auto flex flex-col mt-2 sm:mt-3 gap-1"
+                  >
+                    <Navlink
+                      v-for="item in partnershipMenuList"
+                      :key="item.key"
+                      :href="item.url"
+                      class="w-full rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1AB24F] dark:focus-visible:outline-[#3DDC84]"
+                    >
+                      <span
+                        class="flex items-center gap-3 w-full py-1.5 px-1.5 rounded-lg transition-colors duration-200"
+                        :class="isPartnershipCurrent(item) ? ACTIVE_ROW : ''"
                       >
                         <span
-                          class="flex items-center gap-3 w-full py-1.5 px-1.5 rounded-lg transition-colors duration-200"
-                          :class="isPartnershipCurrent(item) ? ACTIVE_ROW : ''"
+                          class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-lg p-1.5 sm:p-2 flex items-center justify-center"
+                          :class="item.isNew ? ACTIVE_ICON : IDLE_ICON"
                         >
-                          <span
-                            class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-lg p-1.5 sm:p-2 flex items-center justify-center"
-                            :class="item.isNew ? ACTIVE_ICON : IDLE_ICON"
-                          >
-                            <component :is="item.icon" />
-                          </span>
-                          <span class="flex flex-col min-w-0 flex-1">
-                            <span
-                              class="flex items-center gap-2 text-[13px] sm:text-[16px] font-[500]"
-                              :class="
-                                isPartnershipCurrent(item)
-                                  ? ACTIVE_TEXT
-                                  : 'text-[#4B5563] dark:text-[#E5E7EB]'
-                              "
-                            >
-                              {{
-                                $t(`nav.partnership_items.${item.key}.title`)
-                              }}
-                              <span
-                                v-if="item.isNew"
-                                class="rounded-full bg-[#1AB24F] px-1.5 py-[1px] text-[9px] font-[700] tracking-[0.06em] text-white"
-                                >{{ $t("nav.newBadge") }}</span
-                              >
-                            </span>
-                            <span
-                              class="text-[11px] sm:text-[13px] text-[#8E98A8] leading-snug"
-                              >{{
-                                $t(`nav.partnership_items.${item.key}.desc`)
-                              }}</span
-                            >
-                          </span>
+                          <component :is="item.icon" />
                         </span>
-                      </Navlink>
-                    </div>
-                  </transition>
-                </div>
-                <div v-else class="w-full h-auto">
-                  <Navlink href="/services">
-                    <p
-                      class="font-[500] text-[16px] sm:text-[18px]"
-                      :class="labelClass(isCurrent('/services'))"
-                    >
-                      {{ $t("nav.services") }}
-                    </p>
-                  </Navlink>
-                </div>
-              </template>
+                        <span class="flex flex-col min-w-0 flex-1">
+                          <span
+                            class="flex items-center gap-2 text-[13px] sm:text-[16px] font-[500]"
+                            :class="
+                              isPartnershipCurrent(item)
+                                ? ACTIVE_TEXT
+                                : 'text-[#4B5563] dark:text-[#E5E7EB]'
+                            "
+                          >
+                            {{ $t(`nav.partnership_items.${item.key}.title`) }}
+                            <span
+                              v-if="item.isNew"
+                              class="rounded-full bg-[#1AB24F] px-1.5 py-[1px] text-[9px] font-[700] tracking-[0.06em] text-white"
+                              >{{ $t("nav.newBadge") }}</span
+                            >
+                          </span>
+                          <span
+                            class="text-[11px] sm:text-[13px] text-[#8E98A8] leading-snug"
+                            >{{
+                              $t(`nav.partnership_items.${item.key}.desc`)
+                            }}</span
+                          >
+                        </span>
+                      </span>
+                    </Navlink>
+                  </div>
+                </transition>
+              </div>
+              <div v-else class="w-full h-auto">
+                <Navlink href="/services">
+                  <p
+                    class="font-[500] text-[16px] sm:text-[18px]"
+                    :class="labelClass(isCurrent('/services'))"
+                  >
+                    {{ $t("nav.services") }}
+                  </p>
+                </Navlink>
+              </div>
             </nav>
           </div>
         </div>

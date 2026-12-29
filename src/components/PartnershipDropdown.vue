@@ -2,10 +2,8 @@
 import { computed, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import Navlink from "@/components/Navlink.vue";
-import {
-  isPartnershipItemActive,
-  partnershipList,
-} from "@/Data/PartnershipList";
+import { partnershipMenuList } from "@/Data/NavMenu";
+import { isPartnershipItemActive } from "@/Data/PartnershipList";
 
 const MENU_ID = "partnership-menu";
 
@@ -16,7 +14,7 @@ const isOpen = ref(false);
 let triggerPointerType = "";
 
 const isItemActive = (item) => isPartnershipItemActive(item, route.path);
-const isSectionActive = computed(() => partnershipList.some(isItemActive));
+const isSectionActive = computed(() => partnershipMenuList.some(isItemActive));
 
 const openMenu = () => {
   isOpen.value = true;
@@ -131,7 +129,7 @@ onUnmounted(() => {
             class="flex flex-col w-[330px] bg-white p-2 rounded-2xl shadow-lg gap-1 dark:bg-[#1D2426]"
           >
             <Navlink
-              v-for="item in partnershipList"
+              v-for="item in partnershipMenuList"
               :key="item.key"
               :href="item.url"
               class="group w-full rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1AB24F] dark:focus-visible:outline-[#3DDC84]"

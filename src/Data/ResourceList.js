@@ -1,4 +1,5 @@
 import { computed } from "vue";
+import AboutFaq from "@/components/icons/AboutFaq.vue";
 import ResourceBlog from "@/components/icons/ResourceBlog.vue";
 import ResourceCareer from "@/components/icons/ResourceCareer.vue";
 import ResourceCustomerStories from "@/components/icons/ResourceCustomerStories.vue";
@@ -29,6 +30,15 @@ const customerStoriesItem = {
   isComingSoon: true,
 };
 
+export const FAQ_PATH = "/about/frequently-ask-question";
+
+const faqItem = {
+  key: "faq",
+  url: FAQ_PATH,
+  icon: AboutFaq,
+  isNew: false,
+};
+
 export const resourceList = computed(() => {
   const workshops = WORKSHOP_DYNAMIC ? sentrisWorkshops.value || [] : [];
   const workshopItem = {
@@ -38,6 +48,8 @@ export const resourceList = computed(() => {
     icon: ResourceWorkshop,
     isNew: workshops.some((item) => workshopStatus(item) === "open"),
   };
-  if (NEW_NAV_ENABLED) return [blogItem, customerStoriesItem, workshopItem];
+  if (NEW_NAV_ENABLED) {
+    return [blogItem, workshopItem, customerStoriesItem, faqItem];
+  }
   return [blogItem, careerItem, workshopItem];
 });

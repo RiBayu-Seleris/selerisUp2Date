@@ -22,7 +22,6 @@
       "team": "Tim Kami",
       "innovation": "Inovasi",
       "blooxia": "Tentang Blooxia",
-      "partnership": "Kemitraan",
       "careers": "Karier",
       "faq": "FAQ",
       "contact": "Hubungi Kami"
@@ -62,6 +61,10 @@
       "events": {
         "title": "Acara",
         "desc": "Webinar, event, dan workshop"
+      },
+      "faq": {
+        "title": "FAQ",
+        "desc": "Jawaban untuk pertanyaan yang sering diajukan"
       }
     },
     "partnership": "Kerja Sama",
@@ -73,10 +76,18 @@
       "partnership": {
         "title": "Peluang Kemitraan",
         "desc": "Jadi mitra referensi, reseller, atau solusi"
+      },
+      "licensing": {
+        "title": "Lisensi & White-Label",
+        "desc": "Lisensi teknologi, white-label, dan OEM"
+      },
+      "contact": {
+        "title": "Hubungi Kami",
+        "desc": "Bicara langsung dengan tim Seleris"
       }
     },
     "platform_items": {
-      "services": "Layanan API"
+      "innovation": "Inovasi"
     }
   },
   "solutions": {
