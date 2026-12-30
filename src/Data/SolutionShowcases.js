@@ -1,3 +1,14 @@
+const SDK_SAMPLE_LINES = [
+  [{ kind: "comment" }],
+  [{ text: "import Seleris from " }, { text: '"rppg-sdk"', kind: "value" }],
+  [],
+  [{ text: "const scan = Seleris.scan({" }],
+  [{ text: "  camera: " }, { text: '"front"', kind: "value" }, { text: "," }],
+  [{ text: "  seconds: " }, { text: "60", kind: "value" }],
+  [{ text: "})" }],
+  [{ text: "scan.onResult(showReport)" }],
+];
+
 export const SOLUTION_SHOWCASES = {
   "ai-powered": {
     dashboard: {
@@ -36,5 +47,28 @@ export const SOLUTION_SHOWCASES = {
     ],
     globe: { mode: "asean", featureCount: 1 },
     benefitScenes: ["cost", "speed", "risk", "access"],
+  },
+  "b2b-partnership": {
+    dashboard: {
+      scorePercent: 80,
+      rows: [
+        { tone: "normal" },
+        { tone: "normal" },
+        { tone: "normal" },
+        { tone: "attention" },
+        { tone: "normal" },
+      ],
+    },
+    keyFeatures: [
+      { visual: "code", lines: SDK_SAMPLE_LINES },
+      { visual: "brand" },
+      { visual: "hub" },
+      {
+        visual: "panelBars",
+        bars: [{ share: 50, isHighlighted: true }, { share: 50 }],
+      },
+    ],
+    globe: { mode: "regions", featureCount: 1 },
+    benefitScenes: ["tiers", "link", "access", "orbit"],
   },
 };

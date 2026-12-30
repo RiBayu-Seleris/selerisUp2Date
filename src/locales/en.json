@@ -718,6 +718,113 @@
         "title": "Partner With Seleris",
         "subtitle": "Bring advanced health AI into your ecosystem",
         "buttonText": "Contact Us for a Demo"
+      },
+      "showcase": {
+        "heroTitle": {
+          "lead": "B2B Partnership",
+          "main": "& Licensing"
+        },
+        "ask": {
+          "title": "Partner With Seleris",
+          "exchanges": [
+            {
+              "question": "Can we add rPPG to our own app?",
+              "answer": "Yes, integrate the SDK into your mobile app or web platform."
+            },
+            {
+              "question": "Can we use our own brand?",
+              "answer": "Yes, the white-label solution matches your UI/UX, branding, and domain."
+            },
+            {
+              "question": "Which partnership models are available?",
+              "answer": "API integration, white-label, OEM/embedded, and strategic joint ventures."
+            }
+          ]
+        },
+        "overview": {
+          "title": "Health AI that plugs into your own platform",
+          "description": "Seleris rPPG technology is also a component you can integrate into your business. Choose a flexible model, from API integration and white-label solutions to strategic joint ventures.",
+          "statValues": ["30+", "API", "30yr"]
+        },
+        "dashboard": {
+          "app": "Partner Portal",
+          "title": "Integration Overview",
+          "subtitle": "Follow each integration step in one place",
+          "subject": "Partner",
+          "subjectTag": "(sample data)",
+          "details": ["API integration", "White-label"],
+          "steps": ["Integration", "Progress", "Launch"],
+          "columns": ["Component", "Type", "Status"],
+          "rows": [
+            {
+              "label": "rPPG SDK",
+              "value": "SDK",
+              "status": "Ready"
+            },
+            {
+              "label": "Mobile app",
+              "value": "API",
+              "status": "Ready"
+            },
+            {
+              "label": "Web platform",
+              "value": "API",
+              "status": "Ready"
+            },
+            {
+              "label": "Brand and domain",
+              "value": "UI/UX",
+              "status": "In progress"
+            },
+            {
+              "label": "Technical documentation",
+              "value": "Docs",
+              "status": "Ready"
+            }
+          ],
+          "score": {
+            "label": "Integration progress",
+            "value": "80 / 100"
+          },
+          "verdict": {
+            "label": "Partnership model",
+            "value": "White-label"
+          },
+          "actions": ["Continue", "Open documentation"]
+        },
+        "featureVisuals": [
+          {
+            "comment": "// Illustration only"
+          },
+          {
+            "brands": ["Brand A", "Brand B", "Brand C"],
+            "ownBrand": "Your brand"
+          },
+          {
+            "core": "SDK",
+            "satellites": ["Kiosk", "Medical tablet", "IoT device", "Embedded"]
+          },
+          {
+            "title": "Joint venture",
+            "note": "50/50",
+            "bars": [
+              {
+                "label": "Seleris",
+                "value": "50%"
+              },
+              {
+                "label": "Local partner",
+                "value": "50%"
+              }
+            ]
+          }
+        ],
+        "benefitTitles": [
+          "Flexible models",
+          "Full ecosystem",
+          "Wider expansion",
+          "Long experience"
+        ]
       }
     }
   },

@@ -1,10 +1,23 @@
 <script setup>
+import { computed } from "vue";
+import { useI18n } from "vue-i18n";
 import SolutionDashboard from "@/components/Solutions/SolutionDashboard.vue";
 
-defineProps({
+const props = defineProps({
   slug: { type: String, required: true },
   stats: { type: Array, required: true },
   dashboard: { type: Object, required: true },
+});
+
+const { tm, rt } = useI18n();
+
+const statValues = computed(() => {
+  const localizedValues = tm(
+    `solutions.${props.slug}.showcase.overview.statValues`,
+  );
+  return props.stats.map((stat, index) =>
+    Array.isArray(localizedValues) ? rt(localizedValues[index]) : stat.value,
+  );
 });
 </script>
 
@@ -22,9 +35,9 @@ defineProps({
           {{ $t(`solutions.${slug}.showcase.overview.description`) }}
         </p>
         <dl class="overview-stats">
-          <div v-for="(stat, index) in stats" :key="index">
+          <div v-for="(statValue, index) in statValues" :key="index">
             <dt>{{ $t(`solutions.${slug}.overview.stats.${index}.label`) }}</dt>
-            <dd>{{ stat.value }}</dd>
+            <dd>{{ statValue }}</dd>
           </div>
         </dl>
         <router-link to="/book-a-demo" class="overview-link">

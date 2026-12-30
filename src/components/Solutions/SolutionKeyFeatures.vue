@@ -1,6 +1,10 @@
 <script setup>
+import BrandVisual from "@/components/Solutions/FeatureVisuals/BrandVisual.vue";
 import ChecklistVisual from "@/components/Solutions/FeatureVisuals/ChecklistVisual.vue";
+import CodeVisual from "@/components/Solutions/FeatureVisuals/CodeVisual.vue";
 import FlowVisual from "@/components/Solutions/FeatureVisuals/FlowVisual.vue";
+import HubVisual from "@/components/Solutions/FeatureVisuals/HubVisual.vue";
+import PanelBarsVisual from "@/components/Solutions/FeatureVisuals/PanelBarsVisual.vue";
 import ScanVisual from "@/components/Solutions/FeatureVisuals/ScanVisual.vue";
 import ScoreTableVisual from "@/components/Solutions/FeatureVisuals/ScoreTableVisual.vue";
 
@@ -14,6 +18,10 @@ const VISUALS = {
   flow: FlowVisual,
   scoreTable: ScoreTableVisual,
   checklist: ChecklistVisual,
+  code: CodeVisual,
+  brand: BrandVisual,
+  hub: HubVisual,
+  panelBars: PanelBarsVisual,
 };
 </script>
 

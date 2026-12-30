@@ -718,6 +718,113 @@
         "title": "Bermitra dengan Seleris",
         "subtitle": "Hadirkan AI kesehatan canggih ke dalam ekosistem Anda",
         "buttonText": "Hubungi Kami untuk Demo"
+      },
+      "showcase": {
+        "heroTitle": {
+          "lead": "Kemitraan",
+          "main": "& Lisensi B2B"
+        },
+        "ask": {
+          "title": "Bermitra dengan Seleris",
+          "exchanges": [
+            {
+              "question": "Bisakah rPPG dipasang di aplikasi kami?",
+              "answer": "Bisa, integrasikan SDK ke aplikasi mobile atau platform web Anda."
+            },
+            {
+              "question": "Bisakah memakai merek kami sendiri?",
+              "answer": "Bisa, solusi white-label mengikuti UI/UX, branding, dan domain Anda."
+            },
+            {
+              "question": "Model kemitraan apa saja yang tersedia?",
+              "answer": "Integrasi API, white-label, OEM/embedded, dan joint venture strategis."
+            }
+          ]
+        },
+        "overview": {
+          "title": "AI kesehatan yang terpasang di platform Anda sendiri",
+          "description": "Teknologi rPPG Seleris juga tersedia sebagai komponen yang dapat diintegrasikan ke bisnis Anda. Pilih model yang fleksibel, mulai dari integrasi API dan solusi white-label hingga joint venture strategis.",
+          "statValues": ["30+", "API", "30 th"]
+        },
+        "dashboard": {
+          "app": "Portal Mitra",
+          "title": "Ringkasan Integrasi",
+          "subtitle": "Pantau setiap langkah integrasi di satu tempat",
+          "subject": "Mitra",
+          "subjectTag": "(contoh data)",
+          "details": ["Integrasi API", "White-label"],
+          "steps": ["Integrasi", "Progres", "Peluncuran"],
+          "columns": ["Komponen", "Jenis", "Status"],
+          "rows": [
+            {
+              "label": "SDK rPPG",
+              "value": "SDK",
+              "status": "Siap"
+            },
+            {
+              "label": "Aplikasi mobile",
+              "value": "API",
+              "status": "Siap"
+            },
+            {
+              "label": "Platform web",
+              "value": "API",
+              "status": "Siap"
+            },
+            {
+              "label": "Merek dan domain",
+              "value": "UI/UX",
+              "status": "Berjalan"
+            },
+            {
+              "label": "Dokumentasi teknis",
+              "value": "Docs",
+              "status": "Siap"
+            }
+          ],
+          "score": {
+            "label": "Progres integrasi",
+            "value": "80 / 100"
+          },
+          "verdict": {
+            "label": "Model kemitraan",
+            "value": "White-label"
+          },
+          "actions": ["Lanjutkan", "Buka dokumentasi"]
+        },
+        "featureVisuals": [
+          {
+            "comment": "// Hanya ilustrasi"
+          },
+          {
+            "brands": ["Merek A", "Merek B", "Merek C"],
+            "ownBrand": "Merek Anda"
+          },
+          {
+            "core": "SDK",
+            "satellites": ["Kios", "Tablet medis", "Perangkat IoT", "Embedded"]
+          },
+          {
+            "title": "Joint venture",
+            "note": "50/50",
+            "bars": [
+              {
+                "label": "Seleris",
+                "value": "50%"
+              },
+              {
+                "label": "Mitra lokal",
+                "value": "50%"
+              }
+            ]
+          }
+        ],
+        "benefitTitles": [
+          "Model fleksibel",
+          "Ekosistem lengkap",
+          "Ekspansi lebih luas",
+          "Pengalaman panjang"
+        ]
       }
     }
   },
