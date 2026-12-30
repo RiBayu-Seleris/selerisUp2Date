@@ -6,6 +6,7 @@ import {
   PARTNERSHIP_ENABLED,
   PARTNERSHIP_PAGE_PATH,
 } from "@/Data/PartnershipList";
+import { SOLUTION_SHOWCASE_ENABLED } from "@/Data/SolutionLists";
 
 // "ai-powered" -> "Ai Powered"
 const slugToTitle = (slug) =>
@@ -191,7 +192,10 @@ const routes = [
   {
     path: "/solution/:slug",
     name: "SolutionDetail",
-    component: () => import("@/views/Solutions.vue"),
+    component: () =>
+      SOLUTION_SHOWCASE_ENABLED
+        ? import("@/views/SolutionShowcase.vue")
+        : import("@/views/Solutions.vue"),
     // title dinamis: ikut :slug (mis. "ai-powered" -> "Ai Powered")
     meta: { title: (route) => slugToTitle(route.params.slug) || "Solution" },
   },

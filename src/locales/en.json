@@ -153,6 +153,175 @@
         "title": "Smarter Risk. Faster Decision. Sustainable Protection",
         "subtitle": "Smarter Risk. Faster Decision. Sustainable Protection",
         "buttonText": "Book a Demo!"
+      },
+      "showcase": {
+        "heroTitle": {
+          "lead": "AI-Powered",
+          "main": "Insurance Underwriting"
+        },
+        "ask": {
+          "title": "Automate Underwriting",
+          "exchanges": [
+            {
+              "question": "How many parameters can one face scan measure?",
+              "answer": "Up to 60 physiological parameters, including heart rate, HRV, and respiratory rate."
+            },
+            {
+              "question": "How long does a scan take?",
+              "answer": "Just 60 seconds, using a standard smartphone camera."
+            },
+            {
+              "question": "Does the applicant need to visit a clinic?",
+              "answer": "No clinic visits, no additional devices, and no waiting for lab results."
+            }
+          ]
+        },
+        "overview": {
+          "title": "From face scan to underwriting decision in one screen",
+          "description": "Applicants scan their face with a regular smartphone. In 60 seconds, your team sees up to 60 health parameters, a risk score, and a premium recommendation. No additional devices, no clinic visits, and no waiting for lab results."
+        },
+        "dashboard": {
+          "app": "Underwriting",
+          "title": "Application Review",
+          "subtitle": "Check the scan result, risk score, and premium in one place",
+          "subject": "Applicant",
+          "subjectTag": "#1042",
+          "details": ["Age 42", "Term life insurance"],
+          "steps": ["Scan result", "Risk score", "Premium recommendation"],
+          "columns": ["Parameter", "Result", "Status"],
+          "rows": [
+            {
+              "label": "Heart Rate",
+              "value": "72 bpm",
+              "status": "Normal"
+            },
+            {
+              "label": "Respiratory Rate",
+              "value": "16 rpm",
+              "status": "Normal"
+            },
+            {
+              "label": "Blood Pressure",
+              "value": "132/84",
+              "status": "Needs review"
+            },
+            {
+              "label": "Stress Index",
+              "value": "Low",
+              "status": "Normal"
+            },
+            {
+              "label": "Cardiovascular Risk",
+              "value": "Low",
+              "status": "Normal"
+            }
+          ],
+          "score": {
+            "label": "Risk score",
+            "value": "38 / 100"
+          },
+          "verdict": {
+            "label": "Premium recommendation",
+            "value": "Standard premium"
+          },
+          "actions": ["Approve", "Request documents"]
+        },
+        "featureVisuals": [
+          {
+            "title": "Scan result",
+            "duration": "60s",
+            "readings": [
+              {
+                "label": "Heart Rate",
+                "value": "72 bpm"
+              },
+              {
+                "label": "HRV",
+                "value": "48 ms"
+              },
+              {
+                "label": "Respiratory Rate",
+                "value": "16 rpm"
+              },
+              {
+                "label": "Stress Index",
+                "value": "Low"
+              }
+            ]
+          },
+          {
+            "badge": "Digital application",
+            "steps": [
+              {
+                "title": "Application",
+                "caption": "Applicant data filled in online"
+              },
+              {
+                "title": "Screening",
+                "caption": "Face scan with a smartphone"
+              },
+              {
+                "title": "Risk decision",
+                "caption": "Risk score and recommendation"
+              }
+            ]
+          },
+          {
+            "columns": ["Applicant", "Risk score", "Premium recommendation"],
+            "rows": [
+              {
+                "subject": "#1042",
+                "label": "Lower premium"
+              },
+              {
+                "subject": "#1043",
+                "label": "Standard premium"
+              },
+              {
+                "subject": "#1044",
+                "label": "Lower premium"
+              },
+              {
+                "subject": "#1045",
+                "label": "Higher premium"
+              },
+              {
+                "subject": "#1046",
+                "label": "Standard premium"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "label": "OJK regulations",
+                "status": "Aligned"
+              },
+              {
+                "label": "Actuarial best practices",
+                "status": "Aligned"
+              },
+              {
+                "label": "FSAI",
+                "status": "Aligned"
+              },
+              {
+                "label": "IAI",
+                "status": "Aligned"
+              },
+              {
+                "label": "Risk algorithm",
+                "status": "Aligned"
+              }
+            ]
+          }
+        ],
+        "benefitTitles": [
+          "Lower costs",
+          "Faster issuance",
+          "More accurate risk",
+          "Wider access"
+        ]
       }
     },
     "mobile-health": {
@@ -826,7 +995,45 @@
     "moreFeatures": "More Features",
     "businessBenefitsTitle": "Business Benefits",
     "businessBenefitsSubtitle": "Solution For Your Business",
-    "notFound": "Solution not found."
+    "notFound": "Solution not found.",
+    "showcase": {
+      "bookDemo": "Book a Demo",
+      "assistant": "Seleris AI",
+      "sendQuestion": "Send question",
+      "brand": "Seleris",
+      "globePlaces": {
+        "myanmar": "Myanmar",
+        "laos": "Laos",
+        "thailand": "Thailand",
+        "vietnam": "Vietnam",
+        "cambodia": "Cambodia",
+        "philippines": "Philippines",
+        "brunei": "Brunei",
+        "malaysia": "Malaysia",
+        "singapore": "Singapore",
+        "indonesia": "Indonesia",
+        "timorLeste": "Timor-Leste",
+        "sumatra": "Sumatra",
+        "java": "Java",
+        "baliNusaTenggara": "Bali & Nusa Tenggara",
+        "papua": "Papua",
+        "maluku": "Maluku",
+        "sulawesi": "Sulawesi",
+        "kalimantan": "Kalimantan",
+        "southeastAsia": "Southeast Asia",
+        "eastAsia": "East Asia",
+        "southAsia": "South Asia",
+        "middleEast": "Middle East",
+        "heartRate": "Heart Rate",
+        "hrv": "HRV",
+        "respiratoryRate": "Respiratory Rate",
+        "oxygen": "Oxygen",
+        "bloodPressure": "Blood Pressure",
+        "stress": "Stress",
+        "bmi": "BMI",
+        "biologicalAge": "Biological Age"
+      }
+    }
   },
   "roadmap": {
     "auto-claim": {

@@ -153,6 +153,175 @@
         "title": "Risiko Lebih Cerdas. Keputusan Lebih Cepat. Proteksi Berkelanjutan",
         "subtitle": "Risiko Lebih Cerdas. Keputusan Lebih Cepat. Proteksi Berkelanjutan",
         "buttonText": "Jadwalkan Demo!"
+      },
+      "showcase": {
+        "heroTitle": {
+          "lead": "Underwriting Asuransi",
+          "main": "Berbasis AI"
+        },
+        "ask": {
+          "title": "Otomatiskan Underwriting",
+          "exchanges": [
+            {
+              "question": "Berapa parameter yang bisa diukur dari satu pemindaian wajah?",
+              "answer": "Hingga 60 parameter fisiologis, termasuk detak jantung, HRV, dan laju pernapasan."
+            },
+            {
+              "question": "Berapa lama satu kali pemindaian?",
+              "answer": "Hanya 60 detik, dengan kamera smartphone biasa."
+            },
+            {
+              "question": "Apakah calon nasabah perlu datang ke klinik?",
+              "answer": "Tanpa kunjungan klinik, tanpa perangkat tambahan, dan tanpa menunggu hasil laboratorium."
+            }
+          ]
+        },
+        "overview": {
+          "title": "Dari pindai wajah ke keputusan underwriting dalam satu layar",
+          "description": "Calon nasabah memindai wajah dengan smartphone biasa. Dalam 60 detik, tim Anda melihat hingga 60 parameter kesehatan, skor risiko, dan rekomendasi premi. Tanpa perangkat tambahan, tanpa kunjungan klinik, dan tanpa menunggu hasil laboratorium."
+        },
+        "dashboard": {
+          "app": "Underwriting",
+          "title": "Tinjauan Pengajuan",
+          "subtitle": "Cek hasil pindai, skor risiko, dan premi di satu tempat",
+          "subject": "Calon nasabah",
+          "subjectTag": "#1042",
+          "details": ["Usia 42", "Asuransi jiwa berjangka"],
+          "steps": ["Hasil pemindaian", "Skor risiko", "Rekomendasi premi"],
+          "columns": ["Parameter", "Hasil", "Status"],
+          "rows": [
+            {
+              "label": "Detak Jantung",
+              "value": "72 bpm",
+              "status": "Normal"
+            },
+            {
+              "label": "Laju Pernapasan",
+              "value": "16 rpm",
+              "status": "Normal"
+            },
+            {
+              "label": "Tekanan Darah",
+              "value": "132/84",
+              "status": "Perlu ditinjau"
+            },
+            {
+              "label": "Indeks Stres",
+              "value": "Rendah",
+              "status": "Normal"
+            },
+            {
+              "label": "Risiko Kardiovaskular",
+              "value": "Rendah",
+              "status": "Normal"
+            }
+          ],
+          "score": {
+            "label": "Skor risiko",
+            "value": "38 / 100"
+          },
+          "verdict": {
+            "label": "Rekomendasi premi",
+            "value": "Premi standar"
+          },
+          "actions": ["Setujui", "Minta dokumen"]
+        },
+        "featureVisuals": [
+          {
+            "title": "Hasil pemindaian",
+            "duration": "60s",
+            "readings": [
+              {
+                "label": "Detak Jantung",
+                "value": "72 bpm"
+              },
+              {
+                "label": "HRV",
+                "value": "48 ms"
+              },
+              {
+                "label": "Laju Pernapasan",
+                "value": "16 rpm"
+              },
+              {
+                "label": "Indeks Stres",
+                "value": "Rendah"
+              }
+            ]
+          },
+          {
+            "badge": "Pengajuan digital",
+            "steps": [
+              {
+                "title": "Pengajuan",
+                "caption": "Data calon nasabah diisi online"
+              },
+              {
+                "title": "Penyaringan",
+                "caption": "Pindai wajah dengan smartphone"
+              },
+              {
+                "title": "Keputusan risiko",
+                "caption": "Skor risiko dan rekomendasi"
+              }
+            ]
+          },
+          {
+            "columns": ["Calon nasabah", "Skor risiko", "Rekomendasi premi"],
+            "rows": [
+              {
+                "subject": "#1042",
+                "label": "Premi lebih rendah"
+              },
+              {
+                "subject": "#1043",
+                "label": "Premi standar"
+              },
+              {
+                "subject": "#1044",
+                "label": "Premi lebih rendah"
+              },
+              {
+                "subject": "#1045",
+                "label": "Premi lebih tinggi"
+              },
+              {
+                "subject": "#1046",
+                "label": "Premi standar"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "label": "Regulasi OJK",
+                "status": "Sesuai"
+              },
+              {
+                "label": "Praktik terbaik aktuaria",
+                "status": "Sesuai"
+              },
+              {
+                "label": "FSAI",
+                "status": "Sesuai"
+              },
+              {
+                "label": "IAI",
+                "status": "Sesuai"
+              },
+              {
+                "label": "Algoritma risiko",
+                "status": "Sesuai"
+              }
+            ]
+          }
+        ],
+        "benefitTitles": [
+          "Biaya lebih hemat",
+          "Penerbitan lebih cepat",
+          "Risiko lebih akurat",
+          "Akses lebih luas"
+        ]
       }
     },
     "mobile-health": {
@@ -826,7 +995,45 @@
     "moreFeatures": "Fitur Lainnya",
     "businessBenefitsTitle": "Manfaat Bisnis",
     "businessBenefitsSubtitle": "Solusi untuk Bisnis Anda",
-    "notFound": "Solusi tidak ditemukan."
+    "notFound": "Solusi tidak ditemukan.",
+    "showcase": {
+      "bookDemo": "Jadwalkan Demo",
+      "assistant": "Seleris AI",
+      "sendQuestion": "Kirim pertanyaan",
+      "brand": "Seleris",
+      "globePlaces": {
+        "myanmar": "Myanmar",
+        "laos": "Laos",
+        "thailand": "Thailand",
+        "vietnam": "Vietnam",
+        "cambodia": "Kamboja",
+        "philippines": "Filipina",
+        "brunei": "Brunei",
+        "malaysia": "Malaysia",
+        "singapore": "Singapura",
+        "indonesia": "Indonesia",
+        "timorLeste": "Timor-Leste",
+        "sumatra": "Sumatra",
+        "java": "Jawa",
+        "baliNusaTenggara": "Bali & Nusa Tenggara",
+        "papua": "Papua",
+        "maluku": "Maluku",
+        "sulawesi": "Sulawesi",
+        "kalimantan": "Kalimantan",
+        "southeastAsia": "Asia Tenggara",
+        "eastAsia": "Asia Timur",
+        "southAsia": "Asia Selatan",
+        "middleEast": "Timur Tengah",
+        "heartRate": "Detak Jantung",
+        "hrv": "HRV",
+        "respiratoryRate": "Laju Napas",
+        "oxygen": "Oksigen",
+        "bloodPressure": "Tekanan Darah",
+        "stress": "Stres",
+        "bmi": "BMI",
+        "biologicalAge": "Usia Biologis"
+      }
+    }
   },
   "roadmap": {
     "auto-claim": {

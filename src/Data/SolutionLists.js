@@ -5,6 +5,9 @@ import lens from "@/assets/icons/Solutions/lens.vue";
 import dna from "@/assets/icons/Solutions/dna.vue";
 import users from "@/assets/icons/Solutions/users.vue";
 import hands from "@/assets/icons/Solutions/hands.vue";
+import { IS_PREVIEW_HOST } from "@/utils/previewHost";
+
+export const SOLUTION_SHOWCASE_ENABLED = IS_PREVIEW_HOST;
 
 // Semua teks solusi ada di src/locales/en.json & id.json di bawah kunci
 // solutions.<slug>. File ini hanya menyimpan struktur: urutan, ikon, warna,
