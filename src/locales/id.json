@@ -390,6 +390,139 @@
         "title": "Hadirkan Cek Kesehatan AI untuk Semua Orang",
         "subtitle": "Sajikan wawasan kesehatan yang mudah diakses langsung dari smartphone",
         "buttonText": "Hubungi Kami untuk Demo"
+      },
+      "showcase": {
+        "heroTitle": {
+          "lead": "Kesehatan",
+          "main": "Mobile"
+        },
+        "ask": {
+          "title": "Cek Kesehatan Anda",
+          "exchanges": [
+            {
+              "question": "Bagaimana cara mengecek kesehatan saya?",
+              "answer": "Cukup menghadap kamera smartphone selama 60 detik."
+            },
+            {
+              "question": "Apa saja isi laporannya?",
+              "answer": "Tanda vital, skor risiko kardiovaskular, estimasi usia biologis, dan indikator metabolik."
+            },
+            {
+              "question": "Apakah saya perlu sensor tambahan?",
+              "answer": "Tanpa sensor tambahan, tanpa kabel, dan tanpa kunjungan dokter."
+            }
+          ]
+        },
+        "overview": {
+          "title": "Laporan kesehatan lengkap dari ponsel Anda sendiri",
+          "description": "Hadapkan wajah ke kamera smartphone selama 60 detik dan terima laporan kesehatan yang mencakup tanda vital, risiko kardiovaskular, usia biologis, dan indikator metabolik. Tanpa sensor tambahan, tanpa kabel, dan tanpa kunjungan dokter."
+        },
+        "dashboard": {
+          "app": "Kesehatan Mobile",
+          "title": "Laporan Kesehatan Saya",
+          "subtitle": "Lihat tanda vital, skor risiko, dan usia biologis di satu tempat",
+          "subject": "Pemindaian terakhir",
+          "subjectTag": "(contoh data)",
+          "details": ["Usia 42", "Kamera smartphone"],
+          "steps": ["Hasil pemindaian", "Skor risiko", "Usia biologis"],
+          "columns": ["Parameter", "Hasil", "Status"],
+          "rows": [
+            {
+              "label": "Detak Jantung",
+              "value": "72 bpm",
+              "status": "Normal"
+            },
+            {
+              "label": "Laju Pernapasan",
+              "value": "16 rpm",
+              "status": "Normal"
+            },
+            {
+              "label": "HRV",
+              "value": "48 ms",
+              "status": "Normal"
+            },
+            {
+              "label": "Oksigen (estimasi)",
+              "value": "98%",
+              "status": "Normal"
+            },
+            {
+              "label": "Tekanan Darah (estimasi)",
+              "value": "132/84",
+              "status": "Perlu ditinjau"
+            }
+          ],
+          "score": {
+            "label": "Skor risiko kardiovaskular",
+            "value": "22 / 100"
+          },
+          "verdict": {
+            "label": "Usia biologis",
+            "value": "38"
+          },
+          "actions": ["Lihat tren", "Pindai ulang"]
+        },
+        "featureVisuals": [
+          {
+            "title": "Hasil pemindaian",
+            "duration": "60s",
+            "readings": [
+              {
+                "label": "Detak Jantung",
+                "value": "72 bpm"
+              },
+              {
+                "label": "Laju Pernapasan",
+                "value": "16 rpm"
+              },
+              {
+                "label": "HRV",
+                "value": "48 ms"
+              },
+              {
+                "label": "Oksigen (estimasi)",
+                "value": "98%"
+              }
+            ]
+          },
+          {
+            "title": "Skor kesehatan",
+            "note": "Contoh data",
+            "bars": [
+              {
+                "label": "Indeks Kesehatan Metabolik",
+                "value": "82"
+              },
+              {
+                "label": "Skor Risiko Kardiovaskular",
+                "value": "22"
+              },
+              {
+                "label": "Tingkat Stres",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "title": "Usia biologis",
+            "note": "Contoh data",
+            "value": "38",
+            "unit": "tahun",
+            "footLabel": "Usia kronologis",
+            "footValue": "42"
+          },
+          {
+            "value": "22.4",
+            "label": "Estimasi BMI"
+          }
+        ],
+        "benefitTitles": [
+          "Tanpa ke klinik",
+          "Pantau tren Anda",
+          "Deteksi dini",
+          "Paket fleksibel"
+        ]
       }
     },
     "corporate-wellness": {
@@ -458,6 +591,152 @@
         "title": "Bangun Tenaga Kerja yang Lebih Sehat",
         "subtitle": "Bekali tim HR dengan intelijen kesehatan real-time",
         "buttonText": "Hubungi Kami untuk Demo"
+      },
+      "showcase": {
+        "heroTitle": {
+          "lead": "Wellness",
+          "main": "Korporasi"
+        },
+        "ask": {
+          "title": "Wellness Karyawan",
+          "exchanges": [
+            {
+              "question": "Apakah karyawan perlu meninggalkan meja kerja?",
+              "answer": "Tidak, karyawan memindai mandiri langsung dari smartphone masing-masing."
+            },
+            {
+              "question": "Apakah HR bisa melihat hasil per orang?",
+              "answer": "Dasbor menampilkan profil kesehatan yang teragregasi dan anonim."
+            },
+            {
+              "question": "Bagaimana mengetahui siapa yang perlu dibantu?",
+              "answer": "Laporan stratifikasi risiko menunjukkan kelompok berisiko tinggi untuk program yang tepat sasaran."
+            }
+          ]
+        },
+        "overview": {
+          "title": "Kesehatan karyawan sekilas pandang, tanpa menghentikan pekerjaan",
+          "description": "Karyawan memindai diri dari smartphone masing-masing, kapan pun dan di mana pun. Tim HR dan manajemen melihat profil risiko kesehatan yang teragregasi secara real-time, tanpa mengganggu operasional.",
+          "statValues": ["Nol", "Real-time", "ROI"]
+        },
+        "dashboard": {
+          "app": "Wellness Korporasi",
+          "title": "Kesehatan Karyawan",
+          "subtitle": "Hasil pemindaian karyawan yang teragregasi dan anonim",
+          "subject": "Semua tim",
+          "subjectTag": "(contoh data)",
+          "details": ["Anonim", "Pindai mandiri karyawan"],
+          "steps": ["Skrining massal", "Profil risiko", "Program"],
+          "columns": ["Tim", "Terpindai", "Status"],
+          "rows": [
+            {
+              "label": "Operasional",
+              "value": "92%",
+              "status": "Risiko rendah"
+            },
+            {
+              "label": "Keuangan",
+              "value": "88%",
+              "status": "Risiko rendah"
+            },
+            {
+              "label": "Penjualan",
+              "value": "81%",
+              "status": "Risiko tinggi"
+            },
+            {
+              "label": "Teknologi",
+              "value": "90%",
+              "status": "Risiko rendah"
+            },
+            {
+              "label": "SDM",
+              "value": "95%",
+              "status": "Risiko rendah"
+            }
+          ],
+          "score": {
+            "label": "Rata-rata skor risiko",
+            "value": "31 / 100"
+          },
+          "verdict": {
+            "label": "Program yang disarankan",
+            "value": "Manajemen stres"
+          },
+          "actions": ["Mulai program", "Unduh laporan"]
+        },
+        "featureVisuals": [
+          {
+            "title": "Profil kesehatan karyawan",
+            "note": "Contoh data",
+            "bars": [
+              {
+                "label": "Risiko rendah",
+                "value": "68%"
+              },
+              {
+                "label": "Risiko sedang",
+                "value": "24%"
+              },
+              {
+                "label": "Risiko tinggi",
+                "value": "8%"
+              }
+            ]
+          },
+          {
+            "value": "Pindai mandiri",
+            "label": "dari setiap meja kerja"
+          },
+          {
+            "columns": ["Kelompok", "Skor risiko", "Program"],
+            "rows": [
+              {
+                "subject": "Tim A",
+                "label": "Pertahankan"
+              },
+              {
+                "subject": "Tim B",
+                "label": "Pantau"
+              },
+              {
+                "subject": "Tim C",
+                "label": "Intervensi"
+              },
+              {
+                "subject": "Tim D",
+                "label": "Pertahankan"
+              },
+              {
+                "subject": "Tim E",
+                "label": "Pantau"
+              }
+            ]
+          },
+          {
+            "badge": "Manfaat kesehatan",
+            "steps": [
+              {
+                "title": "Data kesehatan",
+                "caption": "Hasil pindai teragregasi"
+              },
+              {
+                "title": "Manfaat asuransi",
+                "caption": "Terhubung ke premi karyawan"
+              },
+              {
+                "title": "Penyesuaian",
+                "caption": "Manfaat disesuaikan dengan data"
+              }
+            ]
+          }
+        ],
+        "benefitTitles": [
+          "Tanpa gangguan",
+          "Risiko real-time",
+          "Program tepat sasaran",
+          "Dampak terukur"
+        ]
       }
     },
     "remote-patient-monitoring": {
@@ -526,6 +805,125 @@
         "title": "Hadirkan Perawatan Pasien Berkelanjutan",
         "subtitle": "Perluas pemantauan kesehatan hingga ke luar dinding rumah sakit",
         "buttonText": "Hubungi Kami untuk Demo"
+      },
+      "showcase": {
+        "heroTitle": {
+          "lead": "Pemantauan Pasien",
+          "main": "Jarak Jauh"
+        },
+        "ask": {
+          "title": "Pantau Pasien dari Jauh",
+          "exchanges": [
+            {
+              "question": "Bisakah memantau pasien tanpa bertemu langsung?",
+              "answer": "Bisa, tanda vital yang dikumpulkan lewat rPPG langsung tersinkronisasi ke dasbor Anda."
+            },
+            {
+              "question": "Bagaimana jika pasien melewati ambang kritis?",
+              "answer": "Klinisi langsung menerima notifikasi."
+            },
+            {
+              "question": "Apakah cocok dengan rekam medis kami?",
+              "answer": "Ya, kompatibel dengan platform EMR dan telehealth yang sudah berjalan."
+            }
+          ]
+        },
+        "overview": {
+          "title": "Kondisi setiap pasien dalam satu dasbor klinisi",
+          "description": "Tenaga medis memantau pasien secara berkelanjutan tanpa pertemuan tatap muka. Tanda vital yang dikumpulkan lewat rPPG langsung tersinkronisasi ke dasbor klinisi melalui integrasi telehealth dan rekam medis (EMR).",
+          "statValues": ["24/7", "Instan", "EMR"]
+        },
+        "dashboard": {
+          "app": "Dasbor Klinisi",
+          "title": "Status Pasien",
+          "subtitle": "Cek tanda vital, skor risiko, dan tindak lanjut di satu tempat",
+          "subject": "Pasien",
+          "subjectTag": "#2087",
+          "details": ["Usia 58", "Pasca rawat inap"],
+          "steps": ["Tanda vital", "Skor risiko", "Tindak lanjut"],
+          "columns": ["Parameter", "Hasil", "Status"],
+          "rows": [
+            {
+              "label": "Detak Jantung",
+              "value": "78 bpm",
+              "status": "Normal"
+            },
+            {
+              "label": "HRV",
+              "value": "42 ms",
+              "status": "Normal"
+            },
+            {
+              "label": "Laju Pernapasan",
+              "value": "17 rpm",
+              "status": "Normal"
+            },
+            {
+              "label": "SpO2",
+              "value": "97%",
+              "status": "Normal"
+            },
+            {
+              "label": "Tekanan Darah",
+              "value": "148/92",
+              "status": "Perlu ditinjau"
+            }
+          ],
+          "score": {
+            "label": "Skor risiko kardiovaskular",
+            "value": "54 / 100"
+          },
+          "verdict": {
+            "label": "Tindak lanjut",
+            "value": "Tinjau hari ini"
+          },
+          "actions": ["Hubungi pasien", "Buka EMR"]
+        },
+        "featureVisuals": [
+          {
+            "title": "Tanda vital langsung",
+            "duration": "24/7",
+            "readings": [
+              {
+                "label": "Detak Jantung",
+                "value": "78 bpm"
+              },
+              {
+                "label": "HRV",
+                "value": "42 ms"
+              },
+              {
+                "label": "Laju Pernapasan",
+                "value": "17 rpm"
+              },
+              {
+                "label": "SpO2",
+                "value": "97%"
+              }
+            ]
+          },
+          {
+            "title": "Tekanan darah melewati ambang",
+            "caption": "Pasien #2087 · klinisi diberi tahu",
+            "status": "Kritis"
+          },
+          {
+            "core": "Seleris",
+            "satellites": ["EMR", "Telehealth", "Tanda vital", "Klinisi"]
+          },
+          {
+            "title": "Pemulihan pasca rawat inap",
+            "note": "Contoh data",
+            "start": "Pulang",
+            "end": "Minggu ke-6"
+          }
+        ],
+        "benefitTitles": [
+          "Perawatan dari mana saja",
+          "Deteksi dini",
+          "Perawatan jangka panjang",
+          "Integrasi yang mulus"
+        ]
       }
     },
     "biological-age": {
@@ -590,6 +988,144 @@
         "title": "Pertajam Wawasan Kesehatan lewat Usia Biologis",
         "subtitle": "Ubah data menjadi strategi longevity yang dapat dijalankan",
         "buttonText": "Hubungi Kami untuk Demo"
+      },
+      "showcase": {
+        "heroTitle": {
+          "lead": "Penilaian",
+          "main": "Usia Biologis"
+        },
+        "ask": {
+          "title": "Kenali Usia Biologis Anda",
+          "exchanges": [
+            {
+              "question": "Bagaimana usia biologis diukur?",
+              "answer": "Hanya dari video wajah, dengan rPPG, computer vision, dan machine learning."
+            },
+            {
+              "question": "Apakah modelnya relevan untuk Indonesia?",
+              "answer": "Ya, model dikalibrasi dengan data epidemiologi Asia Tenggara."
+            },
+            {
+              "question": "Hasilnya bisa dipakai untuk apa?",
+              "answer": "Intervensi kesehatan dan penetapan premi asuransi yang lebih adil."
+            }
+          ]
+        },
+        "overview": {
+          "title": "Lihat usia tubuh yang sebenarnya dari video wajah",
+          "description": "Seleris mengestimasi usia biologis secara non-invasif hanya dari video wajah. Model dikalibrasi dengan data populasi Asia Tenggara, dan hasilnya memandu intervensi kesehatan serta premi asuransi yang lebih adil."
+        },
+        "dashboard": {
+          "app": "Laporan Usia Biologis",
+          "title": "Hasil Usia Biologis",
+          "subtitle": "Bandingkan usia biologis dan usia kronologis di satu tempat",
+          "subject": "Peserta",
+          "subjectTag": "#3051",
+          "details": ["Usia 42", "Video wajah"],
+          "steps": ["Hasil pemindaian", "Usia biologis", "Panduan"],
+          "columns": ["Parameter", "Hasil", "Status"],
+          "rows": [
+            {
+              "label": "Detak Jantung",
+              "value": "68 bpm",
+              "status": "Normal"
+            },
+            {
+              "label": "HRV",
+              "value": "52 ms",
+              "status": "Normal"
+            },
+            {
+              "label": "Tekanan Darah",
+              "value": "118/76",
+              "status": "Normal"
+            },
+            {
+              "label": "Indeks Stres",
+              "value": "Rendah",
+              "status": "Normal"
+            },
+            {
+              "label": "BMI",
+              "value": "26.1",
+              "status": "Perlu ditinjau"
+            }
+          ],
+          "score": {
+            "label": "Usia biologis",
+            "value": "38"
+          },
+          "verdict": {
+            "label": "Dibanding usia sebenarnya",
+            "value": "4 tahun lebih muda"
+          },
+          "actions": ["Lihat panduan", "Pindai ulang"]
+        },
+        "featureVisuals": [
+          {
+            "columns": ["Calon nasabah", "Usia biologis", "Tingkat risiko"],
+            "rows": [
+              {
+                "subject": "#1042",
+                "label": "Lebih rendah"
+              },
+              {
+                "subject": "#1043",
+                "label": "Standar"
+              },
+              {
+                "subject": "#1044",
+                "label": "Lebih rendah"
+              },
+              {
+                "subject": "#1045",
+                "label": "Lebih tinggi"
+              },
+              {
+                "subject": "#1046",
+                "label": "Standar"
+              }
+            ]
+          },
+          {
+            "title": "Usia biologis",
+            "note": "Contoh data",
+            "value": "38",
+            "unit": "tahun",
+            "footLabel": "Selisih dengan usia kronologis",
+            "footValue": "−4 tahun"
+          },
+          {
+            "title": "Usia biologis selama program",
+            "note": "Contoh data",
+            "start": "Mulai",
+            "end": "Bulan ke-12"
+          },
+          {
+            "title": "Rata-rata usia biologis",
+            "note": "Contoh data",
+            "bars": [
+              {
+                "label": "Usia 20–34",
+                "value": "29"
+              },
+              {
+                "label": "Usia 35–49",
+                "value": "44"
+              },
+              {
+                "label": "Usia 50–64",
+                "value": "59"
+              }
+            ]
+          }
+        ],
+        "benefitTitles": [
+          "Risiko lebih akurat",
+          "Panduan personal",
+          "Basis data nasional",
+          "Insentif berbasis data"
+        ]
       }
     },
     "population-health": {
@@ -654,6 +1190,137 @@
         "title": "Perluas Skrining Kesehatan ke Seluruh Negeri",
         "subtitle": "Jangkau jutaan orang dengan skrining sederhana berbasis smartphone",
         "buttonText": "Hubungi Kami untuk Demo"
+      },
+      "showcase": {
+        "heroTitle": {
+          "lead": "Skrining",
+          "main": "Kesehatan Populasi"
+        },
+        "ask": {
+          "title": "Skrining Skala Besar",
+          "exchanges": [
+            {
+              "question": "Apakah perlu membangun klinik baru?",
+              "answer": "Tanpa klinik baru dan tanpa tambahan tenaga kesehatan."
+            },
+            {
+              "question": "Skrining bisa diintegrasikan ke mana saja?",
+              "answer": "Aplikasi kesehatan nasional, portal kesehatan korporasi, atau kios digital."
+            },
+            {
+              "question": "Bisakah menjangkau masyarakat pedesaan?",
+              "answer": "Bisa, melalui kader kesehatan desa dan smartphone sederhana."
+            }
+          ]
+        },
+        "overview": {
+          "title": "Skrining skala nasional dengan ponsel yang sudah dimiliki",
+          "description": "Dengan model screening-as-a-service, skrining kesehatan berjalan di smartphone yang sudah ada. Tanpa membangun klinik baru dan tanpa tambahan tenaga kesehatan. Platform terintegrasi ke aplikasi kesehatan nasional, portal kesehatan korporasi, atau kios digital.",
+          "statValues": ["240 jt", "SaaS", "∞"]
+        },
+        "dashboard": {
+          "app": "Skrining Populasi",
+          "title": "Program Skrining",
+          "subtitle": "Pantau cakupan skrining dan risiko per wilayah",
+          "subject": "Semua wilayah",
+          "subjectTag": "(contoh data)",
+          "details": ["Skrining lewat smartphone", "Deteksi dini hipertensi"],
+          "steps": ["Skrining", "Profil risiko", "Tindak lanjut"],
+          "columns": ["Wilayah", "Terpindai", "Status"],
+          "rows": [
+            {
+              "label": "Wilayah A",
+              "value": "84%",
+              "status": "Risiko rendah"
+            },
+            {
+              "label": "Wilayah B",
+              "value": "76%",
+              "status": "Risiko rendah"
+            },
+            {
+              "label": "Wilayah C",
+              "value": "69%",
+              "status": "Risiko tinggi"
+            },
+            {
+              "label": "Wilayah D",
+              "value": "81%",
+              "status": "Risiko rendah"
+            },
+            {
+              "label": "Wilayah E",
+              "value": "73%",
+              "status": "Risiko rendah"
+            }
+          ],
+          "score": {
+            "label": "Rata-rata skor risiko",
+            "value": "35 / 100"
+          },
+          "verdict": {
+            "label": "Tindak lanjut",
+            "value": "Prioritaskan Wilayah C"
+          },
+          "actions": ["Atur tindak lanjut", "Unduh laporan"]
+        },
+        "featureVisuals": [
+          {
+            "value": "240 juta",
+            "label": "peserta jaminan nasional"
+          },
+          {
+            "badge": "Pengajuan polis",
+            "steps": [
+              {
+                "title": "Pengajuan",
+                "caption": "Pengajuan polis diterima"
+              },
+              {
+                "title": "Pra-skrining",
+                "caption": "Pindai wajah dengan smartphone"
+              },
+              {
+                "title": "Underwriting",
+                "caption": "Pengajuan diproses lebih cepat"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "label": "Penyakit kronis",
+                "status": "Didukung"
+              },
+              {
+                "label": "Program PTM",
+                "status": "Didukung"
+              },
+              {
+                "label": "Deteksi hipertensi",
+                "status": "Didukung"
+              },
+              {
+                "label": "Skrining kardiovaskular",
+                "status": "Didukung"
+              },
+              {
+                "label": "Skrining metabolik",
+                "status": "Didukung"
+              }
+            ]
+          },
+          {
+            "core": "Skrining",
+            "satellites": ["Desa", "Kader desa", "Smartphone", "Hasil"]
+          }
+        ],
+        "benefitTitles": [
+          "Skala nasional",
+          "Deteksi dini",
+          "Jangkauan lebih luas",
+          "Integrasi program"
+        ]
       }
     },
     "b2b-partnership": {

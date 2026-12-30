@@ -1,0 +1,65 @@
+.solution-feature-visual b {
+  font-weight: 500;
+}
+
+.solution-feature-visual svg {
+  display: block;
+}
+
+.solution-feature-visual .check-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--card);
+}
+
+.solution-feature-visual .check-badge svg {
+  width: 11px;
+  height: 11px;
+}
+
+.solution-feature-visual .avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.solution-feature-visual mark {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.solution-feature-visual .tone-low {
+  background: var(--low);
+  color: var(--low-ink);
+}
+
+.solution-feature-visual .tone-medium {
+  background: var(--medium);
+  color: var(--medium-ink);
+}
+
+.solution-feature-visual .tone-high {
+  background: var(--high);
+  color: var(--high-ink);
+}
+
+@media (max-width: 639px) {
+  .solution-feature-visual mark {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}

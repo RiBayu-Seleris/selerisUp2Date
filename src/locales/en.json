@@ -390,6 +390,139 @@
         "title": "Bring AI Health Checks to Everyone",
         "subtitle": "Deliver accessible health insights directly from smartphones",
         "buttonText": "Contact Us for a Demo"
+      },
+      "showcase": {
+        "heroTitle": {
+          "lead": "Mobile",
+          "main": "Health"
+        },
+        "ask": {
+          "title": "Check Your Health",
+          "exchanges": [
+            {
+              "question": "How do I check my health?",
+              "answer": "Just face your smartphone camera for 60 seconds."
+            },
+            {
+              "question": "What does the report cover?",
+              "answer": "Vital signs, cardiovascular risk scores, biological age estimation, and metabolic indicators."
+            },
+            {
+              "question": "Do I need an additional sensor?",
+              "answer": "No additional sensors, no wires, and no doctor visits."
+            }
+          ]
+        },
+        "overview": {
+          "title": "A full health report from your own phone",
+          "description": "Face your smartphone camera for 60 seconds and receive a health report covering vital signs, cardiovascular risk, biological age, and metabolic indicators. No additional sensors, no wires, and no doctor visits."
+        },
+        "dashboard": {
+          "app": "Mobile Health",
+          "title": "My Health Report",
+          "subtitle": "See your vital signs, risk score, and biological age in one place",
+          "subject": "Latest scan",
+          "subjectTag": "(sample data)",
+          "details": ["Age 42", "Smartphone camera"],
+          "steps": ["Scan result", "Risk score", "Biological age"],
+          "columns": ["Parameter", "Result", "Status"],
+          "rows": [
+            {
+              "label": "Heart Rate",
+              "value": "72 bpm",
+              "status": "Normal"
+            },
+            {
+              "label": "Respiratory Rate",
+              "value": "16 rpm",
+              "status": "Normal"
+            },
+            {
+              "label": "HRV",
+              "value": "48 ms",
+              "status": "Normal"
+            },
+            {
+              "label": "Oxygen (estimated)",
+              "value": "98%",
+              "status": "Normal"
+            },
+            {
+              "label": "Blood Pressure (estimated)",
+              "value": "132/84",
+              "status": "Needs review"
+            }
+          ],
+          "score": {
+            "label": "Cardiovascular risk score",
+            "value": "22 / 100"
+          },
+          "verdict": {
+            "label": "Biological age",
+            "value": "38"
+          },
+          "actions": ["View trends", "Scan again"]
+        },
+        "featureVisuals": [
+          {
+            "title": "Scan result",
+            "duration": "60s",
+            "readings": [
+              {
+                "label": "Heart Rate",
+                "value": "72 bpm"
+              },
+              {
+                "label": "Respiratory Rate",
+                "value": "16 rpm"
+              },
+              {
+                "label": "HRV",
+                "value": "48 ms"
+              },
+              {
+                "label": "Oxygen (estimated)",
+                "value": "98%"
+              }
+            ]
+          },
+          {
+            "title": "Health scores",
+            "note": "Sample data",
+            "bars": [
+              {
+                "label": "Metabolic Health Index",
+                "value": "82"
+              },
+              {
+                "label": "Cardiovascular Risk Score",
+                "value": "22"
+              },
+              {
+                "label": "Stress Level",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "title": "Biological age",
+            "note": "Sample data",
+            "value": "38",
+            "unit": "years old",
+            "footLabel": "Chronological age",
+            "footValue": "42"
+          },
+          {
+            "value": "22.4",
+            "label": "Estimated BMI"
+          }
+        ],
+        "benefitTitles": [
+          "No clinic visits",
+          "Track your trends",
+          "Early detection",
+          "Flexible packages"
+        ]
       }
     },
     "corporate-wellness": {
@@ -458,6 +591,152 @@
         "title": "Build a Healthier Workforce",
         "subtitle": "Empower HR teams with real-time health intelligence",
         "buttonText": "Contact Us for a Demo"
+      },
+      "showcase": {
+        "heroTitle": {
+          "lead": "Corporate",
+          "main": "Wellness"
+        },
+        "ask": {
+          "title": "Workforce Wellness",
+          "exchanges": [
+            {
+              "question": "Do employees need to leave their desks?",
+              "answer": "No, employees conduct self-scans directly from their smartphones."
+            },
+            {
+              "question": "Can HR see individual results?",
+              "answer": "The dashboard shows aggregated and anonymized health profiles."
+            },
+            {
+              "question": "How do we know who needs support?",
+              "answer": "Risk stratification reports identify high-risk groups for targeted programs."
+            }
+          ]
+        },
+        "overview": {
+          "title": "Workforce health at a glance, without stopping work",
+          "description": "Employees scan themselves from their own smartphones, anytime and anywhere. HR teams and management see aggregated health risk profiles in real time, without operational disruption.",
+          "statValues": ["Zero", "Real-time", "ROI"]
+        },
+        "dashboard": {
+          "app": "Corporate Wellness",
+          "title": "Workforce Health",
+          "subtitle": "Aggregated and anonymized results from employee scans",
+          "subject": "All teams",
+          "subjectTag": "(sample data)",
+          "details": ["Anonymized", "Employee self-scan"],
+          "steps": ["Mass screening", "Risk profile", "Program"],
+          "columns": ["Team", "Screened", "Status"],
+          "rows": [
+            {
+              "label": "Operations",
+              "value": "92%",
+              "status": "Low risk"
+            },
+            {
+              "label": "Finance",
+              "value": "88%",
+              "status": "Low risk"
+            },
+            {
+              "label": "Sales",
+              "value": "81%",
+              "status": "High risk"
+            },
+            {
+              "label": "Technology",
+              "value": "90%",
+              "status": "Low risk"
+            },
+            {
+              "label": "Human Resources",
+              "value": "95%",
+              "status": "Low risk"
+            }
+          ],
+          "score": {
+            "label": "Average risk score",
+            "value": "31 / 100"
+          },
+          "verdict": {
+            "label": "Suggested program",
+            "value": "Stress management"
+          },
+          "actions": ["Start program", "Download report"]
+        },
+        "featureVisuals": [
+          {
+            "title": "Employee health profile",
+            "note": "Sample data",
+            "bars": [
+              {
+                "label": "Low risk",
+                "value": "68%"
+              },
+              {
+                "label": "Moderate risk",
+                "value": "24%"
+              },
+              {
+                "label": "High risk",
+                "value": "8%"
+              }
+            ]
+          },
+          {
+            "value": "Self-scan",
+            "label": "from every workstation"
+          },
+          {
+            "columns": ["Group", "Risk score", "Program"],
+            "rows": [
+              {
+                "subject": "Group A",
+                "label": "Maintain"
+              },
+              {
+                "subject": "Group B",
+                "label": "Monitor"
+              },
+              {
+                "subject": "Group C",
+                "label": "Intervene"
+              },
+              {
+                "subject": "Group D",
+                "label": "Maintain"
+              },
+              {
+                "subject": "Group E",
+                "label": "Monitor"
+              }
+            ]
+          },
+          {
+            "badge": "Health benefits",
+            "steps": [
+              {
+                "title": "Health data",
+                "caption": "Aggregated scan results"
+              },
+              {
+                "title": "Insurance benefits",
+                "caption": "Linked to employee premiums"
+              },
+              {
+                "title": "Adjustment",
+                "caption": "Benefits adjusted to the data"
+              }
+            ]
+          }
+        ],
+        "benefitTitles": [
+          "No disruption",
+          "Risks in real time",
+          "Targeted programs",
+          "Measurable impact"
+        ]
       }
     },
     "remote-patient-monitoring": {
@@ -526,6 +805,125 @@
         "title": "Deliver Continuous Patient Care",
         "subtitle": "Extend healthcare monitoring beyond hospital walls",
         "buttonText": "Contact Us for a Demo"
+      },
+      "showcase": {
+        "heroTitle": {
+          "lead": "Remote",
+          "main": "Patient Monitoring"
+        },
+        "ask": {
+          "title": "Monitor Patients Remotely",
+          "exchanges": [
+            {
+              "question": "Can I monitor patients without meeting them?",
+              "answer": "Yes, vital signs collected via rPPG sync directly to your dashboard."
+            },
+            {
+              "question": "What if a patient reaches a critical threshold?",
+              "answer": "Clinicians receive an instant notification."
+            },
+            {
+              "question": "Does it work with our medical records?",
+              "answer": "Yes, it is compatible with existing EMR and telehealth platforms."
+            }
+          ]
+        },
+        "overview": {
+          "title": "Every patient’s condition on one clinician dashboard",
+          "description": "Medical professionals monitor patients continuously without face-to-face visits. Vital signs collected via rPPG sync directly to the clinician’s dashboard through telehealth and medical record (EMR) integration.",
+          "statValues": ["24/7", "Instant", "EMR"]
+        },
+        "dashboard": {
+          "app": "Clinician Dashboard",
+          "title": "Patient Status",
+          "subtitle": "Check vital signs, risk score, and next steps in one place",
+          "subject": "Patient",
+          "subjectTag": "#2087",
+          "details": ["Age 58", "Post-discharge"],
+          "steps": ["Vital signs", "Risk score", "Follow-up"],
+          "columns": ["Parameter", "Result", "Status"],
+          "rows": [
+            {
+              "label": "Heart Rate",
+              "value": "78 bpm",
+              "status": "Normal"
+            },
+            {
+              "label": "HRV",
+              "value": "42 ms",
+              "status": "Normal"
+            },
+            {
+              "label": "Respiratory Rate",
+              "value": "17 rpm",
+              "status": "Normal"
+            },
+            {
+              "label": "SpO2",
+              "value": "97%",
+              "status": "Normal"
+            },
+            {
+              "label": "Blood Pressure",
+              "value": "148/92",
+              "status": "Needs review"
+            }
+          ],
+          "score": {
+            "label": "Cardiovascular risk score",
+            "value": "54 / 100"
+          },
+          "verdict": {
+            "label": "Follow-up",
+            "value": "Review today"
+          },
+          "actions": ["Contact patient", "Open EMR"]
+        },
+        "featureVisuals": [
+          {
+            "title": "Live vital signs",
+            "duration": "24/7",
+            "readings": [
+              {
+                "label": "Heart Rate",
+                "value": "78 bpm"
+              },
+              {
+                "label": "HRV",
+                "value": "42 ms"
+              },
+              {
+                "label": "Respiratory Rate",
+                "value": "17 rpm"
+              },
+              {
+                "label": "SpO2",
+                "value": "97%"
+              }
+            ]
+          },
+          {
+            "title": "Blood pressure above threshold",
+            "caption": "Patient #2087 · clinician notified",
+            "status": "Critical"
+          },
+          {
+            "core": "Seleris",
+            "satellites": ["EMR", "Telehealth", "Vital signs", "Clinician"]
+          },
+          {
+            "title": "Recovery after discharge",
+            "note": "Sample data",
+            "start": "Discharge",
+            "end": "Week 6"
+          }
+        ],
+        "benefitTitles": [
+          "Care from anywhere",
+          "Early detection",
+          "Long-term care",
+          "Seamless integration"
+        ]
       }
     },
     "biological-age": {
@@ -590,6 +988,144 @@
         "title": "Improve Health Insights with Biological Age",
         "subtitle": "Turn data into actionable longevity strategies",
         "buttonText": "Contact Us for a Demo"
+      },
+      "showcase": {
+        "heroTitle": {
+          "lead": "Biological Age",
+          "main": "Assessment"
+        },
+        "ask": {
+          "title": "Know Your Biological Age",
+          "exchanges": [
+            {
+              "question": "How is biological age measured?",
+              "answer": "From facial video alone, using rPPG, computer vision, and machine learning."
+            },
+            {
+              "question": "Is the model relevant for Indonesia?",
+              "answer": "Yes, it is calibrated using Southeast Asian epidemiological data."
+            },
+            {
+              "question": "What can the result be used for?",
+              "answer": "Health interventions and fairer insurance premium determination."
+            }
+          ]
+        },
+        "overview": {
+          "title": "See how old the body really is, from a face video",
+          "description": "Seleris estimates biological age non-invasively from facial video alone. The model is calibrated with Southeast Asian population data, and the result guides health interventions and fairer insurance premiums."
+        },
+        "dashboard": {
+          "app": "Biological Age Report",
+          "title": "Biological Age Result",
+          "subtitle": "Compare biological and chronological age in one place",
+          "subject": "Participant",
+          "subjectTag": "#3051",
+          "details": ["Age 42", "Face video"],
+          "steps": ["Scan result", "Biological age", "Guidance"],
+          "columns": ["Parameter", "Result", "Status"],
+          "rows": [
+            {
+              "label": "Heart Rate",
+              "value": "68 bpm",
+              "status": "Normal"
+            },
+            {
+              "label": "HRV",
+              "value": "52 ms",
+              "status": "Normal"
+            },
+            {
+              "label": "Blood Pressure",
+              "value": "118/76",
+              "status": "Normal"
+            },
+            {
+              "label": "Stress Index",
+              "value": "Low",
+              "status": "Normal"
+            },
+            {
+              "label": "BMI",
+              "value": "26.1",
+              "status": "Needs review"
+            }
+          ],
+          "score": {
+            "label": "Biological age",
+            "value": "38"
+          },
+          "verdict": {
+            "label": "Compared with actual age",
+            "value": "4 years younger"
+          },
+          "actions": ["View guidance", "Scan again"]
+        },
+        "featureVisuals": [
+          {
+            "columns": ["Applicant", "Biological age", "Risk level"],
+            "rows": [
+              {
+                "subject": "#1042",
+                "label": "Lower"
+              },
+              {
+                "subject": "#1043",
+                "label": "Standard"
+              },
+              {
+                "subject": "#1044",
+                "label": "Lower"
+              },
+              {
+                "subject": "#1045",
+                "label": "Higher"
+              },
+              {
+                "subject": "#1046",
+                "label": "Standard"
+              }
+            ]
+          },
+          {
+            "title": "Biological age",
+            "note": "Sample data",
+            "value": "38",
+            "unit": "years old",
+            "footLabel": "Gap to chronological age",
+            "footValue": "−4 years"
+          },
+          {
+            "title": "Biological age during the program",
+            "note": "Sample data",
+            "start": "Start",
+            "end": "Month 12"
+          },
+          {
+            "title": "Average biological age",
+            "note": "Sample data",
+            "bars": [
+              {
+                "label": "Ages 20–34",
+                "value": "29"
+              },
+              {
+                "label": "Ages 35–49",
+                "value": "44"
+              },
+              {
+                "label": "Ages 50–64",
+                "value": "59"
+              }
+            ]
+          }
+        ],
+        "benefitTitles": [
+          "More accurate risk",
+          "Personal guidance",
+          "National database",
+          "Data-driven incentives"
+        ]
       }
     },
     "population-health": {
@@ -654,6 +1190,137 @@
         "title": "Scale Health Screening Nationwide",
         "subtitle": "Reach millions with simple smartphone-based screening",
         "buttonText": "Contact Us for a Demo"
+      },
+      "showcase": {
+        "heroTitle": {
+          "lead": "Population",
+          "main": "Health Screening"
+        },
+        "ask": {
+          "title": "Screen at Scale",
+          "exchanges": [
+            {
+              "question": "Do we need to build new clinics?",
+              "answer": "No new clinics and no additional healthcare staff required."
+            },
+            {
+              "question": "Where can the screening be integrated?",
+              "answer": "National health apps, corporate health portals, or digital kiosks."
+            },
+            {
+              "question": "Can it reach rural communities?",
+              "answer": "Yes, via village health workers and basic smartphones."
+            }
+          ]
+        },
+        "overview": {
+          "title": "National-scale screening with phones people already own",
+          "description": "With a screening-as-a-service model, health screening runs on existing smartphones. No new clinics to build and no additional healthcare staff. It integrates into national health apps, corporate health portals, or digital kiosks.",
+          "statValues": ["240M", "SaaS", "∞"]
+        },
+        "dashboard": {
+          "app": "Population Screening",
+          "title": "Screening Program",
+          "subtitle": "Follow screening coverage and risk by area",
+          "subject": "All areas",
+          "subjectTag": "(sample data)",
+          "details": ["Smartphone screening", "Hypertension early detection"],
+          "steps": ["Screening", "Risk profile", "Follow-up"],
+          "columns": ["Area", "Screened", "Status"],
+          "rows": [
+            {
+              "label": "Area A",
+              "value": "84%",
+              "status": "Low risk"
+            },
+            {
+              "label": "Area B",
+              "value": "76%",
+              "status": "Low risk"
+            },
+            {
+              "label": "Area C",
+              "value": "69%",
+              "status": "High risk"
+            },
+            {
+              "label": "Area D",
+              "value": "81%",
+              "status": "Low risk"
+            },
+            {
+              "label": "Area E",
+              "value": "73%",
+              "status": "Low risk"
+            }
+          ],
+          "score": {
+            "label": "Average risk score",
+            "value": "35 / 100"
+          },
+          "verdict": {
+            "label": "Follow-up",
+            "value": "Prioritize Area C"
+          },
+          "actions": ["Plan follow-up", "Download report"]
+        },
+        "featureVisuals": [
+          {
+            "value": "240 million",
+            "label": "national insurance participants"
+          },
+          {
+            "badge": "Policy application",
+            "steps": [
+              {
+                "title": "Application",
+                "caption": "Policy application received"
+              },
+              {
+                "title": "Pre-screening",
+                "caption": "Face scan with a smartphone"
+              },
+              {
+                "title": "Underwriting",
+                "caption": "Application processed faster"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "label": "Chronic diseases",
+                "status": "Supported"
+              },
+              {
+                "label": "NCD program",
+                "status": "Supported"
+              },
+              {
+                "label": "Hypertension detection",
+                "status": "Supported"
+              },
+              {
+                "label": "Cardiovascular screening",
+                "status": "Supported"
+              },
+              {
+                "label": "Metabolic screening",
+                "status": "Supported"
+              }
+            ]
+          },
+          {
+            "core": "Screening",
+            "satellites": ["Village", "Health worker", "Smartphone", "Results"]
+          }
+        ],
+        "benefitTitles": [
+          "National scale",
+          "Early detection",
+          "Wider reach",
+          "Program integration"
+        ]
       }
     },
     "b2b-partnership": {

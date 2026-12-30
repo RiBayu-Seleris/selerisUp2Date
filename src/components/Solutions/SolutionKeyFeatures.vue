@@ -1,28 +1,10 @@
 <script setup>
-import BrandVisual from "@/components/Solutions/FeatureVisuals/BrandVisual.vue";
-import ChecklistVisual from "@/components/Solutions/FeatureVisuals/ChecklistVisual.vue";
-import CodeVisual from "@/components/Solutions/FeatureVisuals/CodeVisual.vue";
-import FlowVisual from "@/components/Solutions/FeatureVisuals/FlowVisual.vue";
-import HubVisual from "@/components/Solutions/FeatureVisuals/HubVisual.vue";
-import PanelBarsVisual from "@/components/Solutions/FeatureVisuals/PanelBarsVisual.vue";
-import ScanVisual from "@/components/Solutions/FeatureVisuals/ScanVisual.vue";
-import ScoreTableVisual from "@/components/Solutions/FeatureVisuals/ScoreTableVisual.vue";
+import { FEATURE_VISUALS } from "@/components/Solutions/FeatureVisuals/featureVisuals";
 
 defineProps({
   slug: { type: String, required: true },
   features: { type: Array, required: true },
 });
-
-const VISUALS = {
-  scan: ScanVisual,
-  flow: FlowVisual,
-  scoreTable: ScoreTableVisual,
-  checklist: ChecklistVisual,
-  code: CodeVisual,
-  brand: BrandVisual,
-  hub: HubVisual,
-  panelBars: PanelBarsVisual,
-};
 </script>
 
 <template>
@@ -44,7 +26,7 @@ const VISUALS = {
           {{ $t(`solutions.${slug}.keyFeatures.${index}.description`) }}
         </p>
         <component
-          :is="VISUALS[feature.visual]"
+          :is="FEATURE_VISUALS[feature.visual]"
           :text-key="`solutions.${slug}.showcase.featureVisuals.${index}`"
           :feature="feature"
         />
@@ -164,70 +146,4 @@ const VISUALS = {
 }
 </style>
 
-<style>
-.solution-feature-visual b {
-  font-weight: 500;
-}
-
-.solution-feature-visual svg {
-  display: block;
-}
-
-.solution-feature-visual .check-badge {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--green);
-  color: var(--card);
-}
-
-.solution-feature-visual .check-badge svg {
-  width: 11px;
-  height: 11px;
-}
-
-.solution-feature-visual .avatar {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-style: normal;
-  font-weight: 500;
-}
-
-.solution-feature-visual mark {
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.solution-feature-visual .tone-low {
-  background: var(--low);
-  color: var(--low-ink);
-}
-
-.solution-feature-visual .tone-medium {
-  background: var(--medium);
-  color: var(--medium-ink);
-}
-
-.solution-feature-visual .tone-high {
-  background: var(--high);
-  color: var(--high-ink);
-}
-
-@media (max-width: 639px) {
-  .solution-feature-visual mark {
-    padding: 4px 8px;
-    font-size: 11px;
-  }
-}
-</style>
+<style src="./FeatureVisuals/sharedVisual.css"></style>

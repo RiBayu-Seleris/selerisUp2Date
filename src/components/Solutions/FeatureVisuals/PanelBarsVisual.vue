@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from "vue";
+import FeaturePanel from "@/components/Solutions/FeatureVisuals/FeaturePanel.vue";
 import { useLocalizedList } from "@/utils/i18nList";
 
 const props = defineProps({
@@ -16,11 +17,7 @@ const bars = useLocalizedList(
 
 <template>
   <div class="solution-feature-visual" aria-hidden="true">
-    <div class="bars-panel">
-      <p class="bars-head">
-        <b>{{ $t(`${textKey}.title`) }}</b>
-        <span>{{ $t(`${textKey}.note`) }}</span>
-      </p>
+    <FeaturePanel :title="$t(`${textKey}.title`)" :note="$t(`${textKey}.note`)">
       <div
         v-for="(bar, index) in bars"
         :key="index"
@@ -34,37 +31,11 @@ const bars = useLocalizedList(
         </p>
         <u><em :style="{ width: `${bar.share}%` }" /></u>
       </div>
-    </div>
+    </FeaturePanel>
   </div>
 </template>
 
 <style scoped>
-.bars-panel {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(88%, 440px);
-  padding: 18px 20px;
-  transform: translate(-50%, -50%);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--window);
-}
-
-.bars-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.bars-head span {
-  flex: none;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
 .bar-row {
   margin-top: 16px;
 }
@@ -111,13 +82,6 @@ const bars = useLocalizedList(
   100% {
     transform: scaleX(1);
     opacity: 0;
-  }
-}
-
-@media (max-width: 639px) {
-  .bars-panel {
-    width: 92%;
-    padding: 14px;
   }
 }
 </style>
