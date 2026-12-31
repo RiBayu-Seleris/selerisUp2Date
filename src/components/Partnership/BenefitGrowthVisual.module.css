@@ -1,0 +1,43 @@
+.growth-bar {
+  transform: scaleY(0.35);
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.growth-line {
+  stroke-dasharray: 100 120;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 1.3s cubic-bezier(0.4, 0, 0.2, 1) 0.45s;
+}
+
+.growth-area,
+.growth-node {
+  opacity: 0;
+  transition: opacity 0.6s ease 1.2s;
+}
+
+:global(.aos-animate) .growth-bar {
+  transform: none;
+}
+
+:global(.aos-animate) .growth-line {
+  stroke-dashoffset: 0;
+}
+
+:global(.aos-animate) .growth-area,
+:global(.aos-animate) .growth-node {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .growth-bar,
+  .growth-line,
+  .growth-area,
+  .growth-node {
+    transform: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition: none;
+  }
+}

@@ -1,0 +1,31 @@
+.lapis-abu {
+  filter: grayscale(1);
+}
+.pipa {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+.isi {
+  transform-box: fill-box;
+  transform: scaleY(0);
+}
+
+.jalan .pipa,
+.jalan .isi {
+  animation-duration: 20s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jalan .pipa,
+  .jalan .isi {
+    animation: none;
+  }
+  .pipa {
+    stroke-dashoffset: 0;
+  }
+  .isi {
+    transform: none;
+  }
+}

@@ -1,0 +1,307 @@
+.orbit-stage {
+  --ks: calc(var(--k) * var(--kn, 1));
+}
+
+.orbit-stage:not(.is-ready) .orbit-item {
+  visibility: hidden;
+}
+
+.orbit-item {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.orbit-dot {
+  left: 0;
+  top: 0;
+  width: calc(10px * var(--ks));
+  height: calc(10px * var(--ks));
+  border-radius: 9999px;
+  background: var(--c);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 calc(4px * var(--ks)) color-mix(in srgb, var(--c) 22%, transparent);
+  opacity: calc(1 - var(--fog, 0) * 0.6);
+}
+
+.orbit-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--c);
+  opacity: 0;
+}
+
+.orbit-item.is-active .orbit-dot::after {
+  animation: orbit-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.orbit-pole {
+  left: -0.75px;
+  bottom: 0;
+  width: 1.5px;
+  height: calc(38px * var(--ks));
+  transform-origin: 50% 100%;
+  transform: scaleY(var(--ps, 0.7));
+  background: linear-gradient(to top, var(--c), color-mix(in srgb, var(--c) 10%, transparent));
+  opacity: calc(0.65 * (1 - var(--fog, 0)));
+}
+
+.orbit-float {
+  left: 0;
+  bottom: 0;
+  transform-origin: 50% 100%;
+  transform: translate(-50%, calc(var(--py, 0px) * -1)) scale(var(--cs, 1));
+  opacity: var(--co, 1);
+  visibility: var(--vis, visible);
+}
+
+.orbit-card img {
+  filter: grayscale(var(--gs, 0));
+}
+
+.orbit-card {
+  width: calc(196px * var(--ks));
+  height: calc(84px * var(--ks));
+  border-radius: calc(20px * var(--ks));
+  border: 1px solid #e3ecef;
+  box-shadow: 0 12px 30px -16px rgba(25, 82, 121, 0.35);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.orbit-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: #ffffff;
+  opacity: var(--fog, 0);
+  pointer-events: none;
+}
+
+.orbit-card.is-active {
+  border-color: var(--c);
+  box-shadow:
+    0 18px 40px -18px color-mix(in srgb, var(--c) 70%, transparent),
+    0 0 0 calc(4px * var(--ks)) color-mix(in srgb, var(--c) 14%, transparent);
+}
+
+@media (hover: hover) {
+  .orbit-card:hover {
+    --gs: 0;
+    border-color: color-mix(in srgb, var(--c) 60%, #e3ecef);
+  }
+}
+
+:global(.dark) .orbit-card {
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.75);
+}
+
+:global(.dark) .orbit-card::after {
+  background: #17181a;
+}
+
+:global(.dark) .orbit-card.is-active {
+  border-color: var(--c);
+  box-shadow:
+    0 18px 40px -18px color-mix(in srgb, var(--c) 55%, transparent),
+    0 0 0 calc(4px * var(--ks)) color-mix(in srgb, var(--c) 18%, transparent);
+}
+
+.orbit-hub-glow {
+  inset: -38%;
+  background: radial-gradient(circle, rgba(42, 184, 87, 0.2) 0%, rgba(53, 126, 175, 0.1) 38%, transparent 68%);
+  animation: orbit-breathe 6s ease-in-out infinite;
+}
+
+.orbit-hub-ring {
+  inset: 9%;
+  border: 1px dashed rgba(42, 184, 87, 0.38);
+  animation: orbit-spin 40s linear infinite;
+}
+
+:global(.dark) .orbit-hub-ring {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.po-floor-in {
+  stop-color: #2ab857;
+  stop-opacity: 0.08;
+}
+
+.po-floor-out {
+  stop-color: #2ab857;
+  stop-opacity: 0;
+}
+
+:global(.dark) .po-floor-in {
+  stop-opacity: 0.12;
+}
+
+.po-track-back {
+  stop-color: #357eaf;
+  stop-opacity: 0.22;
+}
+
+.po-track-front {
+  stop-color: #2ab857;
+  stop-opacity: 0.85;
+}
+
+:global(.dark) .po-track-back {
+  stop-color: #ffffff;
+  stop-opacity: 0.1;
+}
+
+:global(.dark) .po-track-front {
+  stop-opacity: 0.75;
+}
+
+.po-ring-inner {
+  stroke: #195279;
+  stroke-opacity: 0.1;
+}
+
+:global(.dark) .po-ring-inner {
+  stroke: #ffffff;
+  stroke-opacity: 0.08;
+}
+
+.po-ring-outer {
+  stroke: #2ab857;
+  stroke-opacity: 0.45;
+}
+
+:global(.dark) .po-ring-outer {
+  stroke: #ffffff;
+  stroke-opacity: 0.22;
+}
+
+.orbit-caption {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.3s ease,
+    visibility 0s linear 0.18s;
+}
+
+.orbit-caption.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.4s ease 0.1s,
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s,
+    visibility 0s;
+}
+
+.orbit-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines, 3);
+  overflow: hidden;
+}
+
+.orbit-link {
+  box-shadow: 0 10px 22px -14px rgba(25, 82, 121, 0.75);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.orbit-link svg {
+  transition: transform 0.3s ease;
+}
+
+:global(.dark) .orbit-link {
+  box-shadow: 0 4px 18.8px 0 rgba(0, 255, 59, 0.25);
+}
+
+@media (hover: hover) {
+  .orbit-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -12px color-mix(in srgb, var(--c) 80%, transparent);
+  }
+
+  :global(.dark) .orbit-link:hover {
+    box-shadow: 0 14px 28px -12px color-mix(in srgb, var(--c) 70%, transparent);
+  }
+
+  .orbit-link:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.orbit-pip span {
+  width: 8px;
+  background: #d5dee3;
+  transition:
+    width 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.orbit-pip.is-active span {
+  width: 22px;
+  background: var(--c);
+}
+
+:global(.dark) .orbit-pip span {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+:global(.dark) .orbit-pip.is-active span {
+  background: var(--c);
+}
+
+@keyframes orbit-breathe {
+  0%,
+  100% {
+    transform: scale(0.94);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  80%,
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-hub-glow,
+  .orbit-hub-ring,
+  .orbit-item.is-active .orbit-dot::after {
+    animation: none;
+  }
+
+  .orbit-caption,
+  .orbit-caption.is-active,
+  .orbit-link,
+  .orbit-link svg {
+    transition: none;
+  }
+}

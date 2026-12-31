@@ -1,0 +1,59 @@
+.connection-line,
+.connection-glow {
+  stroke-dasharray: 100 120;
+  stroke-dashoffset: 100;
+  transition:
+    stroke-dashoffset 0.75s cubic-bezier(0.4, 0, 0.2, 1) var(--reveal-delay),
+    stroke-width 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.connection-glow {
+  opacity: 0.45;
+}
+
+.connection-node {
+  opacity: 0;
+  transition: opacity 0.4s ease var(--reveal-delay);
+}
+
+.connection-node-end {
+  transition-delay: calc(var(--reveal-delay) + 600ms);
+}
+
+.connection-flow {
+  opacity: 0;
+  transition: opacity 0.6s ease var(--reveal-delay);
+}
+
+:global(.partnership-ecosystem.aos-animate) .connection-line,
+:global(.partnership-ecosystem.aos-animate) .connection-glow {
+  stroke-dashoffset: 0;
+}
+
+:global(.partnership-ecosystem.aos-animate) .connection-node,
+:global(.partnership-ecosystem.aos-animate) .connection-flow {
+  opacity: 1;
+}
+
+.connection.is-active .connection-line {
+  stroke-width: 2.8;
+}
+
+.connection.is-active .connection-glow {
+  opacity: 0.9;
+  stroke-width: 8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .connection-line,
+  .connection-glow {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .connection-node {
+    opacity: 1;
+    transition: none;
+  }
+}

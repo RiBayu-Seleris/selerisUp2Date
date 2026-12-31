@@ -1,0 +1,33 @@
+.zona-sorot {
+  z-index: 10;
+  pointer-events: none;
+}
+
+.zona {
+  position: relative;
+  width: 100%;
+  clip-path: var(--siluet);
+  pointer-events: auto;
+}
+
+.pelat,
+.zona {
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pelat.nyala,
+.zona.nyala {
+  transform: translateX(-8%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pelat,
+  .zona {
+    transition: none;
+  }
+
+  .pelat.nyala,
+  .zona.nyala {
+    transform: none;
+  }
+}

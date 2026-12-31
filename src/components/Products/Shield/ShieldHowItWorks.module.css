@@ -1,0 +1,242 @@
+.hw-step {
+  background: #fff;
+  border-color: #e3e8ef;
+  color: #434750;
+  box-shadow: 0 1px 2px rgba(11, 44, 93, 0.04);
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease,
+    transform 0.45s ease;
+}
+
+.hw-step.is-revealed {
+  color: #0b2c5d;
+  border-color: #cfe3fb;
+}
+
+.hw-step.is-active {
+  background: #0071e7;
+  border-color: #0071e7;
+  color: #fff;
+  box-shadow: 0 12px 26px -14px rgba(0, 113, 231, 0.75);
+}
+
+@media (hover: hover) {
+  .hw-step:not(.is-active):hover {
+    border-color: #9cc8f6;
+    transform: translateX(3px);
+  }
+}
+
+.hw-step:focus-visible {
+  outline: 2px solid #47b7fd;
+  outline-offset: 3px;
+}
+
+.hw-wire {
+  fill: none;
+  stroke: #c3c9d2;
+  stroke-width: 1.4;
+  stroke-dasharray: 6 6;
+  transition: stroke 0.5s ease;
+}
+
+.hw-wire.is-on {
+  stroke: #9cc8f6;
+}
+
+.hw-wire.is-flow {
+  stroke: #4a9bf0;
+  stroke-width: 1.8;
+  animation: hw-flow 1.2s linear infinite;
+}
+
+.hw-node {
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #c9d7e8;
+  transform: translateY(-50%);
+  transition:
+    background-color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.hw-node.is-on {
+  background: #4a9bf0;
+  box-shadow: 0 0 0 6px rgba(74, 155, 240, 0.18);
+}
+
+.hw-stage {
+  border: 1px solid #cfe6ff;
+  background: radial-gradient(circle at 50% 50%, #eef7ff 0%, rgba(238, 247, 255, 0) 60%), #fff;
+  box-shadow:
+    0 0 0 6px rgba(207, 230, 255, 0.25),
+    0 30px 60px -36px rgba(0, 113, 231, 0.45);
+}
+
+.hw-ring {
+  fill: none;
+  stroke: #9cc8f6;
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+  transform-origin: 50px 48px;
+  animation: hw-spin 40s linear infinite;
+}
+
+.hw-ring--inner {
+  stroke: #cfe6ff;
+  animation-direction: reverse;
+  animation-duration: 28s;
+}
+
+.hw-line {
+  stroke: #7fbaf5;
+  stroke-width: 1.2;
+  stroke-dasharray: 1;
+  transition:
+    stroke 0.4s ease,
+    stroke-width 0.4s ease;
+}
+
+.is-complete .hw-line {
+  stroke-dasharray: 0.04 0.05;
+  animation: hw-dash 2.4s linear infinite;
+}
+
+.is-complete .hw-line.is-focus {
+  stroke: #0071e7;
+  stroke-width: 1.8;
+}
+
+.hw-illus:global(.is-tl) {
+  left: 6%;
+  top: 4%;
+}
+
+.hw-illus:global(.is-tr) {
+  right: 6%;
+  top: 4%;
+}
+
+.hw-illus:global(.is-br) {
+  right: 6%;
+  bottom: 4%;
+}
+
+.hw-illus:global(.is-bl) {
+  left: 6%;
+  bottom: 4%;
+}
+
+.hw-illus {
+  z-index: 1;
+}
+
+.hw-illus__inner {
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1),
+    opacity 0.6s ease,
+    filter 0.6s ease;
+}
+
+.is-complete .hw-illus__inner.is-focus {
+  transform: scale(1.07) translateY(-4px);
+  filter: drop-shadow(0 14px 22px rgba(0, 113, 231, 0.28));
+}
+
+.hw-illus__inner.is-dim {
+  opacity: 0.62;
+  filter: saturate(0.75);
+}
+
+.hw-logo {
+  z-index: 2;
+}
+
+.hw-logo__disc {
+  box-shadow:
+    0 0 0 6px rgba(207, 230, 255, 0.55),
+    0 10px 30px -6px rgba(0, 113, 231, 0.45);
+}
+
+.is-complete .hw-logo__disc {
+  animation: hw-pulse 3.2s ease-in-out infinite;
+}
+
+.hw-seg {
+  background: #e3e8ef;
+  transition: background-color 0.5s ease;
+}
+
+.hw-seg.is-on {
+  background: #9cc8f6;
+}
+
+.hw-seg.is-current {
+  background: #0071e7;
+}
+
+.hw-caption-enter-active,
+.hw-caption-leave-active {
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.hw-caption-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.hw-caption-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+@keyframes hw-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes hw-dash {
+  to {
+    stroke-dashoffset: -0.18;
+  }
+}
+
+@keyframes hw-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hw-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 6px rgba(207, 230, 255, 0.55),
+      0 10px 30px -6px rgba(0, 113, 231, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 0 0 12px rgba(207, 230, 255, 0.35),
+      0 10px 40px -4px rgba(0, 113, 231, 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hw-ring,
+  .hw-wire.is-flow,
+  .is-complete .hw-line,
+  .is-complete .hw-logo__disc {
+    animation: none;
+  }
+}

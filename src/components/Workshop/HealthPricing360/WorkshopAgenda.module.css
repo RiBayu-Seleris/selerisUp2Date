@@ -1,0 +1,39 @@
+.ag-overview {
+  background: linear-gradient(155deg, #0a1b36 0%, #071427 60%, #040c1a 100%);
+}
+
+.ag-stack > .ag-panel {
+  grid-area: 1 / 1;
+}
+.ag-panel {
+  opacity: 0;
+  transform: translateY(10px);
+  visibility: hidden;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0s linear 0.18s;
+}
+.ag-panel.is-active {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition:
+    opacity 0.35s ease 0.1s,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s,
+    visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ag-panel {
+    transform: none;
+    transition:
+      opacity 0.15s ease,
+      visibility 0s linear 0.15s;
+  }
+  .ag-panel.is-active {
+    transition:
+      opacity 0.15s ease,
+      visibility 0s;
+  }
+}

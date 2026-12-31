@@ -1,0 +1,39 @@
+.assure-cta {
+  box-shadow: 0 12px 26px -12px rgba(14, 75, 199, 0.65);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.assure-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -12px rgba(14, 75, 199, 0.8);
+}
+
+.assure-cta-ghost {
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.assure-cta-ghost:hover {
+  border-color: rgba(14, 75, 199, 0.6);
+  background-color: #f3f7ff;
+}
+
+.assure-cta:focus-visible,
+.assure-cta-ghost:focus-visible {
+  outline: 2px solid #0e4bc7;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assure-cta,
+  .assure-cta-ghost {
+    transition: none;
+  }
+
+  .assure-cta:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,137 @@
+.rv-name {
+  opacity: 0;
+  color: #b4b8bf;
+  transition:
+    transform 0.8s cubic-bezier(0.22, 0.7, 0.1, 1),
+    opacity 0.6s ease,
+    color 0.6s ease;
+}
+
+.rv-name:not(.is-active):not(.is-near) {
+  pointer-events: none;
+}
+
+.rv-name.is-near {
+  opacity: 1;
+}
+
+.rv-name.is-active {
+  opacity: 1;
+}
+
+.rv-name.is-active .rv-name__title {
+  color: #0b2c5d;
+}
+
+.rv-name__title {
+  color: #a8adb5;
+  transition: color 0.6s ease;
+}
+
+.rv-dot {
+  background: #e2e4e8;
+  transition:
+    background-color 0.6s ease,
+    box-shadow 0.6s ease;
+}
+
+.rv-name.is-active .rv-dot {
+  background: #0071e7;
+  box-shadow: 0 0 0 5px rgba(0, 113, 231, 0.12);
+}
+
+.rv-stage {
+  cursor: grab;
+}
+
+.rv-stage:active {
+  cursor: grabbing;
+}
+
+.rv-arrow {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid #d7dde6;
+  color: #0b2c5d;
+  background: #fff;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.rv-arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (hover: hover) {
+  .rv-arrow:hover {
+    background: #0b2c5d;
+    border-color: #0b2c5d;
+    color: #fff;
+  }
+}
+
+.rv-seg {
+  background: #e3e8ef;
+}
+
+.rv-seg__fill {
+  background: #0071e7;
+  transform-origin: left center;
+  animation-name: rv-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.rv-seg__fill.is-paused {
+  animation-play-state: paused;
+}
+
+.rv-next-enter-active,
+.rv-next-leave-active,
+.rv-prev-enter-active,
+.rv-prev-leave-active {
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 0.7, 0.1, 1),
+    filter 0.45s ease;
+}
+
+.rv-next-enter-from,
+.rv-prev-leave-to {
+  opacity: 0;
+  transform: translateX(28px);
+  filter: blur(4px);
+}
+
+.rv-next-leave-to,
+.rv-prev-enter-from {
+  opacity: 0;
+  transform: translateX(-28px);
+  filter: blur(4px);
+}
+
+@keyframes rv-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-name,
+  .rv-next-enter-active,
+  .rv-next-leave-active,
+  .rv-prev-enter-active,
+  .rv-prev-leave-active {
+    transition: none;
+  }
+}

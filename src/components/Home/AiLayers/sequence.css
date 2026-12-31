@@ -1,0 +1,145 @@
+.wire {
+  position: absolute;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.wire svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.w-base {
+  fill: none;
+  stroke: var(--fl-wire);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.3s;
+}
+.w-pulse {
+  fill: none;
+  stroke: var(--fl-pulse);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 6 100;
+  stroke-dashoffset: 6;
+  opacity: 0;
+}
+.fl:global(.st-sig) .fa .w-base,
+.fl:global(.st-ai) .rh .w-base,
+.fl:global(.st-pred) .ho .w-base,
+.fl:global(.st-res) .or .w-base {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: var(--wd, 0s);
+}
+.fl:global(.st-pred) .rh .w-base,
+.fl:global(.st-pred) .ho .w-base {
+  stroke: var(--fl-wire-on);
+}
+.fl:global(.st-ai) .fa .w-pulse,
+.fl:global(.st-ai) .rh .w-pulse,
+.fl:global(.st-pred) .ho .w-pulse,
+.fl:global(.st-res) .or .w-pulse {
+  opacity: 1;
+  animation: fl-pulse 2.1s linear infinite;
+  animation-delay: var(--pd, 0s);
+}
+@keyframes fl-pulse {
+  0% {
+    stroke-dashoffset: 6;
+    opacity: 0;
+  }
+  10%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+.fl:global(.st-res) .p-photo {
+  opacity: 0.35;
+  transition: opacity 0.9s;
+}
+.fl:global(.st-out) .pane,
+.fl:global(.st-out) .wire {
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+.fl:global(.fl-reset) *,
+.fl:global(.fl-reset) *::before,
+.fl:global(.fl-reset) *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+.fl-cap {
+  position: absolute;
+  z-index: 4;
+  left: clamp(12px, 4.6cqw, 28px);
+  bottom: clamp(10px, 4.2cqw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.3cqw, 9px);
+  font-size: clamp(11px, 2.3cqw, 14px);
+  font-weight: 500;
+  color: var(--fl-muted);
+}
+.fl-swap {
+  display: grid;
+}
+.fl-swap span {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: baseline;
+  gap: clamp(6px, 1.4cqw, 9px);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.fl-swap span:global(.on) {
+  opacity: 1;
+}
+.fl-swap b {
+  font-weight: 600;
+  color: var(--fl-acc-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fl-bars {
+  display: flex;
+  gap: clamp(4px, 0.9cqw, 6px);
+}
+.fl-bars i {
+  position: relative;
+  display: block;
+  width: clamp(22px, 6cqw, 36px);
+  height: 3px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--fl-track);
+}
+.fl-bars i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--fl-acc);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--f, 0));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wv .mv,
+  .w-pulse,
+  .hn,
+  .ai-t i {
+    animation: none !important;
+  }
+}

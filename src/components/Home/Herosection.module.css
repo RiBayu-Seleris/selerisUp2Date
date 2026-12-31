@@ -1,0 +1,21 @@
+.hero-screen {
+  --hero-tail: 96px;
+  min-height: calc(max(640px, var(--hero-need, 0px)) + var(--hero-tail));
+  min-height: calc(max(100svh, 640px, var(--hero-need, 0px)) + var(--hero-tail));
+}
+
+.hero-tail {
+  height: var(--hero-tail);
+}
+
+@media (min-width: 768px) {
+  .hero-screen {
+    --hero-tail: 128px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-screen {
+    --hero-tail: 160px;
+  }
+}

@@ -1,0 +1,73 @@
+.face-mesh {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 214px;
+  height: 252px;
+  margin-left: -107px;
+  fill: none;
+  stroke: var(--faint);
+  stroke-width: 1.4;
+}
+
+.face-mesh circle {
+  fill: var(--green);
+  stroke: none;
+}
+
+.face-beam {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 236px;
+  height: 60px;
+  margin-left: -118px;
+  border-bottom: 2px solid var(--green);
+  background: linear-gradient(transparent, rgba(26, 178, 79, 0.2));
+  animation: face-beam 5s ease-in-out infinite;
+}
+
+@keyframes face-beam {
+  0%,
+  100% {
+    transform: translateY(-20px);
+  }
+
+  50% {
+    transform: translateY(176px);
+  }
+}
+
+.face-tag {
+  position: absolute;
+  right: 7%;
+  bottom: 26px;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--window);
+}
+
+.face-tag b {
+  display: block;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.face-tag span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 639px) {
+  .face-mesh,
+  .face-beam {
+    left: 40%;
+  }
+
+  .face-tag {
+    right: 4%;
+    bottom: 16px;
+    padding: 10px 12px;
+  }
+}

@@ -1,0 +1,15 @@
+.solutions :global(.swiper-pagination) {
+  position: relative;
+  margin-top: 16px;
+  bottom: auto;
+}
+
+.solutions :global(.swiper-pagination-bullet) {
+  background-color: #2a6993;
+  opacity: 0.4;
+  margin: 0 4px !important;
+}
+
+.solutions :global(.swiper-pagination-bullet-active) {
+  opacity: 1;
+}

@@ -1,0 +1,11 @@
+.turun-enter-active,
+.turun-leave-active {
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+.turun-enter-from,
+.turun-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}

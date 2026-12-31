@@ -1,0 +1,149 @@
+.fl {
+  --fl-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --fl-ink: #10283a;
+  --fl-muted: #56707e;
+  --fl-line: rgba(25, 82, 121, 0.24);
+  --fl-wire: rgba(25, 82, 121, 0.3);
+  --fl-wire-on: rgba(25, 82, 121, 0.42);
+  --fl-pulse: #2ab857;
+  --fl-acc: #2ab857;
+  --fl-acc-ink: #1f9a48;
+  --fl-node: #ffffff;
+  --fl-node-line: rgba(25, 82, 121, 0.55);
+  --fl-glow: rgba(42, 184, 87, 0.45);
+  --fl-shadow: 0 26px 60px -24px rgba(16, 40, 58, 0.42), 0 0 0 1px rgba(16, 40, 58, 0.08);
+  --fl-tone: #2ab857;
+  --fl-tone-ink: #062814;
+  --fl-tone-glow: rgba(42, 184, 87, 0.45);
+  --fl-tone-bg: rgba(42, 184, 87, 0.16);
+  --fl-tone-bg2: rgba(42, 184, 87, 0.03);
+  --fl-track: rgba(25, 82, 121, 0.16);
+  --fl-r: #d64545;
+  --fl-g: #1f9a48;
+  --fl-b: #1485cb;
+  --fl-ppg: #2ab857;
+  --fl-halo-a: rgba(42, 184, 87, 0.07);
+  --fl-halo-b: rgba(20, 133, 203, 0.04);
+  --fl-halo-c: rgba(255, 255, 255, 0);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+:global(.dark) .fl {
+  --fl-ink: #f4f8fa;
+  --fl-muted: #93a4ae;
+  --fl-line: rgba(255, 255, 255, 0.2);
+  --fl-wire: rgba(255, 255, 255, 0.28);
+  --fl-wire-on: rgba(200, 236, 220, 0.5);
+  --fl-pulse: #8df5bf;
+  --fl-acc-ink: #5be08a;
+  --fl-node: #17181a;
+  --fl-node-line: rgba(255, 255, 255, 0.7);
+  --fl-glow: rgba(42, 184, 87, 0.75);
+  --fl-shadow: 0 30px 80px -22px rgba(42, 184, 87, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  --fl-tone-glow: rgba(42, 184, 87, 0.75);
+  --fl-tone-bg: rgba(42, 184, 87, 0.38);
+  --fl-tone-bg2: rgba(42, 184, 87, 0.06);
+  --fl-track: rgba(255, 255, 255, 0.14);
+  --fl-r: #ff7a7a;
+  --fl-g: #5be08a;
+  --fl-b: #6cb8f0;
+  --fl-ppg: #8df5bf;
+  --fl-halo-a: rgba(42, 184, 87, 0.12);
+  --fl-halo-b: rgba(20, 133, 203, 0.05);
+  --fl-halo-c: rgba(23, 24, 26, 0);
+}
+.fl:global(.tone-fair) {
+  --fl-tone: #f0a030;
+  --fl-tone-ink: #2b1a00;
+  --fl-tone-glow: rgba(240, 160, 48, 0.45);
+  --fl-tone-bg: rgba(240, 160, 48, 0.16);
+  --fl-tone-bg2: rgba(240, 160, 48, 0.03);
+}
+.fl:global(.tone-poor) {
+  --fl-tone: #d93a41;
+  --fl-tone-ink: #ffffff;
+  --fl-tone-glow: rgba(217, 58, 65, 0.42);
+  --fl-tone-bg: rgba(217, 58, 65, 0.14);
+  --fl-tone-bg2: rgba(217, 58, 65, 0.03);
+}
+:global(.dark) .fl:global(.tone-fair) {
+  --fl-tone-glow: rgba(240, 160, 48, 0.7);
+  --fl-tone-bg: rgba(240, 160, 48, 0.34);
+  --fl-tone-bg2: rgba(240, 160, 48, 0.06);
+}
+:global(.dark) .fl:global(.tone-poor) {
+  --fl-tone-glow: rgba(217, 58, 65, 0.7);
+  --fl-tone-bg: rgba(217, 58, 65, 0.34);
+  --fl-tone-bg2: rgba(217, 58, 65, 0.06);
+}
+.fl-view {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+.fl-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(closest-side at 50% 50%, var(--fl-halo-a), var(--fl-halo-b) 60%, var(--fl-halo-c) 100%);
+}
+.fl-stack {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.pane {
+  position: absolute;
+  transform: translateZ(calc(var(--g, 8px) * var(--zi, 0)));
+  transition: opacity 0.6s;
+}
+.pane-o::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--fl-line);
+  border-radius: 18px;
+  -webkit-mask-image: linear-gradient(90deg, #000 26%, transparent 58%);
+  mask-image: linear-gradient(90deg, #000 26%, transparent 58%);
+}
+:global(.fl-narrow) .pane-o::before {
+  display: none;
+}
+.p-photo {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--fl-shadow);
+}
+.p-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.p-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 7, 12, 0), rgba(5, 7, 12, 0.22));
+}
+.pane svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

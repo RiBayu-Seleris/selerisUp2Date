@@ -1,0 +1,35 @@
+.cta-button,
+.cta-arrow {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-button {
+  transition-property: transform, background-color;
+}
+
+@media (hover: hover) {
+  .cta-button:hover {
+    transform: translateY(-2px);
+    background-color: #f0fbf4;
+  }
+
+  .cta-button:hover .cta-arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+.cta-button:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-button,
+  .cta-arrow {
+    transition: none;
+  }
+
+  .cta-button:hover,
+  .cta-button:hover .cta-arrow {
+    transform: none;
+  }
+}

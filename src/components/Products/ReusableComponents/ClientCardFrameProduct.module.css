@@ -1,0 +1,17 @@
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+.animation-row {
+  animation: marquee-left 30s linear infinite;
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

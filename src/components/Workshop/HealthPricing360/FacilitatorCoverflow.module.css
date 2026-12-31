@@ -1,0 +1,18 @@
+.cf-stage {
+  perspective: 1600px;
+  touch-action: pan-y;
+}
+
+.cf-item {
+  transform-origin: center center;
+  transition:
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.45s ease;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-item {
+    transition: opacity 0.2s ease;
+  }
+}

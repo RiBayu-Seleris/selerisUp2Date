@@ -1,0 +1,36 @@
+.cm-pill.is-animated {
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cm-group-move {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cm-group-enter-active {
+  transition:
+    opacity 0.35s ease 0.08s,
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
+}
+.cm-group-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.cm-group-leave-active {
+  position: absolute;
+  left: 0;
+  right: 0;
+  transition: opacity 0.15s ease;
+}
+.cm-group-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-pill.is-animated,
+  .cm-group-move,
+  .cm-group-enter-active,
+  .cm-group-leave-active {
+    transition: none;
+  }
+}

@@ -1,0 +1,52 @@
+.isi-teknologi {
+  display: grid;
+
+  row-gap: 2.5rem;
+  column-gap: 1.25rem;
+  grid-template-areas:
+    'judul'
+    'grafik'
+    'butir';
+}
+
+.area-judul {
+  grid-area: judul;
+}
+
+.area-grafik {
+  grid-area: grafik;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.area-butir {
+  grid-area: butir;
+}
+
+.grafik-tumpuk {
+  width: 100%;
+  max-width: 400px;
+}
+
+@media (min-width: 1024px) {
+  .isi-teknologi {
+    grid-template-columns: 1fr 1fr;
+
+    grid-template-areas:
+      'judul judul'
+      'butir grafik';
+    grid-template-rows: auto 1fr;
+    column-gap: 1.5rem;
+  }
+  .grafik-tumpuk {
+    width: 100%;
+    max-width: none;
+    height: auto;
+  }
+  .area-butir {
+    height: auto;
+    min-height: 480px;
+  }
+}

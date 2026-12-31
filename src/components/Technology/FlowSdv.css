@@ -1,0 +1,209 @@
+@keyframes sdv-garis-1 {
+  0%,
+  17.22% {
+    stroke-dashoffset: 100;
+  }
+  23.92%,
+  67.22% {
+    stroke-dashoffset: 0;
+  }
+  73.92%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes sdv-garis-2 {
+  0%,
+  17.22% {
+    stroke-dashoffset: 100;
+  }
+  23.72%,
+  67.22% {
+    stroke-dashoffset: 0;
+  }
+  73.72%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes sdv-ruas-1 {
+  0%,
+  17.22% {
+    stroke-dashoffset: 100;
+  }
+  29.19%,
+  67.22% {
+    stroke-dashoffset: 0;
+  }
+  79.19%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes sdv-ruas-2 {
+  0%,
+  17.22% {
+    stroke-dashoffset: 100;
+  }
+  21.13%,
+  67.22% {
+    stroke-dashoffset: 0;
+  }
+  71.13%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes sdv-ruas-3 {
+  0%,
+  21.13% {
+    stroke-dashoffset: 100;
+  }
+  32.55%,
+  71.13% {
+    stroke-dashoffset: 0;
+  }
+  82.55%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes sdv-ruas-4 {
+  0%,
+  0.00% {
+    stroke-dashoffset: 100;
+  }
+  4.41%,
+  50.00% {
+    stroke-dashoffset: 0;
+  }
+  54.41%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes sdv-ruas-5 {
+  0%,
+  21.13% {
+    stroke-dashoffset: 100;
+  }
+  28.94%,
+  71.13% {
+    stroke-dashoffset: 0;
+  }
+  78.94%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes sdv-ruas-6 {
+  0%,
+  21.13% {
+    stroke-dashoffset: 100;
+  }
+  28.90%,
+  71.13% {
+    stroke-dashoffset: 0;
+  }
+  78.90%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes sdv-ruas-7 {
+  0%,
+  17.22% {
+    stroke-dashoffset: 100;
+  }
+  28.17%,
+  67.22% {
+    stroke-dashoffset: 0;
+  }
+  78.17%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes sdv-ruang-1 {
+  0%,
+  29.19% {
+    transform: translateX(0) scaleX(0);
+  }
+  42.00%,
+  79.19% {
+    transform: translateX(0) scaleX(1);
+  }
+  92.00%,
+  100% {
+    transform: translateX(-237.79px) scaleX(1);
+  }
+}
+
+@keyframes sdv-ruang-2 {
+  0%,
+  28.94% {
+    transform: translateX(0) scaleX(0);
+  }
+  41.75%,
+  78.94% {
+    transform: translateX(0) scaleX(1);
+  }
+  91.75%,
+  100% {
+    transform: translateX(-237.79px) scaleX(1);
+  }
+}
+
+@keyframes sdv-ruang-3 {
+  0%,
+  4.41% {
+    transform: translateY(0) scaleY(0);
+  }
+  17.22%,
+  54.41% {
+    transform: translateY(0) scaleY(1);
+  }
+  67.22%,
+  100% {
+    transform: translateY(237.79px) scaleY(1);
+  }
+}
+
+@keyframes sdv-ruang-4 {
+  0%,
+  28.90% {
+    transform: translateX(0) scaleX(0);
+  }
+  41.72%,
+  78.90% {
+    transform: translateX(0) scaleX(1);
+  }
+  91.72%,
+  100% {
+    transform: translateX(237.79px) scaleX(1);
+  }
+}
+
+@keyframes sdv-ruang-5 {
+  0%,
+  28.17% {
+    transform: translateX(0) scaleX(0);
+  }
+  40.98%,
+  78.17% {
+    transform: translateX(0) scaleX(1);
+  }
+  90.98%,
+  100% {
+    transform: translateX(237.79px) scaleX(1);
+  }
+}

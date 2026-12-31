@@ -1,0 +1,19 @@
+.scroll-cue-icon {
+  animation: scroll-cue-nudge 2.6s ease-in-out infinite;
+}
+
+@keyframes scroll-cue-nudge {
+  0%,
+  100% {
+    transform: translateY(-1px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-icon {
+    animation: none;
+  }
+}

@@ -1,0 +1,247 @@
+.det {
+  position: absolute;
+  border: 1px solid #ffffff;
+  border-radius: 3px;
+  opacity: 0;
+  transform: scale(1.08);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.fl:global(.st-detect) .det {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s,
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--d, 0s);
+}
+.det b {
+  position: absolute;
+  left: -1px;
+  bottom: 100%;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  font: 600 9.5px/1 var(--fl-mono);
+  letter-spacing: 0.04em;
+  color: #0b1b26;
+  background: #ffffff;
+  padding: 3px 4px;
+  border-radius: 3px;
+}
+.det i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #ffffff;
+  border-radius: 1px;
+}
+.det i:nth-of-type(1) {
+  left: -3px;
+  top: -3px;
+}
+.det i:nth-of-type(2) {
+  right: -3px;
+  top: -3px;
+}
+.det i:nth-of-type(3) {
+  left: -3px;
+  bottom: -3px;
+}
+.det i:nth-of-type(4) {
+  right: -3px;
+  bottom: -3px;
+}
+.det.f {
+  border-color: #9fd3f0;
+}
+.det.f b,
+.det.f i {
+  background: #9fd3f0;
+}
+.det.g {
+  border-color: #2ab857;
+}
+.det.g b,
+.det.g i {
+  background: #2ab857;
+}
+.det.g b {
+  color: #062814;
+}
+.det.bl b {
+  top: 100%;
+  bottom: auto;
+  margin: 4px 0 0;
+}
+.det.br b {
+  top: 100%;
+  bottom: auto;
+  left: auto;
+  right: -1px;
+  margin: 4px 0 0;
+}
+
+.req {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px 4px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 2px 8px rgba(11, 27, 38, 0.18);
+  font: 600 10px/1 var(--fl-mono);
+  letter-spacing: 0.05em;
+  color: #10283a;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.req svg {
+  position: static;
+  width: 12px;
+  height: 12px;
+  stroke: #1f9a48;
+  stroke-width: 2.6;
+}
+.fl:global(.st-req) .req {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+  transition-delay: var(--d, 0s);
+}
+
+.meshwrap {
+  position: absolute;
+}
+.mesh {
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.3s;
+}
+.fl:global(.st-detect) .mesh {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 2s cubic-bezier(0.45, 0, 0.25, 1) 0.15s;
+}
+.mesh .tess {
+  stroke: rgba(178, 222, 244, 0.5);
+  stroke-width: 1.6;
+}
+.mesh .feat {
+  stroke: #ffffff;
+  stroke-width: 2.8;
+}
+.mesh .dots {
+  fill: #e8f6ff;
+  stroke: none;
+}
+.scanl {
+  position: absolute;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #8df5bf 22%, #ffffff 50%, #8df5bf 78%, transparent);
+  box-shadow: 0 0 16px 3px rgba(42, 184, 87, 0.55);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.fl:global(.st-detect) .scanl {
+  top: 100%;
+  opacity: 1;
+  transition:
+    top 2s cubic-bezier(0.45, 0, 0.25, 1) 0.15s,
+    opacity 0.3s;
+  animation: fl-scan-fade 0.35s 2.1s forwards;
+}
+@keyframes fl-scan-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+.blk {
+  position: absolute;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.fl:global(.st-sig) .blk {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ttl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  font: 600 9.5px/1 var(--fl-mono);
+  letter-spacing: 0.08em;
+  color: var(--fl-ink);
+}
+.ttl-ppg {
+  top: 82px;
+}
+.ttl small {
+  display: block;
+  margin-top: 4px;
+  font: 500 8.5px/1.3 var(--fl-mono);
+  letter-spacing: 0.03em;
+  color: var(--fl-muted);
+}
+.strip {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.strip em {
+  width: 8px;
+  font: 600 9.5px/1 var(--fl-mono);
+  font-style: normal;
+  color: var(--c);
+}
+.wv {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.wv-raw {
+  width: 100px;
+  height: 16px;
+  --w: 100;
+}
+.wv-ppg {
+  position: absolute;
+  left: 0;
+  top: 124px;
+  width: 116px;
+  height: 34px;
+  --w: 116;
+  --c: var(--fl-ppg);
+  --sp: 2.5s;
+}
+.wv path {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.3;
+}
+.wv .mv {
+  animation: fl-move var(--sp, 1.8s) linear infinite;
+}
+@keyframes fl-move {
+  to {
+    transform: translateX(calc(var(--w) * -1px));
+  }
+}

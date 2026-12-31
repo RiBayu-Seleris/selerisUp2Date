@@ -1,0 +1,48 @@
+.card-float-left {
+  animation: floatLeft 3s ease-in-out infinite;
+}
+
+.card-float-left-delay {
+  animation: floatLeft 3s ease-in-out infinite 2s;
+}
+
+.card-float-right {
+  animation: floatRight 3s ease-in-out infinite;
+}
+
+.card-float-right-delay {
+  animation: floatRight 3s ease-in-out infinite 2s;
+}
+
+@keyframes floatLeft {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+
+  50% {
+    transform: translateX(-50px);
+  }
+}
+
+@keyframes floatRight {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+
+  50% {
+    transform: translateX(50px);
+  }
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: all 0.25s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+  transform: scale(0.95);
+}

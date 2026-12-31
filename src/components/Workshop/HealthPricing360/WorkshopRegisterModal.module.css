@@ -1,0 +1,31 @@
+.rm-head {
+  background: linear-gradient(150deg, #0a1b36 0%, #071427 60%, #040c1a 100%);
+}
+
+.rm-enter-active,
+.rm-leave-active {
+  transition: opacity 0.25s ease;
+}
+.rm-enter-active .rm-panel,
+.rm-leave-active .rm-panel {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rm-enter-from,
+.rm-leave-to {
+  opacity: 0;
+}
+.rm-enter-from .rm-panel,
+.rm-leave-to .rm-panel {
+  transform: translateY(24px) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-enter-active .rm-panel,
+  .rm-leave-active .rm-panel {
+    transition: none;
+  }
+  .rm-enter-from .rm-panel,
+  .rm-leave-to .rm-panel {
+    transform: none;
+  }
+}

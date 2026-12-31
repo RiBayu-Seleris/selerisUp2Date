@@ -1,0 +1,149 @@
+@keyframes sdr-garis-1 {
+  0%,
+  0.00% {
+    stroke-dashoffset: 100;
+  }
+  42.00%,
+  50.00% {
+    stroke-dashoffset: 0;
+  }
+  92.00%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes sdr-ruas-1 {
+  0%,
+  0.00% {
+    stroke-dashoffset: 100;
+  }
+  6.51%,
+  50.00% {
+    stroke-dashoffset: 0;
+  }
+  56.51%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes sdr-ruas-2 {
+  0%,
+  11.42% {
+    stroke-dashoffset: 100;
+  }
+  14.28%,
+  61.42% {
+    stroke-dashoffset: 0;
+  }
+  64.28%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes sdr-ruas-3 {
+  0%,
+  19.19% {
+    stroke-dashoffset: 100;
+  }
+  22.05%,
+  69.19% {
+    stroke-dashoffset: 0;
+  }
+  72.05%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes sdr-ruas-4 {
+  0%,
+  26.97% {
+    stroke-dashoffset: 100;
+  }
+  29.82%,
+  76.97% {
+    stroke-dashoffset: 0;
+  }
+  79.82%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes sdr-ruas-5 {
+  0%,
+  34.74% {
+    stroke-dashoffset: 100;
+  }
+  42.00%,
+  84.74% {
+    stroke-dashoffset: 0;
+  }
+  92.00%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes sdr-ruang-1 {
+  0%,
+  6.51% {
+    transform: translateX(0) scaleX(0);
+  }
+  11.42%,
+  56.51% {
+    transform: translateX(0) scaleX(1);
+  }
+  61.42%,
+  100% {
+    transform: translateX(237.79px) scaleX(1);
+  }
+}
+
+@keyframes sdr-ruang-2 {
+  0%,
+  14.28% {
+    transform: translateX(0) scaleX(0);
+  }
+  19.19%,
+  64.28% {
+    transform: translateX(0) scaleX(1);
+  }
+  69.19%,
+  100% {
+    transform: translateX(237.79px) scaleX(1);
+  }
+}
+
+@keyframes sdr-ruang-3 {
+  0%,
+  22.05% {
+    transform: translateX(0) scaleX(0);
+  }
+  26.97%,
+  72.05% {
+    transform: translateX(0) scaleX(1);
+  }
+  76.97%,
+  100% {
+    transform: translateX(237.79px) scaleX(1);
+  }
+}
+
+@keyframes sdr-ruang-4 {
+  0%,
+  29.82% {
+    transform: translateX(0) scaleX(0);
+  }
+  34.74%,
+  79.82% {
+    transform: translateX(0) scaleX(1);
+  }
+  84.74%,
+  100% {
+    transform: translateX(237.79px) scaleX(1);
+  }
+}

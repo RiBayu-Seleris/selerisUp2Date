@@ -1,0 +1,70 @@
+.ask-panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 460px;
+  padding: 48px 24px;
+  border: 1px solid #e3e3e3;
+  border-radius: 16px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.ask-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ask-frame {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  padding: 7px;
+  border: 1px solid #dfe3e6;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.ask-card {
+  padding: 16px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.ask-title {
+  margin-bottom: 12px;
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+:global(.dark) .ask-panel {
+  border-color: #2e3238;
+  background: #17181a;
+}
+
+:global(.dark) .ask-frame {
+  border-color: #343840;
+  background: #1d1f23;
+}
+
+:global(.dark) .ask-card {
+  background: #1d1f23;
+}
+
+:global(.dark) .ask-title {
+  color: #a6afbb;
+}
+
+@media (max-width: 639px) {
+  .ask-panel {
+    min-height: 440px;
+    padding: 80px 14px;
+  }
+
+  .ask-card {
+    padding: 12px;
+  }
+}

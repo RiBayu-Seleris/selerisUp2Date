@@ -1,0 +1,48 @@
+.subject {
+  padding: 12px 14px;
+}
+
+.subject b {
+  font-weight: 500;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.steps span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.steps svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0.35;
+}
+
+.steps .is-done {
+  border-color: transparent;
+  background: var(--positive);
+  color: var(--positive-ink);
+}
+
+.steps .is-done svg {
+  opacity: 1;
+}

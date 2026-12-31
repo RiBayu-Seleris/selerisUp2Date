@@ -1,0 +1,74 @@
+.bn-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid #e4e7ec;
+  background: #fff;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+.bn-card:hover {
+  border-color: rgba(26, 178, 79, 0.4);
+  box-shadow: 0 22px 48px -30px rgba(7, 20, 39, 0.5);
+  transform: translateY(-2px);
+}
+:global(.dark) .bn-card {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: #1d2426;
+}
+.bn-dark {
+  border-color: transparent;
+  background: linear-gradient(160deg, #0a1b36 0%, #071427 55%, #06204a 100%);
+}
+:global(.dark) .bn-dark {
+  background: linear-gradient(160deg, #0a1b36 0%, #071427 55%, #06204a 100%);
+}
+.bn-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #0b1324;
+}
+:global(.dark) .bn-title {
+  color: #fff;
+}
+.bn-desc {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #667085;
+}
+:global(.dark) .bn-desc {
+  color: #a3a3a3;
+}
+.bn-badge {
+  align-self: flex-start;
+  border-radius: 9999px;
+  border: 1px dashed #d0d5dd;
+  padding: 3px 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #667085;
+}
+:global(.dark) .bn-badge {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #a3a3a3;
+}
+.bn-phone {
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.5));
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 96%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 96%);
+}
+@media (min-width: 640px) {
+  .bn-title {
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bn-card,
+  .bn-card:hover {
+    transform: none;
+  }
+}

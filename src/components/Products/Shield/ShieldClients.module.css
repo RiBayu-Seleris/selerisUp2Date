@@ -1,0 +1,15 @@
+.client-section {
+  overflow-x: clip;
+}
+
+.client-slot__logo {
+  filter: grayscale(1) contrast(1.15) brightness(0.55);
+  opacity: 0.85;
+  transition: filter 0.5s ease;
+}
+
+@media (hover: hover) {
+  .client-slot__logo:hover {
+    filter: none;
+  }
+}

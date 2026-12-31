@@ -1,0 +1,70 @@
+.ecosystem-fade {
+  opacity: 0;
+  transition: opacity 0.9s ease var(--reveal-delay);
+}
+
+.ecosystem-rise {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.9s ease var(--reveal-delay),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay);
+}
+
+.ecosystem-pop {
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.8s ease var(--reveal-delay),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay);
+}
+
+:global(.partnership-ecosystem.aos-animate) .ecosystem-fade,
+:global(.partnership-ecosystem.aos-animate) .ecosystem-rise,
+:global(.partnership-ecosystem.aos-animate) .ecosystem-pop {
+  opacity: 1;
+  transform: none;
+}
+
+.panel-float {
+  animation: panel-float 9s ease-in-out infinite alternate;
+}
+
+.ambient-particle {
+  animation: particle-drift 10s ease-in-out infinite alternate;
+}
+
+@keyframes panel-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes particle-drift {
+  from {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  to {
+    transform: translateY(-12px);
+    opacity: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecosystem-fade,
+  .ecosystem-rise,
+  .ecosystem-pop {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .panel-float,
+  .ambient-particle {
+    animation: none;
+  }
+}

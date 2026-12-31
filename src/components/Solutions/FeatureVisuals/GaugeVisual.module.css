@@ -1,0 +1,64 @@
+.gauge-arc {
+  width: 260px;
+  max-width: 100%;
+  margin: 6px auto 0;
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.gauge-rail {
+  stroke: var(--soft);
+}
+
+.gauge-fill {
+  stroke: var(--green);
+  stroke-dasharray: var(--gauge-share) 100;
+  animation: gauge-fill 7s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+
+@keyframes gauge-fill {
+  0% {
+    stroke-dasharray: 0 100;
+    opacity: 1;
+  }
+
+  24%,
+  90% {
+    stroke-dasharray: var(--gauge-share) 100;
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dasharray: var(--gauge-share) 100;
+    opacity: 0;
+  }
+}
+
+.gauge-value {
+  margin-top: -74px;
+  text-align: center;
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.gauge-unit {
+  color: var(--muted);
+  text-align: center;
+}
+
+.gauge-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--soft);
+}
+
+.gauge-foot b {
+  flex: none;
+  white-space: nowrap;
+}

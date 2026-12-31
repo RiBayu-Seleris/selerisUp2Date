@@ -1,0 +1,9 @@
+.theme-stop {
+  stop-color: var(--stop-light);
+  stop-opacity: var(--stop-light-opacity);
+}
+
+:global(.dark) .theme-stop {
+  stop-color: var(--stop-dark);
+  stop-opacity: var(--stop-dark-opacity);
+}

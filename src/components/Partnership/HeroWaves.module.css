@@ -1,0 +1,32 @@
+.wave-drift {
+  animation: wave-drift 18s ease-in-out infinite alternate;
+}
+
+.wave-drift-slow {
+  animation: wave-drift-reverse 24s ease-in-out infinite alternate;
+}
+
+@keyframes wave-drift {
+  from {
+    transform: translate3d(-1.5%, 0, 0);
+  }
+  to {
+    transform: translate3d(1.5%, 4px, 0);
+  }
+}
+
+@keyframes wave-drift-reverse {
+  from {
+    transform: translate3d(1.2%, 2px, 0);
+  }
+  to {
+    transform: translate3d(-1.2%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-drift,
+  .wave-drift-slow {
+    animation: none;
+  }
+}

@@ -1,0 +1,7 @@
+@media (prefers-reduced-motion: reduce) {
+  .partnership-page :global([data-aos]) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

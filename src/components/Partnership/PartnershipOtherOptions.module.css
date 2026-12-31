@@ -1,0 +1,12 @@
+@media (hover: hover) {
+  .option-card:hover .option-arrow {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option-card,
+  .option-arrow {
+    transition: none;
+  }
+}

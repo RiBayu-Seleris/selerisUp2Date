@@ -1,0 +1,14 @@
+.cta-ocean {
+  position: absolute;
+  inset: -30px;
+  pointer-events: none;
+}
+
+.cta-ocean canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: blur(18px);
+  transform: translateZ(0);
+}

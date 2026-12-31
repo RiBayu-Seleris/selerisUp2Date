@@ -1,0 +1,75 @@
+.card-reveal {
+  opacity: 0;
+  transform: scale(0.86);
+  transition:
+    opacity 0.6s ease var(--reveal-delay),
+    transform 0.7s cubic-bezier(0.22, 1.2, 0.36, 1) var(--reveal-delay);
+}
+
+:global(.partnership-ecosystem.aos-animate) .card-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.card-sway {
+  animation: card-sway 8s ease-in-out infinite alternate;
+}
+
+.card-sway-below {
+  animation-name: card-sway-below;
+}
+
+.card-body {
+  transform: perspective(900px) rotateX(8deg) scale(1);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-depth {
+  box-shadow: 0 6px 12px -6px rgba(26, 178, 79, 0.5);
+  transition: box-shadow 0.45s ease;
+}
+
+@media (hover: hover) {
+  .card-body:hover {
+    transform: perspective(900px) rotateX(0deg) scale(1.045);
+  }
+
+  .card-body:hover .card-depth {
+    box-shadow: 0 8px 18px -6px rgba(26, 178, 79, 0.7);
+  }
+}
+
+@keyframes card-sway {
+  from {
+    transform: perspective(900px) rotateX(0deg) rotateY(-3deg);
+  }
+  to {
+    transform: perspective(900px) rotateX(5deg) rotateY(3deg);
+  }
+}
+
+@keyframes card-sway-below {
+  from {
+    transform: perspective(900px) rotateX(0deg) rotateY(3deg);
+  }
+  to {
+    transform: perspective(900px) rotateX(-5deg) rotateY(-3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card-sway {
+    animation: none;
+  }
+
+  .card-body,
+  .card-depth {
+    transition: none;
+  }
+}

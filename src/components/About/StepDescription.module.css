@@ -1,0 +1,84 @@
+.roda {
+  --tinggi-slot: 140px;
+  height: var(--tinggi-slot);
+  overflow: hidden;
+}
+
+.roda-jalur {
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.roda-slot {
+  height: var(--tinggi-slot);
+}
+
+@media (min-width: 768px) {
+  .roda {
+    --tinggi-slot: 170px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roda-jalur {
+    transition: none;
+  }
+}
+.isi-nilai {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    'judul'
+    'grafik'
+    'butir';
+  row-gap: 1.25rem;
+}
+
+.area-judul {
+  grid-area: judul;
+}
+.area-butir {
+  grid-area: butir;
+}
+.area-grafik {
+  grid-area: grafik;
+}
+
+@media (min-width: 768px) {
+  .isi-nilai {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      'judul grafik'
+      'butir grafik';
+    column-gap: 1.25rem;
+    row-gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .isi-nilai {
+    grid-template-areas:
+      'judul judul'
+      'butir grafik';
+  }
+}
+.pembungkus-pin {
+  height: calc(100svh + var(--jarak-pin));
+}
+
+.panel-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: 96px;
+  padding-bottom: 140px;
+}
+@media (min-width: 1024px) and (min-height: 800px) {
+  .area-grafik > svg {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+  }
+}

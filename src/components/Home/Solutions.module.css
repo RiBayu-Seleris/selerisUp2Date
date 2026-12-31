@@ -1,0 +1,52 @@
+.card-wrapper {
+  isolation: isolate;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.card-wrapper.is-active {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px 0 rgba(42, 184, 87, 0.15);
+  background-image: var(--active-card-background);
+}
+
+.card-wrapper.is-active::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 18px;
+  background-image: var(--active-card-glow);
+  z-index: -1;
+  display: var(--active-card-glow-display);
+}
+
+.fade-link-enter-active,
+.fade-link-leave-active {
+  transition: opacity 0.3s ease;
+}
+.fade-link-enter-from,
+.fade-link-leave-to {
+  opacity: 0;
+}
+
+.modal-fade-enter-active,
+.modal-fade-leave-active {
+  transition: opacity 0.25s ease;
+}
+.modal-fade-enter-from,
+.modal-fade-leave-to {
+  opacity: 0;
+}
+
+.modal-fade-enter-active .modal-card,
+.modal-fade-leave-active .modal-card {
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+.modal-fade-enter-from .modal-card,
+.modal-fade-leave-to .modal-card {
+  transform: translateY(12px);
+  opacity: 0;
+}
