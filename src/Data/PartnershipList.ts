@@ -8,7 +8,6 @@ import PartnershipApi from '@/components/icons/PartnershipApi'
 import PartnershipHandshake from '@/components/icons/PartnershipHandshake'
 import type { IconComponent } from '@/components/icons/iconTypes'
 import type { BenefitSceneName } from '@/utils/benefitScenes'
-import { IS_PREVIEW_HOST } from '@/utils/previewHost'
 
 export interface PartnershipOption {
   key: string
@@ -36,7 +35,7 @@ export interface PartnerBenefit {
 
 export type JoinStep = 'register' | 'onboarding' | 'partnering'
 
-export const PARTNERSHIP_ENABLED = IS_PREVIEW_HOST
+export const PARTNERSHIP_ENABLED = true
 
 export const PARTNER_REGISTER_URL = 'https://selerishub.com/register'
 

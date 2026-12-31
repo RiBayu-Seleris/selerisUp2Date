@@ -6,7 +6,6 @@ import dna from '@/assets/icons/Solutions/dna'
 import users from '@/assets/icons/Solutions/users'
 import hands from '@/assets/icons/Solutions/hands'
 import type { IconComponent } from '@/components/icons/iconTypes'
-import { IS_PREVIEW_HOST } from '@/utils/previewHost'
 
 export interface SolutionStat {
   value: string
@@ -32,7 +31,7 @@ export interface SolutionItem {
   isUnderConstruction?: boolean
 }
 
-export const SOLUTION_SHOWCASE_ENABLED = IS_PREVIEW_HOST
+export const SOLUTION_SHOWCASE_ENABLED = true
 
 export const SolutionLists: SolutionItem[] = [
   {

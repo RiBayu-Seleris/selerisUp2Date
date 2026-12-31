@@ -13,7 +13,6 @@ import { SolutionLists } from '@/Data/SolutionLists'
 import type { SolutionItem } from '@/Data/SolutionLists'
 import { technologyList } from '@/Data/TechnologyList'
 import type { IconComponent } from '@/components/icons/iconTypes'
-import { IS_PREVIEW_HOST } from '@/utils/previewHost'
 
 export interface PlatformMenuItem {
   url: string
@@ -22,7 +21,7 @@ export interface PlatformMenuItem {
   icon: IconComponent
 }
 
-export const NEW_NAV_ENABLED = IS_PREVIEW_HOST
+export const NEW_NAV_ENABLED = true
 
 export const PLATFORM_LABEL_KEY = NEW_NAV_ENABLED ? 'nav.platform' : 'nav.technology'
 
