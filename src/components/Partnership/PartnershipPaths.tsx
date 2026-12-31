@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef } from 'react'
 import PartnerPathCard from '@/components/Partnership/PartnerPathCard'
+import PathsBackdrop from '@/components/Partnership/PathsBackdrop'
 import SectionHeading from '@/components/Partnership/SectionHeading'
 import { PARTNER_PATHS_SECTION_ID, partnerPaths } from '@/Data/PartnershipList'
 import { useI18n } from '@/i18n'
@@ -41,35 +42,7 @@ export default function PartnershipPaths(props: PartnershipPathsProps) {
           'dark:ring-white/10',
         )}
       >
-        <div
-          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]"
-          aria-hidden="true"
-        >
-          <div className="absolute inset-0 bg-[radial-gradient(60%_45%_at_50%_0%,rgba(26,178,79,0.24),transparent_70%)]" />
-          <div
-            className={classNames(
-              'absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.09)_1px,transparent_1.5px)]',
-              'bg-[length:22px_22px]',
-              '[mask-image:radial-gradient(ellipse_70%_50%_at_50%_0%,#000_20%,transparent_75%)]',
-            )}
-          />
-          <svg
-            className="absolute left-1/2 top-0 h-[560px] w-[1100px] -translate-x-1/2 -translate-y-[62%]"
-            viewBox="0 0 1100 560"
-            fill="none"
-          >
-            <circle cx="550" cy="280" r="276" className="stroke-white/[0.07]" strokeWidth="1.5" />
-            <circle
-              cx="550"
-              cy="280"
-              r="200"
-              className="stroke-[#4ADE80]/[0.14]"
-              strokeWidth="1.5"
-              strokeDasharray="1 10"
-              strokeLinecap="round"
-            />
-          </svg>
-        </div>
+        <PathsBackdrop />
         <SectionHeading
           headingId="partnership-paths-title"
           eyebrow={t(`${NAMESPACE}.eyebrow`)}

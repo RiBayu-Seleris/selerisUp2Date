@@ -1,6 +1,11 @@
 import type { ComponentType } from 'react'
 import type { Params, RouteObject } from 'react-router'
-import { PARTNERSHIP_ENABLED, PARTNERSHIP_PAGE_PATH } from '@/Data/PartnershipList'
+import {
+  LICENSING_SECTION_PATH,
+  LICENSING_SOLUTION_PATH,
+  PARTNERSHIP_ENABLED,
+  PARTNERSHIP_PAGE_PATH,
+} from '@/Data/PartnershipList'
 import { SOLUTION_SHOWCASE_ENABLED } from '@/Data/SolutionLists'
 import { WORKSHOP_LIST_PATH } from '@/Data/workshops'
 
@@ -41,6 +46,7 @@ const partnershipRoutes: RouteObject[] = [
     handle: { title: 'Partnership' } satisfies RouteHandle,
   },
   redirectRoute('/partnership', PARTNERSHIP_PAGE_PATH),
+  redirectRoute(LICENSING_SOLUTION_PATH, LICENSING_SECTION_PATH),
 ]
 
 export const pageRoutes: RouteObject[] = [

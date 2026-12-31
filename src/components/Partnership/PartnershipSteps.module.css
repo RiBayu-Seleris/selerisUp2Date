@@ -20,10 +20,55 @@
   transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--step-delay) + 250ms);
 }
 
+.step-flow {
+  position: absolute;
+  top: 24px;
+  left: 23px;
+  width: 2px;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.4s ease calc(var(--step-delay) + 1.1s);
+  animation: step-flow-down 2.8s cubic-bezier(0.45, 0, 0.25, 1) infinite paused;
+  animation-delay: calc(var(--step-delay) + 1.4s);
+}
+
+.step-flow::before {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 9999px;
+  background: #1ab24f;
+  box-shadow: 0 0 0 3px rgba(26, 178, 79, 0.16);
+  content: '';
+}
+
+:global(.dark) .step-flow::before {
+  background: #3ddc84;
+  box-shadow: 0 0 0 3px rgba(61, 220, 132, 0.18);
+}
+
 @media (min-width: 768px) {
   .step-connector-fill {
     transform: scaleX(0);
     transform-origin: left;
+  }
+
+  .step-flow {
+    top: 27px;
+    left: 50%;
+    width: calc(100% + 32px);
+    height: 2px;
+    animation-name: step-flow-across;
+  }
+
+  .step-flow::before {
+    top: 50%;
+    left: -4px;
+    margin-top: -4px;
+    margin-left: 0;
   }
 }
 
@@ -34,6 +79,33 @@
   transform: none;
 }
 
+.steps-timeline:global(.aos-animate) .step-flow {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+@keyframes step-flow-down {
+  0% {
+    transform: translateY(0);
+  }
+
+  70%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes step-flow-across {
+  0% {
+    transform: translateX(0);
+  }
+
+  70%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .step-node,
   .step-copy,
@@ -41,5 +113,9 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .step-flow {
+    display: none;
   }
 }

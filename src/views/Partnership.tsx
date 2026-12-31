@@ -4,6 +4,7 @@ import { useLocation } from 'react-router'
 import HeroSection from '@/components/Partnership/HeroSection'
 import PartnershipBenefits from '@/components/Partnership/PartnershipBenefits'
 import PartnershipClosingCta from '@/components/Partnership/PartnershipClosingCta'
+import PartnershipLicensing from '@/components/Partnership/PartnershipLicensing'
 import PartnershipOtherOptions from '@/components/Partnership/PartnershipOtherOptions'
 import PartnershipPaths from '@/components/Partnership/PartnershipPaths'
 import PartnershipSteps from '@/components/Partnership/PartnershipSteps'
@@ -50,6 +51,7 @@ export default function Partnership(props: PartnershipProps) {
       <HeroSection />
       <PartnershipBenefits />
       <PartnershipPaths />
+      <PartnershipLicensing />
       <PartnershipSteps />
       <PartnershipOtherOptions />
       <PartnershipClosingCta />

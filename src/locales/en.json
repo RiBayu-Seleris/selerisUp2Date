@@ -75,7 +75,7 @@
       },
       "partnership": {
         "title": "Partner Program",
-        "desc": "Become a referral, reseller, or solution partner"
+        "desc": "Partner programs, licensing & white-label"
       },
       "licensing": {
         "title": "Licensing & White-Label",
@@ -3938,7 +3938,7 @@
   "partnershipPage": {
     "seo": {
       "title": "Partner Program",
-      "description": "Explore partnership opportunities with Seleris through our referral, reseller, and solution partner programs."
+      "description": "Explore partnership opportunities with Seleris through our referral, reseller, and solution partner programs, as well as technology licensing and white-label."
     },
     "hero": {
       "eyebrow": "Partner Program",

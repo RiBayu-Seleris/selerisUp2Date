@@ -19,6 +19,7 @@
 
 :global(.aos-animate) .growth-bar {
   transform: none;
+  animation: growth-bar-idle 3.2s ease-in-out var(--idle-delay) infinite alternate;
 }
 
 :global(.aos-animate) .growth-line {
@@ -30,6 +31,12 @@
   opacity: 1;
 }
 
+@keyframes growth-bar-idle {
+  to {
+    transform: scaleY(0.9);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .growth-bar,
   .growth-line,
@@ -39,5 +46,10 @@
     stroke-dashoffset: 0;
     opacity: 1;
     transition: none;
+  }
+
+  .growth-bar,
+  :global(.aos-animate) .growth-bar {
+    animation: none;
   }
 }

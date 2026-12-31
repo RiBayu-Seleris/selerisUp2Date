@@ -1,0 +1,35 @@
+.track {
+  position: absolute;
+  transform: rotate(var(--start-angle));
+  animation: orbit-spin var(--orbit-duration) linear infinite;
+}
+
+.track-reverse {
+  animation-direction: reverse;
+}
+
+.satellite {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 9999px;
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(var(--start-angle));
+  }
+
+  to {
+    transform: rotate(calc(var(--start-angle) + 360deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

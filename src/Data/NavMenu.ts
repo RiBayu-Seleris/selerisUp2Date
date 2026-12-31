@@ -55,5 +55,5 @@ const contactItem = {
 export const PARTNERSHIP_MENU_ENABLED = NEW_NAV_ENABLED || PARTNERSHIP_ENABLED
 
 export const partnershipMenuList: PartnershipMenuItem[] = NEW_NAV_ENABLED
-  ? [apiServicesItem, licensingItem, ...(PARTNERSHIP_ENABLED ? [partnerProgramItem] : []), contactItem]
+  ? [apiServicesItem, ...(PARTNERSHIP_ENABLED ? [partnerProgramItem] : [licensingItem]), contactItem]
   : partnershipList

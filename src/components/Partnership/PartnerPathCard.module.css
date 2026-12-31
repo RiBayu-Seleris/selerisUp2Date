@@ -10,6 +10,15 @@
     background-color 0.3s ease;
 }
 
+.path-accent {
+  transform: scaleX(0);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--path-delay) + 0.4s);
+}
+
+.path-card:global(.aos-animate) .path-accent {
+  transform: none;
+}
+
 @media (hover: hover) {
   .path-card:hover .path-surface {
     border-color: rgba(74, 222, 128, 0.4);
@@ -30,5 +39,10 @@
 
   .path-card:hover .path-icon {
     transform: none;
+  }
+
+  .path-card .path-accent {
+    transform: none;
+    transition: none;
   }
 }

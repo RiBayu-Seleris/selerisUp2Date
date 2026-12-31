@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef } from 'react'
 import ArrowRightLine from '@/components/icons/ArrowRightLine'
+import BackdropGrid from '@/components/Partnership/BackdropGrid'
 import SectionHeading from '@/components/Partnership/SectionHeading'
 import RouterLink from '@/components/RouterLink'
 import { otherPartnershipOptions } from '@/Data/PartnershipList'
@@ -30,7 +31,7 @@ export default function PartnershipOtherOptions(props: PartnershipOtherOptionsPr
     >
       <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12">
         <SectionHeading headingId="partnership-other-title" title={t(`${NAMESPACE}.title`)} align="start" />
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className={classNames('grid gap-4', options.length > 1 ? 'sm:grid-cols-2' : '')}>
           {options.map((option) => {
             const Icon = option.icon
             return (
@@ -39,13 +40,17 @@ export default function PartnershipOtherOptions(props: PartnershipOtherOptionsPr
                   to={option.url}
                   className={classNames(
                     styles.optionCard,
-                    'group flex h-full flex-col rounded-[20px] border border-[#E3ECE8] bg-white p-5 shadow-sm',
+                    'group relative isolate flex h-full flex-col overflow-hidden rounded-[20px] border',
+                    'border-[#E3ECE8] bg-white p-5 shadow-sm',
                     'transition-colors duration-300 hover:border-[#1AB24F]/40 focus-visible:outline',
                     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1AB24F]',
                     'sm:p-6 dark:border-white/[0.08] dark:bg-[#1D2426] dark:hover:border-[#3DDC84]/40',
                     'dark:focus-visible:outline-[#3DDC84]',
                   )}
                 >
+                  <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+                    <BackdropGrid className="inset-0 [mask-image:radial-gradient(ellipse_60%_90%_at_100%_0%,#000_5%,transparent_70%)]" />
+                  </div>
                   <span className="flex items-center justify-between">
                     <span
                       className={classNames(

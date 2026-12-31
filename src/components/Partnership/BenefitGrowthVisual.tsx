@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef } from 'react'
+import type { CSSProperties, ComponentPropsWithRef } from 'react'
 
 import { classNames } from '@/utils/classNames'
 import styles from './BenefitGrowthVisual.module.css'
@@ -10,12 +10,17 @@ const BAR_HEIGHTS = [52, 74, 66, 98, 120, 142, 170]
 const GRID_LINES = [64, 122, 180]
 const BAR_DELAY_MS = 250
 const BAR_STAGGER_MS = 70
+const BAR_IDLE_DELAY_MS = 1900
+const BAR_IDLE_STAGGER_MS = 260
 
 const bars = BAR_HEIGHTS.map((height, index) => ({
   x: 40 + index * 88,
   y: BASELINE - height,
   height,
-  delay: `${BAR_DELAY_MS + index * BAR_STAGGER_MS}ms`,
+  style: {
+    transitionDelay: `${BAR_DELAY_MS + index * BAR_STAGGER_MS}ms`,
+    '--idle-delay': `${BAR_IDLE_DELAY_MS + index * BAR_IDLE_STAGGER_MS}ms`,
+  } as CSSProperties,
 }))
 
 const points = bars.map((bar) => ({ x: bar.x + BAR_WIDTH / 2, y: bar.y - 26 }))
@@ -77,7 +82,7 @@ export default function BenefitGrowthVisual(props: BenefitGrowthVisualProps) {
           height={bar.height}
           rx="9"
           fill="url(#partnership-growth-bar)"
-          style={{ transitionDelay: bar.delay }}
+          style={bar.style}
         />
       ))}
       <path className={styles.growthArea} d={areaPath} fill="url(#partnership-growth-area)" />

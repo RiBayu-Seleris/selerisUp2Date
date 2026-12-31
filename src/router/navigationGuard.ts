@@ -18,6 +18,12 @@ function findTargetRoute(pathname: string) {
   return { handle: leaf?.route.handle as RouteHandle | undefined, params: leaf?.params ?? {} }
 }
 
+function redirectTarget(destination: string, search: string): string {
+  const [path, destinationHash] = destination.split('#')
+  const hash = destinationHash ? `#${destinationHash}` : getTargetHash()
+  return path + search + hash
+}
+
 function redirectTo(target: string, committed: Location | null): Response {
   const isCurrentLocation = committed && committed.pathname + committed.search + committed.hash === target
   return !committed || isCurrentLocation ? replace(target) : redirect(target)
@@ -49,7 +55,7 @@ export async function navigationGuard({ request }: LoaderFunctionArgs): Promise<
   const { handle, params } = findTargetRoute(url.pathname)
 
   if (handle?.redirectTo) {
-    throw redirectTo(handle.redirectTo + url.search + getTargetHash(), committed)
+    throw redirectTo(redirectTarget(handle.redirectTo, url.search), committed)
   }
   if (isRepeatedNavigation(committed, url)) return null
 

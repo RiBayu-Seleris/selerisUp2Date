@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef } from 'react'
+import type { CSSProperties, ComponentPropsWithRef } from 'react'
 import ArrowRightLine from '@/components/icons/ArrowRightLine'
 import Checklist from '@/components/icons/Checklist'
 import { useI18n } from '@/i18n'
@@ -19,7 +19,7 @@ export interface PartnerPathCardProps extends ComponentPropsWithRef<'li'> {
 }
 
 export default function PartnerPathCard(props: PartnerPathCardProps) {
-  const { path, className, ...attributes } = props
+  const { path, className, style, ...attributes } = props
   const { t } = useI18n()
   const Icon = path.icon
 
@@ -34,6 +34,7 @@ export default function PartnerPathCard(props: PartnerPathCardProps) {
         'lg:grid-rows-subgrid lg:gap-y-0 lg:p-6 xl:p-7',
         className,
       )}
+      style={{ '--path-delay': `${path.delay}ms`, ...style } as CSSProperties}
       {...attributes}
     >
       <span
@@ -41,6 +42,13 @@ export default function PartnerPathCard(props: PartnerPathCardProps) {
           styles.pathSurface,
           'absolute inset-0 -z-10 rounded-[24px] border border-white/10 bg-white/[0.045]',
           'group-focus-within:border-[#4ADE80]/50 dark:bg-white/[0.035]',
+        )}
+        aria-hidden="true"
+      />
+      <span
+        className={classNames(
+          styles.pathAccent,
+          'absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[#4ADE80]/80 to-transparent',
         )}
         aria-hidden="true"
       />

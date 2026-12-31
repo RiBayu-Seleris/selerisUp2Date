@@ -1,12 +1,12 @@
 import type { ComponentPropsWithRef } from 'react'
 import ArrowUpRight from '@/components/icons/ArrowUpRight'
+import ClosingCtaBackdrop from '@/components/Partnership/ClosingCtaBackdrop'
 import { PARTNER_REGISTER_URL } from '@/Data/PartnershipList'
 import { useI18n } from '@/i18n'
 import { classNames } from '@/utils/classNames'
 import styles from './PartnershipClosingCta.module.css'
 
 const NAMESPACE = 'partnershipPage.closingCta'
-const RING_RADII = [120, 190, 260]
 
 export interface PartnershipClosingCtaProps extends ComponentPropsWithRef<'section'> {}
 
@@ -30,31 +30,7 @@ export default function PartnershipClosingCta(props: PartnershipClosingCtaProps)
             'dark:ring-white/10',
           )}
         >
-          <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-            <div
-              className={classNames(
-                'absolute inset-0',
-                'bg-[radial-gradient(55%_80%_at_85%_0%,rgba(74,222,128,0.28),transparent_70%)]',
-              )}
-            />
-            <div
-              className={classNames(
-                'absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1.5px)]',
-                'bg-[length:22px_22px]',
-                '[mask-image:radial-gradient(ellipse_45%_60%_at_15%_100%,#000_15%,transparent_75%)]',
-              )}
-            />
-            <svg
-              className="absolute -right-[140px] -top-[150px] h-[560px] w-[560px] sm:-right-[90px]"
-              viewBox="0 0 560 560"
-              fill="none"
-            >
-              {RING_RADII.map((radius) => (
-                <circle key={radius} cx="280" cy="280" r={radius} className="stroke-white/[0.09]" strokeWidth="1.5" />
-              ))}
-              <circle cx="355" cy="186" r="5" className="hidden fill-[#4ADE80]/70 sm:inline" />
-            </svg>
-          </div>
+          <ClosingCtaBackdrop />
           <h2
             id="partnership-cta-title"
             className={classNames(

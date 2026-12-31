@@ -1,4 +1,6 @@
 import type { ComponentPropsWithRef, CSSProperties } from 'react'
+import BackdropGlow from '@/components/Partnership/BackdropGlow'
+import BackdropGrid from '@/components/Partnership/BackdropGrid'
 import SectionHeading from '@/components/Partnership/SectionHeading'
 import { joinSteps } from '@/Data/PartnershipList'
 import { useI18n } from '@/i18n'
@@ -27,15 +29,16 @@ export default function PartnershipSteps(props: PartnershipStepsProps) {
       aria-labelledby="partnership-steps-title"
       {...attributes}
     >
-      <div
-        className={classNames(
-          'pointer-events-none absolute inset-x-0 top-[38%] -z-10 h-[300px]',
-          'bg-[radial-gradient(rgba(25,82,121,0.12)_1px,transparent_1.5px)] bg-[length:22px_22px]',
-          '[mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_10%,transparent_75%)]',
-          'dark:bg-[radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1.5px)]',
-        )}
-        aria-hidden="true"
-      />
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <BackdropGrid className="inset-x-0 top-[30%] h-[380px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_10%,transparent_75%)]" />
+        <BackdropGlow
+          className={classNames(
+            'left-[calc(50%-320px)] top-[calc(50%-200px)] h-[440px] w-[640px]',
+            'bg-[radial-gradient(closest-side,rgba(26,178,79,0.1),transparent)]',
+            'dark:bg-[radial-gradient(closest-side,rgba(61,220,132,0.07),transparent)]',
+          )}
+        />
+      </div>
       <SectionHeading
         headingId="partnership-steps-title"
         eyebrow={t(`${NAMESPACE}.eyebrow`)}
@@ -75,6 +78,7 @@ export default function PartnershipSteps(props: PartnershipStepsProps) {
                 />
               </span>
             ) : null}
+            {!step.isLast ? <span className={styles.stepFlow} aria-hidden="true" /> : null}
             <span
               className={classNames(
                 styles.stepNode,
