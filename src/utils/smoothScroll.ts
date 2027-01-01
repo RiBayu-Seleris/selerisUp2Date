@@ -9,6 +9,14 @@ let lenis: Lenis | null = null
 let scrollToAsli: ScrollTo | null = null
 let scrollIntoViewAsli: Element['scrollIntoView'] | null = null
 
+type SmoothScrollListener = () => void
+
+const smoothScrollListeners = new Set<SmoothScrollListener>()
+
+function notifySmoothScrollListeners(): void {
+  smoothScrollListeners.forEach((listener) => listener())
+}
+
 const lengkungGerak = (t: number): number => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
 const hitungDurasi = (jarak: number): number => Math.min(1.4, Math.max(0.6, 0.45 + Math.sqrt(Math.abs(jarak)) / 90))
@@ -57,9 +65,17 @@ export function pasangSmoothScroll(): Lenis {
     anchors: true,
     autoRaf: true,
   })
+  lenis.on('scroll', notifySmoothScrollListeners)
 
   belokkanPerintahGulir()
   return lenis
+}
+
+export function subscribeToSmoothScroll(listener: SmoothScrollListener): () => void {
+  smoothScrollListeners.add(listener)
+  return () => {
+    smoothScrollListeners.delete(listener)
+  }
 }
 
 export function gulirCepatKe(posisi: number): void {

@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import type { ComponentPropsWithRef, MouseEvent } from 'react'
 import { useLocation } from 'react-router'
 import Tooltip from '@/assets/images/tooltip.png'
@@ -6,6 +5,7 @@ import Transition from '@/components/motion/Transition'
 import { useScrollStore } from '@/stores/scroll'
 import { classNames } from '@/utils/classNames'
 import styles from './ScrollTopButton.module.css'
+import { useScrollProgressRing } from './ScrollTopButton/useScrollProgressRing'
 
 export interface ScrollTopButtonProps extends ComponentPropsWithRef<'div'> {}
 
@@ -16,43 +16,7 @@ export default function ScrollTopButton(props: ScrollTopButtonProps) {
   const scrollStore = useScrollStore()
   const location = useLocation()
   const ringColor = location.pathname === '/product/shield' ? '#0071E7' : '#1AB24F'
-  const [progress, setProgress] = useState(0)
-  const ringOffset = CIRCUMFERENCE * (1 - progress / 100)
-
-  useEffect(() => {
-    let frameId: number | null = null
-
-    function updateProgress() {
-      const position = window.scrollY || document.documentElement.scrollTop
-      const scrollable = document.documentElement.scrollHeight - document.documentElement.clientHeight
-
-      if (scrollable <= 0) {
-        setProgress(0)
-        return
-      }
-
-      const remainingDistance = scrollable - position
-      setProgress(remainingDistance <= 2 ? 100 : (position / scrollable) * 100)
-    }
-
-    function handleScroll() {
-      if (frameId) return
-      frameId = requestAnimationFrame(() => {
-        updateProgress()
-        frameId = null
-      })
-    }
-
-    updateProgress()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    window.addEventListener('resize', handleScroll, { passive: true })
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-      window.removeEventListener('resize', handleScroll)
-      if (frameId) cancelAnimationFrame(frameId)
-    }
-  }, [])
+  const attachProgressRing = useScrollProgressRing(CIRCUMFERENCE)
 
   function scrollToTop(event: MouseEvent<HTMLDivElement>) {
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -84,6 +48,7 @@ export default function ScrollTopButton(props: ScrollTopButtonProps) {
             />
 
             <circle
+              ref={attachProgressRing}
               cx="18"
               cy="18"
               r="16"
@@ -92,8 +57,7 @@ export default function ScrollTopButton(props: ScrollTopButtonProps) {
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeDasharray={CIRCUMFERENCE}
-              strokeDashoffset={ringOffset}
-              className="transition-[stroke-dashoffset] duration-100 ease-out"
+              strokeDashoffset={CIRCUMFERENCE}
             />
           </svg>
 
